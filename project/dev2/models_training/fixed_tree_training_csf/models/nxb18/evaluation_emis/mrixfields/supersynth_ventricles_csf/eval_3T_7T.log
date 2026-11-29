@@ -1,0 +1,49 @@
+FLAIR/3T: 163 cases (0 without prediction, 0 without reference)
+FLAIR/7T: 104 cases (0 without prediction, 0 without reference)
+T1w/3T: 163 cases (0 without prediction, 0 without reference)
+T1w/7T: 255 cases (0 without prediction, 0 without reference)
+T2w/3T: 162 cases (0 without prediction, 0 without reference)
+T2w/7T: 101 cases (0 without prediction, 0 without reference)
+  50/948
+  100/948
+  150/948
+  200/948
+  250/948
+  300/948
+  350/948
+  400/948
+  450/948
+  500/948
+  550/948
+  600/948
+  650/948
+  700/948
+  750/948
+  800/948
+  850/948
+  900/948
+  948/948
+
+mean Dice over the 2 structures (mean +- std over cases):
+  FLAIR  3T   n= 163  Dice 0.727 +- 0.077   |vol err| 25.8%
+  FLAIR  7T   n= 104  Dice 0.675 +- 0.083   |vol err| 20.3%
+  T1w    3T   n= 163  Dice 0.790 +- 0.026   |vol err| 20.3%
+  T1w    7T   n= 255  Dice 0.770 +- 0.035   |vol err| 21.3%
+  T2w    3T   n= 162  Dice 0.764 +- 0.047   |vol err| 18.8%
+  T2w    7T   n= 101  Dice 0.735 +- 0.063   |vol err| 28.1%
+
+per structure (Dice mean, median volume difference %, Pearson r of volumes):
+  FLAIR  3T   ventricles Dice 0.821  vol diff -14%  r 0.99
+  FLAIR  3T   csf        Dice 0.633  vol diff -39%  r 0.84
+  FLAIR  7T   ventricles Dice 0.789  vol diff +5%  r 0.97
+  FLAIR  7T   csf        Dice 0.561  vol diff -27%  r 0.77
+  T1w    3T   ventricles Dice 0.886  vol diff -8%  r 1.00
+  T1w    3T   csf        Dice 0.694  vol diff -33%  r 0.91
+  T1w    7T   ventricles Dice 0.885  vol diff -6%  r 1.00
+  T1w    7T   csf        Dice 0.655  vol diff -36%  r 0.91
+  T2w    3T   ventricles Dice 0.838  vol diff -3%  r 0.98
+  T2w    3T   csf        Dice 0.690  vol diff -30%  r 0.97
+  T2w    7T   ventricles Dice 0.820  vol diff +5%  r 0.99
+  T2w    7T   csf        Dice 0.650  vol diff -42%  r 0.95
+
+results in /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/evaluation_emis/mrixfields/supersynth_ventricles_csf/results

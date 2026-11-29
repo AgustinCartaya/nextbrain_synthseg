@@ -1,0 +1,18 @@
+paired rows: 15168 (948 cases); nxb18 only: 0, emis only: 0
+
+mean Dice of the 16 structures, nxb18 -> emis (paired difference):
+  FLAIR  3T   n= 163  0.606 -> 0.637  (+0.031 +- 0.019, 100% improved, p=1.7e-28)
+  FLAIR  7T   n= 104  0.602 -> 0.636  (+0.034 +- 0.016, 100% improved, p=8.5e-19)
+  T1w    3T   n= 163  0.641 -> 0.664  (+0.023 +- 0.014, 99% improved, p=1.8e-28)
+  T1w    7T   n= 255  0.643 -> 0.668  (+0.025 +- 0.012, 100% improved, p=1.4e-43)
+  T2w    3T   n= 162  0.602 -> 0.629  (+0.028 +- 0.016, 100% improved, p=2.5e-28)
+  T2w    7T   n= 101  0.589 -> 0.620  (+0.031 +- 0.018, 100% improved, p=2.7e-18)
+paired rows: 15168 (948 cases); nxb16 only: 0, emis only: 0
+
+mean Dice of the 16 structures, nxb16 -> emis (paired difference):
+  FLAIR  3T   n= 163  0.611 -> 0.637  (+0.026 +- 0.016, 99% improved, p=1.9e-28)
+  FLAIR  7T   n= 104  0.594 -> 0.636  (+0.042 +- 0.017, 100% improved, p=8.5e-19)
+  T1w    3T   n= 163  0.628 -> 0.664  (+0.035 +- 0.013, 100% improved, p=1.7e-28)
+  T1w    7T   n= 255  0.641 -> 0.668  (+0.027 +- 0.011, 100% improved, p=1.4e-43)
+  T2w    3T   n= 162  0.505 -> 0.629  (+0.124 +- 0.046, 100% improved, p=2.5e-28)
+  T2w    7T   n= 101  0.508 -> 0.620  (+0.112 +- 0.035, 100% improved, p=2.7e-18)

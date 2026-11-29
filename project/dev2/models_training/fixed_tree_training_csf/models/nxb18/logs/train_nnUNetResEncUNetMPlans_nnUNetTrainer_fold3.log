@@ -7280,3 +7280,409 @@ These are the global plan.json settings:
 2026-11-24 15:28:05.304150: Pseudo dice [np.float32(0.937), np.float32(0.9431), np.float32(0.8215), np.float32(0.8471), np.float32(0.8962), np.float32(0.8827), np.float32(0.8371), np.float32(0.803), np.float32(0.8945), np.float32(0.6248), np.float32(0.8169), np.float32(0.8006), np.float32(0.7688), np.float32(0.6771), np.float32(0.6914), np.float32(0.5157), np.float32(0.922), np.float32(0.7982)]
 2026-11-24 15:28:05.304649: Epoch time: 40.28 s
 2026-11-24 15:28:07.940101: Training done.
+2026-11-24 15:28:07.968387: Using splits from existing split file: /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/nnUNet_preprocessed/Dataset102_nxb18/splits_final.json
+2026-11-24 15:28:07.969526: The split file contains 5 splits.
+2026-11-24 15:28:07.969603: Desired fold for training: 3
+2026-11-24 15:28:07.969649: This split has 800 training and 200 validation cases.
+2026-11-24 15:28:07.972768: predicting synth_00003
+2026-11-24 15:28:08.257286: synth_00003, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:28:41.616998: predicting synth_00008
+2026-11-24 15:28:42.346961: synth_00008, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:29:07.378008: predicting synth_00013
+2026-11-24 15:29:08.062665: synth_00013, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:29:32.778393: predicting synth_00018
+2026-11-24 15:29:33.524246: synth_00018, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:29:58.276648: predicting synth_00023
+2026-11-24 15:29:58.954671: synth_00023, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:30:23.857771: predicting synth_00028
+2026-11-24 15:30:24.077779: synth_00028, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:30:48.523000: predicting synth_00033
+2026-11-24 15:30:49.260652: synth_00033, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:31:14.189040: predicting synth_00038
+2026-11-24 15:31:14.885080: synth_00038, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:31:39.741953: predicting synth_00043
+2026-11-24 15:31:40.312946: synth_00043, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:32:05.177608: predicting synth_00048
+2026-11-24 15:32:05.714070: synth_00048, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:32:30.294178: predicting synth_00053
+2026-11-24 15:32:30.492185: synth_00053, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:32:55.339833: predicting synth_00058
+2026-11-24 15:32:55.901078: synth_00058, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:33:20.838676: predicting synth_00063
+2026-11-24 15:33:21.366096: synth_00063, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:33:46.223481: predicting synth_00068
+2026-11-24 15:33:46.758664: synth_00068, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:34:11.450195: predicting synth_00073
+2026-11-24 15:34:12.008266: synth_00073, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:34:36.223966: predicting synth_00078
+2026-11-24 15:34:36.858760: synth_00078, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:35:01.305265: predicting synth_00083
+2026-11-24 15:35:01.925122: synth_00083, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:35:26.571805: predicting synth_00088
+2026-11-24 15:35:27.095028: synth_00088, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:35:51.308413: predicting synth_00093
+2026-11-24 15:35:51.863252: synth_00093, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:36:16.130258: predicting synth_00098
+2026-11-24 15:36:16.656375: synth_00098, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:36:41.313800: predicting synth_00103
+2026-11-24 15:36:41.840571: synth_00103, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:37:06.127339: predicting synth_00108
+2026-11-24 15:37:06.660046: synth_00108, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:37:31.426982: predicting synth_00113
+2026-11-24 15:37:31.984368: synth_00113, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:37:56.593042: predicting synth_00118
+2026-11-24 15:37:57.198293: synth_00118, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:38:21.937728: predicting synth_00123
+2026-11-24 15:38:22.188588: synth_00123, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:38:46.984912: predicting synth_00128
+2026-11-24 15:38:47.173877: synth_00128, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:39:11.974845: predicting synth_00133
+2026-11-24 15:39:12.516242: synth_00133, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:39:37.225139: predicting synth_00138
+2026-11-24 15:39:37.825639: synth_00138, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:40:02.715952: predicting synth_00143
+2026-11-24 15:40:03.232882: synth_00143, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:40:27.936174: predicting synth_00148
+2026-11-24 15:40:28.593026: synth_00148, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:40:53.112552: predicting synth_00153
+2026-11-24 15:40:53.657216: synth_00153, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:41:18.294406: predicting synth_00158
+2026-11-24 15:41:18.937856: synth_00158, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:41:44.291307: predicting synth_00163
+2026-11-24 15:41:44.457026: synth_00163, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:42:09.402460: predicting synth_00168
+2026-11-24 15:42:09.961709: synth_00168, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:42:34.549107: predicting synth_00173
+2026-11-24 15:42:35.149791: synth_00173, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:42:59.654757: predicting synth_00178
+2026-11-24 15:43:00.344954: synth_00178, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:43:24.666995: predicting synth_00183
+2026-11-24 15:43:25.238398: synth_00183, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:43:50.316867: predicting synth_00188
+2026-11-24 15:43:50.906518: synth_00188, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:44:15.812258: predicting synth_00193
+2026-11-24 15:44:16.378582: synth_00193, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:44:41.306904: predicting synth_00198
+2026-11-24 15:44:42.014749: synth_00198, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:45:07.029408: predicting synth_00203
+2026-11-24 15:45:07.720893: synth_00203, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:45:32.516963: predicting synth_00208
+2026-11-24 15:45:32.715281: synth_00208, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:45:57.756043: predicting synth_00213
+2026-11-24 15:45:58.289575: synth_00213, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:46:23.623820: predicting synth_00218
+2026-11-24 15:46:23.827067: synth_00218, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:46:49.194829: predicting synth_00223
+2026-11-24 15:46:49.379622: synth_00223, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:47:14.146005: predicting synth_00228
+2026-11-24 15:47:14.827357: synth_00228, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:47:39.173698: predicting synth_00233
+2026-11-24 15:47:39.812186: synth_00233, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:48:04.684902: predicting synth_00238
+2026-11-24 15:48:04.874281: synth_00238, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:48:29.676378: predicting synth_00243
+2026-11-24 15:48:30.328651: synth_00243, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:48:55.092674: predicting synth_00248
+2026-11-24 15:48:55.628721: synth_00248, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:49:20.000373: predicting synth_00253
+2026-11-24 15:49:20.542923: synth_00253, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:49:45.589219: predicting synth_00258
+2026-11-24 15:49:45.775261: synth_00258, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:50:10.033966: predicting synth_00263
+2026-11-24 15:50:10.725961: synth_00263, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:50:35.492299: predicting synth_00268
+2026-11-24 15:50:36.038443: synth_00268, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:51:00.853495: predicting synth_00273
+2026-11-24 15:51:01.518636: synth_00273, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:51:25.831352: predicting synth_00278
+2026-11-24 15:51:26.385588: synth_00278, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:51:51.238852: predicting synth_00283
+2026-11-24 15:51:51.886833: synth_00283, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:52:16.623052: predicting synth_00288
+2026-11-24 15:52:17.222470: synth_00288, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:52:42.081845: predicting synth_00293
+2026-11-24 15:52:42.713097: synth_00293, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:53:07.510264: predicting synth_00298
+2026-11-24 15:53:08.065782: synth_00298, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:53:33.328284: predicting synth_00303
+2026-11-24 15:53:33.515790: synth_00303, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:53:58.983589: predicting synth_00308
+2026-11-24 15:53:59.222023: synth_00308, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:54:24.566729: predicting synth_00313
+2026-11-24 15:54:24.803721: synth_00313, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:54:49.116126: predicting synth_00318
+2026-11-24 15:54:49.666461: synth_00318, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:55:14.529083: predicting synth_00323
+2026-11-24 15:55:15.061569: synth_00323, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:55:39.999235: predicting synth_00328
+2026-11-24 15:55:40.529031: synth_00328, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:56:05.571164: predicting synth_00333
+2026-11-24 15:56:06.110265: synth_00333, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:56:30.820368: predicting synth_00338
+2026-11-24 15:56:31.355698: synth_00338, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:56:55.676115: predicting synth_00343
+2026-11-24 15:56:56.196259: synth_00343, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:57:20.994636: predicting synth_00348
+2026-11-24 15:57:21.544011: synth_00348, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:57:46.443856: predicting synth_00353
+2026-11-24 15:57:46.993475: synth_00353, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:58:11.682886: predicting synth_00358
+2026-11-24 15:58:12.175611: synth_00358, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:58:36.940096: predicting synth_00363
+2026-11-24 15:58:37.482912: synth_00363, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:59:02.533620: predicting synth_00368
+2026-11-24 15:59:03.067693: synth_00368, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:59:27.379230: predicting synth_00373
+2026-11-24 15:59:27.944897: synth_00373, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 15:59:52.903997: predicting synth_00378
+2026-11-24 15:59:53.544226: synth_00378, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:00:18.546887: predicting synth_00383
+2026-11-24 16:00:19.188908: synth_00383, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:00:44.417790: predicting synth_00388
+2026-11-24 16:00:44.617192: synth_00388, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:01:09.468810: predicting synth_00393
+2026-11-24 16:01:10.052077: synth_00393, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:01:34.433215: predicting synth_00398
+2026-11-24 16:01:34.985471: synth_00398, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:01:59.784558: predicting synth_00403
+2026-11-24 16:02:00.331551: synth_00403, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:02:25.002997: predicting synth_00408
+2026-11-24 16:02:25.542801: synth_00408, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:02:49.985881: predicting synth_00413
+2026-11-24 16:02:50.562142: synth_00413, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:03:15.173565: predicting synth_00418
+2026-11-24 16:03:15.716491: synth_00418, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:03:40.276518: predicting synth_00423
+2026-11-24 16:03:40.882322: synth_00423, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:04:05.221254: predicting synth_00428
+2026-11-24 16:04:05.786154: synth_00428, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:04:30.544486: predicting synth_00433
+2026-11-24 16:04:31.131061: synth_00433, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:04:56.044800: predicting synth_00438
+2026-11-24 16:04:56.685853: synth_00438, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:05:21.532338: predicting synth_00443
+2026-11-24 16:05:22.108876: synth_00443, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:05:47.454510: predicting synth_00448
+2026-11-24 16:05:47.647277: synth_00448, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:06:12.124760: predicting synth_00453
+2026-11-24 16:06:12.704058: synth_00453, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:06:38.188066: predicting synth_00458
+2026-11-24 16:06:38.429595: synth_00458, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:07:03.584080: predicting synth_00463
+2026-11-24 16:07:03.783939: synth_00463, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:07:28.531628: predicting synth_00468
+2026-11-24 16:07:29.128292: synth_00468, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:07:54.210669: predicting synth_00473
+2026-11-24 16:07:54.869347: synth_00473, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:08:19.820366: predicting synth_00478
+2026-11-24 16:08:20.362870: synth_00478, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:08:44.897539: predicting synth_00483
+2026-11-24 16:08:45.441500: synth_00483, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:09:10.103080: predicting synth_00488
+2026-11-24 16:09:10.657978: synth_00488, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:09:35.203454: predicting synth_00493
+2026-11-24 16:09:35.874691: synth_00493, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:10:01.164505: predicting synth_00498
+2026-11-24 16:10:01.363955: synth_00498, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:10:26.257297: predicting synth_00503
+2026-11-24 16:10:26.849155: synth_00503, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:10:51.268894: predicting synth_00508
+2026-11-24 16:10:51.842930: synth_00508, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:11:16.744769: predicting synth_00513
+2026-11-24 16:11:17.326196: synth_00513, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:11:42.566898: predicting synth_00518
+2026-11-24 16:11:42.768966: synth_00518, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:12:07.657180: predicting synth_00523
+2026-11-24 16:12:08.227718: synth_00523, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:12:32.989561: predicting synth_00528
+2026-11-24 16:12:33.543421: synth_00528, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:12:58.352029: predicting synth_00533
+2026-11-24 16:12:58.938914: synth_00533, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:13:23.498404: predicting synth_00538
+2026-11-24 16:13:24.095704: synth_00538, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:13:49.038386: predicting synth_00543
+2026-11-24 16:13:49.613051: synth_00543, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:14:14.465964: predicting synth_00548
+2026-11-24 16:14:15.102721: synth_00548, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:14:40.007276: predicting synth_00553
+2026-11-24 16:14:40.580738: synth_00553, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:15:05.431515: predicting synth_00558
+2026-11-24 16:15:05.963592: synth_00558, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:15:30.301238: predicting synth_00563
+2026-11-24 16:15:30.947244: synth_00563, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:15:55.803319: predicting synth_00568
+2026-11-24 16:15:56.464156: synth_00568, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:16:21.327819: predicting synth_00573
+2026-11-24 16:16:21.935112: synth_00573, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:16:46.703282: predicting synth_00578
+2026-11-24 16:16:47.243065: synth_00578, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:17:12.471691: predicting synth_00583
+2026-11-24 16:17:12.662551: synth_00583, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:17:37.085752: predicting synth_00588
+2026-11-24 16:17:37.748863: synth_00588, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:18:02.326439: predicting synth_00593
+2026-11-24 16:18:02.993372: synth_00593, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:18:28.224326: predicting synth_00598
+2026-11-24 16:18:28.408199: synth_00598, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:18:53.265720: predicting synth_00603
+2026-11-24 16:18:53.811241: synth_00603, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:19:18.840602: predicting synth_00608
+2026-11-24 16:19:19.497901: synth_00608, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:19:44.453015: predicting synth_00613
+2026-11-24 16:19:45.119686: synth_00613, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:20:10.169661: predicting synth_00618
+2026-11-24 16:20:10.868333: synth_00618, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:20:36.027963: predicting synth_00623
+2026-11-24 16:20:36.217184: synth_00623, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:21:01.434273: predicting synth_00628
+2026-11-24 16:21:01.629947: synth_00628, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:21:26.442332: predicting synth_00633
+2026-11-24 16:21:27.008501: synth_00633, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:21:51.906791: predicting synth_00638
+2026-11-24 16:21:52.450577: synth_00638, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:22:16.767759: predicting synth_00643
+2026-11-24 16:22:17.341329: synth_00643, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:22:42.171411: predicting synth_00648
+2026-11-24 16:22:42.735240: synth_00648, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:23:07.644224: predicting synth_00653
+2026-11-24 16:23:08.191026: synth_00653, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:23:33.865117: predicting synth_00658
+2026-11-24 16:23:34.115963: synth_00658, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:23:58.786651: predicting synth_00663
+2026-11-24 16:23:59.454838: synth_00663, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:24:23.884413: predicting synth_00668
+2026-11-24 16:24:24.428904: synth_00668, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:24:49.357481: predicting synth_00673
+2026-11-24 16:24:49.952067: synth_00673, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:25:14.641372: predicting synth_00678
+2026-11-24 16:25:15.192384: synth_00678, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:25:39.574485: predicting synth_00683
+2026-11-24 16:25:40.226033: synth_00683, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:26:05.233166: predicting synth_00688
+2026-11-24 16:26:05.933239: synth_00688, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:26:31.328245: predicting synth_00693
+2026-11-24 16:26:31.540544: synth_00693, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:26:55.854188: predicting synth_00698
+2026-11-24 16:26:56.401253: synth_00698, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:27:21.052258: predicting synth_00703
+2026-11-24 16:27:21.613878: synth_00703, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:27:46.480284: predicting synth_00708
+2026-11-24 16:27:47.159435: synth_00708, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:28:11.995417: predicting synth_00713
+2026-11-24 16:28:12.550472: synth_00713, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:28:37.288882: predicting synth_00718
+2026-11-24 16:28:37.824778: synth_00718, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:29:02.145078: predicting synth_00723
+2026-11-24 16:29:02.687699: synth_00723, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:29:27.048926: predicting synth_00728
+2026-11-24 16:29:27.589417: synth_00728, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:29:52.458011: predicting synth_00733
+2026-11-24 16:29:53.051407: synth_00733, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:30:18.026773: predicting synth_00738
+2026-11-24 16:30:18.842829: synth_00738, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:30:43.719086: predicting synth_00743
+2026-11-24 16:30:44.399451: synth_00743, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:31:08.872698: predicting synth_00748
+2026-11-24 16:31:09.646023: synth_00748, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:31:34.092755: predicting synth_00753
+2026-11-24 16:31:34.661604: synth_00753, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:31:59.858710: predicting synth_00758
+2026-11-24 16:32:00.083327: synth_00758, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:32:24.915251: predicting synth_00763
+2026-11-24 16:32:25.471155: synth_00763, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:32:50.616947: predicting synth_00768
+2026-11-24 16:32:51.149772: synth_00768, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:33:15.454778: predicting synth_00773
+2026-11-24 16:33:16.205603: synth_00773, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:33:40.702004: predicting synth_00778
+2026-11-24 16:33:41.465852: synth_00778, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:34:06.336871: predicting synth_00783
+2026-11-24 16:34:07.039901: synth_00783, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:34:31.754515: predicting synth_00788
+2026-11-24 16:34:32.284787: synth_00788, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:34:56.657530: predicting synth_00793
+2026-11-24 16:34:57.323298: synth_00793, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:35:21.406694: predicting synth_00798
+2026-11-24 16:35:21.981078: synth_00798, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:35:46.000328: predicting synth_00803
+2026-11-24 16:35:46.718190: synth_00803, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:36:11.405630: predicting synth_00808
+2026-11-24 16:36:12.113021: synth_00808, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:36:36.902683: predicting synth_00813
+2026-11-24 16:36:37.521118: synth_00813, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:37:02.170490: predicting synth_00818
+2026-11-24 16:37:02.759853: synth_00818, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:37:28.197284: predicting synth_00823
+2026-11-24 16:37:28.410364: synth_00823, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:37:53.329934: predicting synth_00828
+2026-11-24 16:37:53.874957: synth_00828, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:38:19.432188: predicting synth_00833
+2026-11-24 16:38:20.042816: synth_00833, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:38:44.855776: predicting synth_00838
+2026-11-24 16:38:45.381340: synth_00838, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:39:08.404300: predicting synth_00843
+2026-11-24 16:39:08.989637: synth_00843, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:39:21.634867: predicting synth_00848
+2026-11-24 16:39:22.220645: synth_00848, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:39:34.953604: predicting synth_00853
+2026-11-24 16:39:35.547035: synth_00853, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:39:48.079697: predicting synth_00858
+2026-11-24 16:39:48.714562: synth_00858, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:40:01.813116: predicting synth_00863
+2026-11-24 16:40:02.005879: synth_00863, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:40:14.743778: predicting synth_00868
+2026-11-24 16:40:15.321036: synth_00868, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:40:28.185147: predicting synth_00873
+2026-11-24 16:40:28.800327: synth_00873, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:40:41.546828: predicting synth_00878
+2026-11-24 16:40:42.236958: synth_00878, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:40:54.839898: predicting synth_00883
+2026-11-24 16:40:55.415354: synth_00883, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:41:08.317249: predicting synth_00888
+2026-11-24 16:41:08.895642: synth_00888, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:41:21.377093: predicting synth_00893
+2026-11-24 16:41:21.972913: synth_00893, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:41:34.713078: predicting synth_00898
+2026-11-24 16:41:35.286892: synth_00898, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:41:47.772655: predicting synth_00903
+2026-11-24 16:41:48.324552: synth_00903, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:42:00.820774: predicting synth_00908
+2026-11-24 16:42:01.554362: synth_00908, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:42:14.027783: predicting synth_00913
+2026-11-24 16:42:14.638643: synth_00913, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:42:27.172709: predicting synth_00918
+2026-11-24 16:42:27.850052: synth_00918, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:42:40.448732: predicting synth_00923
+2026-11-24 16:42:41.046844: synth_00923, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:42:53.695428: predicting synth_00928
+2026-11-24 16:42:54.280377: synth_00928, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:43:06.737845: predicting synth_00933
+2026-11-24 16:43:07.413720: synth_00933, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:43:19.936166: predicting synth_00938
+2026-11-24 16:43:20.654757: synth_00938, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:43:33.100477: predicting synth_00943
+2026-11-24 16:43:33.632365: synth_00943, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:43:46.670983: predicting synth_00948
+2026-11-24 16:43:47.330357: synth_00948, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:44:00.011686: predicting synth_00953
+2026-11-24 16:44:00.583435: synth_00953, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:44:13.249075: predicting synth_00958
+2026-11-24 16:44:13.839980: synth_00958, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:44:26.337543: predicting synth_00963
+2026-11-24 16:44:26.890572: synth_00963, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:44:39.331471: predicting synth_00968
+2026-11-24 16:44:39.887144: synth_00968, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:44:52.395792: predicting synth_00973
+2026-11-24 16:44:52.965452: synth_00973, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:45:05.478373: predicting synth_00978
+2026-11-24 16:45:06.031166: synth_00978, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:45:18.476594: predicting synth_00983
+2026-11-24 16:45:19.069981: synth_00983, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:45:31.625741: predicting synth_00988
+2026-11-24 16:45:32.258298: synth_00988, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:45:45.044191: predicting synth_00993
+2026-11-24 16:45:45.683227: synth_00993, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:45:58.211911: predicting synth_00998
+2026-11-24 16:45:58.818431: synth_00998, shape torch.Size([1, 388, 500, 239]), rank 0
+2026-11-24 16:48:17.667691: Validation complete
+2026-11-24 16:48:17.667775: Mean Validation Dice:  0.8162153086214953

@@ -1,0 +1,9 @@
+paired rows: 15168 (948 cases); nxb16 only: 0, nxb18 only: 0
+
+mean Dice of the 16 structures, nxb16 -> nxb18 (paired difference):
+  FLAIR  3T   n= 163  0.611 -> 0.606  (-0.004 +- 0.017, 50% improved, p=1.3e-01)
+  FLAIR  7T   n= 104  0.594 -> 0.602  (+0.007 +- 0.013, 71% improved, p=5.3e-07)
+  T1w    3T   n= 163  0.628 -> 0.641  (+0.013 +- 0.011, 91% improved, p=2.2e-23)
+  T1w    7T   n= 255  0.641 -> 0.643  (+0.002 +- 0.009, 64% improved, p=3.2e-06)
+  T2w    3T   n= 162  0.505 -> 0.602  (+0.097 +- 0.035, 100% improved, p=2.5e-28)
+  T2w    7T   n= 101  0.508 -> 0.589  (+0.082 +- 0.024, 100% improved, p=2.7e-18)

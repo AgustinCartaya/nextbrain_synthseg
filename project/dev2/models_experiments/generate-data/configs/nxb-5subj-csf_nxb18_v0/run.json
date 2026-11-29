@@ -1,0 +1,6 @@
+{
+  "labels": "simplified_trees_and_labels/data/outputs/nxbsimplified_csf/labels",
+  "levels": {"nxb_all": "nxbsimplified-csf", "nxb18": "nxb18"},
+  "out": "data/synthetic/nxb-5subj-csf/nxb18/v0",
+  "n": 1000
+}

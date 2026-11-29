@@ -74,7 +74,7 @@ def evaluate_case(item, cache_dir=None):
     try:
         pred_img = nib.load(pred_path)
         pred = np.rint(np.asanyarray(pred_img.dataobj)).astype(np.int64)
-        cache = cache_dir / contrast / field / f"{case}.nii.gz" if cache_dir else None
+        cache = cache_dir / contrast / field / f"{case}_0000.nii.gz" if cache_dir else None
         gt, gt_img = load_gt(gt_path, cache)
         resampled = False
         if gt.shape != pred.shape or not np.allclose(gt_img.affine, pred_img.affine, atol=1e-3):
@@ -143,8 +143,8 @@ def main():
     p.add_argument("--gt_dir", type=Path, default=GT_DIR)
     p.add_argument("--out_dir", type=Path, default=HERE / "results")
     p.add_argument("--workers", type=int, default=16, help="parallel cases (default 16; ~8 s and a few GB per case)")
-    p.add_argument("--cache_gt", nargs="?", const=HERE / "gt_nxb16_cache", type=Path, default=None,
-                   help="save/reuse the NextBrain segs mapped to nxb16 (default folder: ./gt_nxb16_cache)")
+    p.add_argument("--cache_gt", nargs="?", const=TRAIN_ROOT / "data_shared" / "test" / "mrixfields" / "segmentations" / "nextbrain_nxb16", type=Path, default=None,
+                   help="save/reuse the NextBrain segs mapped to nxb16 (default folder: data_shared/test/mrixfields/segmentations/nextbrain_nxb16)")
     args = p.parse_args()
 
     pred_dirs, gt_dirs = list_dirs(args.pred_dir), list_dirs(args.gt_dir)

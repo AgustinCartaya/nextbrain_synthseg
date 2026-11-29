@@ -1,0 +1,64 @@
+FLAIR/3T: 163 cases (0 without prediction, 0 without reference)
+FLAIR/7T: 104 cases (0 without prediction, 0 without reference)
+T1w/3T: 163 cases (0 without prediction, 0 without reference)
+T1w/7T: 255 cases (0 without prediction, 0 without reference)
+T2w/3T: 162 cases (0 without prediction, 0 without reference)
+T2w/7T: 101 cases (0 without prediction, 0 without reference)
+  20/948
+  40/948
+  60/948
+  80/948
+  100/948
+  120/948
+  140/948
+  160/948
+  180/948
+  200/948
+  220/948
+  240/948
+  260/948
+  280/948
+  300/948
+  320/948
+  340/948
+  360/948
+  380/948
+  400/948
+  420/948
+  440/948
+  460/948
+  480/948
+  500/948
+  520/948
+  540/948
+  560/948
+  580/948
+  600/948
+  620/948
+  640/948
+  660/948
+  680/948
+  700/948
+  720/948
+  740/948
+  760/948
+  780/948
+  800/948
+  820/948
+  840/948
+  860/948
+  880/948
+  900/948
+  920/948
+  940/948
+  948/948
+
+mean Dice over the 16 structures (mean +- std over cases):
+  FLAIR  3T   n= 163  Dice 0.637 +- 0.022   |vol err| 40.0%
+  FLAIR  7T   n= 104  Dice 0.636 +- 0.025   |vol err| 36.3%
+  T1w    3T   n= 163  Dice 0.664 +- 0.018   |vol err| 37.5%
+  T1w    7T   n= 255  Dice 0.668 +- 0.012   |vol err| 36.7%
+  T2w    3T   n= 162  Dice 0.629 +- 0.035   |vol err| 35.3%
+  T2w    7T   n= 101  Dice 0.620 +- 0.022   |vol err| 37.1%
+
+results in /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/evaluation_emis/mrixfields/nextbrain_nxb18/results

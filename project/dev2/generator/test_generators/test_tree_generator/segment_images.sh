@@ -3,7 +3,7 @@
 
 set -e
 
-MODE="exvivo" #exvivo or invivo
+MODE="invivo" #exvivo or invivo
 INPUT_DIR="/home/agustin/phd/synthseg_nextbrain/project/dev2/generator/test_generators/test_tree_generator/data/outputs/deterministic/images"
 
 OUTPUT_DIR="/home/agustin/phd/synthseg_nextbrain/project/dev2/generator/test_generators/test_tree_generator/data/outputs/deterministic/segmentation_nextbrain_${MODE}"

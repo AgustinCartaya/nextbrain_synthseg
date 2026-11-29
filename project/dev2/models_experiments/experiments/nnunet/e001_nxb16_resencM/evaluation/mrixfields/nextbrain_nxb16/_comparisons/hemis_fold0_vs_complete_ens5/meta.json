@@ -1,0 +1,11 @@
+{
+  "command": "python compare.py --gt nextbrain_nxb16 --ref e001_nxb16_resencM/complete_ens5 --ref_name whole --cand e001_nxb16_resencM/hemis_fold0 --cand_name hemis --out_dir ../../experiments/nnunet/e001_nxb16_resencM/evaluation/mrixfields/nextbrain_nxb16/_comparisons/hemis_fold0_vs_complete_ens5/results --prefix compare_nxb16",
+  "cwd": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/evaluation/code",
+  "date": "2026-11-26T23:52:33",
+  "user": "agustin",
+  "conda_env": "nxb",
+  "git_commit": "f036c57dda1bef0f6e84b9893a97f5dd832de842",
+  "comparison": "hemis vs whole",
+  "reference": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e001_nxb16_resencM/evaluation/mrixfields/nextbrain_nxb16/complete_ens5/results/per-case.csv",
+  "candidate": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e001_nxb16_resencM/evaluation/mrixfields/nextbrain_nxb16/hemis_fold0/results/per-case.csv"
+}

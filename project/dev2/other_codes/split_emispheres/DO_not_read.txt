@@ -1,0 +1,15 @@
+ok, lets create a second version of both codes. first let's organize this into folders, the existing code will go to
+  /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/split_emispheres/version_1 folder and the new one will
+  go to /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/split_emispheres/version_2. inside the output data
+  folder the same. 
+  
+  
+  for the version_2: 
+  - split_hemis.py: let's try not to crop the images along the exis that are
+  not cropped, and the affine matrix should put this image in the corresponding part of the space, i mean. if I open
+  left and right in itk-snap it should show the whole brain no ovrlapping.
+
+  the if I do that, combining bak the images should jut be creating a map 
+
+
+rerun the split without crop and update the notebook. I deleted the

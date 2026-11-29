@@ -1,0 +1,17 @@
+model:   /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/nnUNet_results/Dataset102_nxb18/nnUNetTrainer__nnUNetResEncUNetMPlans__3d_fullres (folds 0 1 2 3 4)
+input:   /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/data_shared/test/mrixfields/images
+output:  /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/predictions/mrixfields
+GPUs:    1 2 3   (NPP=4 NPS=4 per GPU)
+postprocessing: no
+  FLAIR/3T: 163 images
+  FLAIR/7T: 104 images
+  T1w/3T: 163 images
+  T1w/7T: 255 images
+  T2w/3T: 162 images
+  T2w/7T: 101 images
+start:   mar 24 nov 2026 17:18:22 UTC
+worker 0 on GPU 1: pid 644456, log /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/predictions/mrixfields/logs/gpu1_part0.log
+worker 1 on GPU 2: pid 644457, log /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/predictions/mrixfields/logs/gpu2_part1.log
+worker 2 on GPU 3: pid 644458, log /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/predictions/mrixfields/logs/gpu3_part2.log
+  FLAIR/3T: 163 / 163 predicted
+  FLAIR/7T: 46 / 104 predicted

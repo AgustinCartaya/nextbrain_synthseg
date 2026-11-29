@@ -12,7 +12,7 @@ md("""
 Each section shows one finding of `results_summary.md`, first as numbers (from `results/*.csv`), then on
 real images: **image | NextBrain (mapped to nxb16) | nxb16 prediction | disagreement**.
 
-- NextBrain segmentations: the mapped copies in `gt_nxb16_cache/` written by `evaluate.py --cache_gt`
+- NextBrain segmentations: the mapped copies in `data_shared/test/mrixfields/segmentations/nextbrain_nxb16/` written by `evaluate.py --cache_gt`
   (identical to `map_segmentation(seg, "nxb16")`); the original NextBrain labels are read from
   `data_shared/test/mrixfields/segmentations/nextbrain/` to name the structures involved.
 - Sections 1–2 (numbers, confusion matrices) cover **3T and 7T**. The image sections 3–8 use **3T**; section 9
@@ -34,7 +34,7 @@ from IPython.display import display
 HERE = Path.cwd()                      # .../evaluation/mrixfields/nextbrain_nxb16
 TRAIN = HERE.parents[4]                # fixed_tree_training
 RES = HERE / "results"
-CACHE = HERE / "gt_nxb16_cache"
+CACHE = TRAIN / "data_shared/test/mrixfields/segmentations/nextbrain_nxb16"
 PRED = TRAIN / "models/nxb16/predictions/mrixfields"
 IMG = TRAIN / "data_shared/test/mrixfields/images"
 NBRAW = TRAIN / "data_shared/test/mrixfields/segmentations/nextbrain"
@@ -84,7 +84,7 @@ def load_case(contrast, case, raw=False, field=None):
     im = canon(nib.load(IMG / contrast / FIELD / f"{case}_0000.nii.gz"))
     d = dict(contrast=contrast, case=case, zooms=im.header.get_zooms()[:3],
              img=np.asanyarray(im.dataobj).astype(np.float32),
-             gt=np.asanyarray(canon(nib.load(CACHE / contrast / FIELD / f"{case}.nii.gz")).dataobj).astype(np.uint8),
+             gt=np.asanyarray(canon(nib.load(CACHE / contrast / FIELD / f"{case}_0000.nii.gz")).dataobj).astype(np.uint8),
              pred=np.asanyarray(canon(nib.load(PRED / contrast / FIELD / f"{case}.nii.gz")).dataobj).astype(np.uint8))
     if raw:
         d["raw"] = np.asanyarray(canon(nib.load(NBRAW / contrast / FIELD / f"{case}_0000.nii.gz")).dataobj).astype(np.int32)
@@ -234,7 +234,7 @@ predictions and the cached mapped NextBrain segmentations, then saved to `result
 code(r'''
 def conf_case(item):
     c, f, case = item
-    gt = np.asanyarray(nib.load(CACHE / c / f / f"{case}.nii.gz").dataobj).astype(np.int64)
+    gt = np.asanyarray(nib.load(CACHE / c / f / f"{case}_0000.nii.gz").dataobj).astype(np.int64)
     pr = np.asanyarray(nib.load(PRED / c / f / f"{case}.nii.gz").dataobj).astype(np.int64)
     return c, np.bincount(gt.ravel() * 17 + pr.ravel(), minlength=289).reshape(17, 17)
 

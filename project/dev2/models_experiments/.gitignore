@@ -1,0 +1,23 @@
+# Large / regenerable content: not in git (code, configs, notes, registry and result tables are)
+data/synthetic/*/*/*/images/
+data/synthetic/*/*/*/labels/
+data/synthetic/*/*/*/meta/templates/
+data/real/*/images/
+data/real/*/gt/
+cache/
+experiments/*/*/train/nnUNet_raw/
+experiments/*/*/train/nnUNet_preprocessed/
+experiments/*/*/train/nnUNet_results/
+experiments/*/*/predictions/*/*/*/
+!experiments/*/*/predictions/*/*/meta/
+_work/
+_migration/tmp/
+studies/*/experiments/inputs/
+studies/*/experiments/preds/
+*.nii.gz
+*.b2nd
+*.pth
+*.npz
+__pycache__/
+*.log
+!_migration/logs/*.log

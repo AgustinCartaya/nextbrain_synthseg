@@ -1,0 +1,25 @@
+CLAUDE WROTE THIS
+
+To do in the future:
+- FLAIR 3T sub-P* (20 thick-slice scans): nxb18 is worse than nxb16 in every case (-0.038), the NextBrain
+  white brainstem goes to GM / cerebellum GM and SN/STN/RN shrinks (results_summary.md point 4). Find out
+  why only these scans (slice thickness? contrast?) and whether the generator's resolution / FLAIR
+  simulation covers them. Also being looked at in models_training/nxb18_brainstem_problem/.
+- Very enlarged T2w ventricles (sub-R0370, sub-R0411): ventricles still smaller than SuperSynth and some tissue
+  labels in the middle; check whether the training label maps contain ventricles that large.
+- FLAIR ventricles (dark, like the suppressed background): lowest ventricle Dice vs SuperSynth (0.74-0.80),
+  some periventricular WM labeled ventricle.
+- CSF: no reference with the same definition (SuperSynth CSF is all extra-cerebral CSF, NextBrain has none).
+  A fair CSF score needs a reference restricted to the rim definition of the training labels.
+- Unchanged from nxb16: pons / basis pontis definition (NextBrain `pons` -> gray brainstem nuclei),
+  poor tiny structures (white hypothalamus, cerebellar other, hippocampal WM, gray brainstem nuclei),
+  sub-R0821 7T B1 inhomogeneity.
+- Include SuperSynth visualization to see if deep GM structures share a border with cortex (from nxb16 TODO).
+- Train nxbsimplified_csf (Dataset101, 233 labels): raw dataset already generated.
+
+Already done (2026-11-24/25):
+- nextbrain_nxb18/evaluate.py: 16 nxb16 structures vs NextBrain (mapped references read-only from the nxb16
+  cache), + per_case_csf.csv and 17x19 confusion matrices. Results: results/, log eval_3T_7T.log.
+- nextbrain_nxb18/compare_nxb16.py: paired comparison with nxb16 (Wilcoxon), results/compare_nxb16_*.csv.
+- supersynth_ventricles_csf/evaluate.py: ventricles / CSF vs SuperSynth (T1w, T2w, FLAIR; 3T, 7T).
+- nextbrain_nxb18/results_summary.md, make_results_visual.py -> results_visual.ipynb (executed).

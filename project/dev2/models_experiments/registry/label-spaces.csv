@@ -1,0 +1,6 @@
+label_space,n_labels_incl_background,merged_from,tree,merge_script,notes
+nxbsimplified,231,(base),simplified_trees_and_labels/data/outputs/nxbsimplified/nextbrain_tree_allen_gyral_simplified.json,simplified_trees_and_labels/nxballen_to_nxbsimplified.py,"base GT of every nxb-5subj image"
+nxbsimplified-csf,233,(base),simplified_trees_and_labels/data/outputs/nxbsimplified_csf/nextbrain_tree_allen_gyral_simplified_csf.json,simplified_trees_and_labels/nxbsimplified_to_nxbsimplified_csf.py,"nxbsimplified + ventricles + CSF; base GT of nxb-5subj-csf"
+nxb16,17,nxbsimplified,simplified_trees_and_labels/data/outputs/nxb16/nextbrain_tree_nxb16.json,simplified_trees_and_labels/nxbsimplified_to_nxb16.py,"16 structures; also the common space to compare nxb16 / nxb18 models on NextBrain"
+nxb18,19,nxbsimplified-csf,simplified_trees_and_labels/data/outputs/nxb18/nextbrain_tree_nxb18.json,simplified_trees_and_labels/nxbsimplified_csf_to_nxb18.py,"nxb16 + ventricles (17) + CSF (18)"
+nxbsupersynth,19,nxbsimplified,simplified_trees_and_labels/data/outputs/nxbsupersynth/nextbrain_tree_nxbsupersynth.json,simplified_trees_and_labels/nxbsimplified_to_nxbsupersynth.py,"18 SuperSynth-like structures (right ids for both sides)"

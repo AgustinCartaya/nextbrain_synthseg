@@ -1,0 +1,7 @@
+To do (emis evaluation, 2026-11-25):
+- Separate the effects mixed in emis vs whole: (a) predict the whole images with fold 0 only, (b) the whole
+  skull-stripped images (SuperSynth mask) with fold 0. Then emis vs (a) = hemisphere split, (a) vs (b) = skull strip.
+- Predict emis with all 5 folds (the final comparison should be 5 folds vs 5 folds).
+- Gray brainstem nuclei are over-segmented more (+225–270 % volume); white brainstem nuclei worse on T1w.
+- CSF vs SuperSynth worse (less CSF predicted): check whether the hemisphere mask cuts the outer CSF.
+- Open points of ../evaluation/TODO.txt not related to the brainstem are still valid.

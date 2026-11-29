@@ -1,0 +1,305 @@
+Feedback on models_experiments_structure.txt + proposed architecture
+====================================================================
+(2026-11-26, v2. Based on the proposal and on what exists today in models_training/
+fixed_tree_training/, fixed_tree_training_csf/, evaluations_across_models/ and dev2/.
+Nothing was moved or created.)
+
+v2 changes, after your clarifications:
+  - synthetic images = training + validation; real images = test only.
+  - the base GT of every synthetic image is nxbsimplified; other label spaces are merges of it.
+  - the "nxb16" level in data/ is the INTENSITY tree (which tissues get distinct intensities in
+    the generated image), not the GT. That is a real property of the images, so that level is
+    correct where you put it (v1 of this feedback said the opposite; that point is withdrawn).
+v3: no separate top-level code/ folder. Training code lives inside each family
+    (experiments/<family>/code/), evaluation code inside evaluation/code/, generation code in
+    generate_data/ (rule R6).
+
+
+PART 1. FEEDBACK ON THE PROPOSAL
+================================
+
+What is good
+------------
+- Splitting the project into  data / generate_data / training / evaluation  is right.
+  Today every training folder (fixed_tree_training, fixed_tree_training_csf) holds its own data,
+  generator, scripts, models, predictions and evaluations, so every new idea copies all of it.
+- data/synthetic/<origin>/<intensity_tree>/<version> is a good order for the images: each level
+  changes the generated images (origin = which label maps, intensity tree = which tissues get
+  distinct intensities, version = the rest of the generator config).
+  Checked in the generator configs: "principal" is nxb16 in fixed_tree_training and nxb18 in
+  fixed_tree_training_csf, i.e. the intensity tree; the GT tree is nxbsimplified(_csf).
+- The four axes are the right ones:
+      model family    nnunet, unet (hand-made), INR, transformer, ...
+      training data   synthetic origin + intensity tree + version
+      label space     what the model learns to segment: nxb16, nxb18, nxbsupersynth, nxbsimplified, ...
+      variations      loss, architecture, hyper-parameters, folds, ...
+
+Points to fix
+-------------
+1) Two meanings of "nxb16". The same names (nxb16, nxb18, ...) are used for two different things:
+       intensity tree   property of the IMAGES (data/)
+       label space      property of the MODEL target (experiment)
+   They are independent: today nxbsupersynth and nxbsimplified were trained on images whose
+   intensity tree is nxb16. Name the two explicitly everywhere (folder name, config keys:
+   `intensity_tree:` vs `label_space:`), otherwise "the nxb16 model" will be ambiguous.
+
+2) Labels go inside the dataset, not as a level. Since every synthetic image has the
+   nxbsimplified GT and the other label spaces are merges of it, store
+       <version>/labels/nxbsimplified/          always (the base GT)
+       <version>/labels/<merged_space>/         only the merges that were materialised
+   and make the merges with one script per mapping (label_spaces/mappings/). A model with a new
+   label space then needs no new images, only a new merge.
+
+3) The base GT is not always exactly "nxbsimplified": fixed_tree_training_csf uses
+   nxbsimplified_csf (nxbsimplified + ventricles + CSF, from label maps with CSF added).
+   Decide where that goes:
+     a) as part of the origin:  nxb_5subj  vs  nxb_5subj_csf  (different input label maps)
+        -> base GT always called by its real name (nxbsimplified / nxbsimplified_csf)
+     b) or treat nxbsimplified_csf as THE base from now on (if all future generations add CSF).
+   (a) is what I would do; it is used below.
+
+4) train / val as folders. Train and val are both synthetic and come from the same generation, so
+   they should not be separate folders: images live once, the split is a file
+   (splits/5fold_by_template.json, as today with splits_final.json). Different experiments may
+   use different splits of the same images. Real data = test, so data/real/ has no split.
+
+5) Nothing says where predictions, evaluations, comparisons, caches and "variations" go. That is
+   where things get lost today (evaluation vs evaluation_emis, predictions vs predictions_emis,
+   compare_nxb16.py inside nxb18, GT cache of nxb16 read by nxb18, ...).
+
+6) Problems in the current folders that the new structure must prevent:
+   - nnU-Net dataset IDs collide: Dataset102_nxb16 and Dataset102_nxb18, Dataset101_nxbsimplified
+     and Dataset101_nxbsimplified_csf.
+   - Scripts copied between folders (01..06_*.sh, make_splits.py, map_labels.py, evaluate.py) that
+     differ only in names/paths; a fix in one copy is not in the others.
+   - Paths like HERE.parents[6] hard-code the current layout; any move breaks them.
+   - Cross-dependencies not written anywhere (data_shared/test symlinked from the other training,
+     GT cache of one model used by another).
+   - Large regenerable files (shared_preprocessed: 160 + 88 GB with data_shared) mixed with
+     irreplaceable ones, so cleaning disk is risky.
+
+
+PART 2. PROPOSED ARCHITECTURE
+=============================
+
+Key idea: separate WHAT DOES NOT CHANGE (data, label spaces, code) from WHAT YOU RUN
+(experiments). Folders = how to FIND things; config + registry = what things ARE.
+
+models_experiments/
+    README.md                      the rules below + "how to add a dataset / experiment"
+    registry/                      SMALL text files, git-tracked, single source of truth
+        label_spaces.csv           name, n labels, parent (merged from), tree, mapping script
+        datasets.csv               one row per synthetic version / real test set
+        experiments.csv            one row per trained model
+        nnunet_ids.csv             every nnU-Net DatasetXXX ever used (never reused)
+
+    label_spaces/                  (or keep dev2/simplified_trees_and_labels and point to it)
+        <label_space>/             tree.json, labels.json (index -> name), README
+        mappings/<src>__to__<dst>.py|json   nxbsimplified__to__nxb16, nxb18__to__nxb16,
+                                            nextbrain__to__nxb16, ...
+
+    data/
+        synthetic/                 TRAIN + VAL
+            <origin>/              nxb_5subj, nxb_5subj_csf, nextbrain_segs, ...
+                <intensity_tree>/  nxb16, nxb18, ...  (tissues with distinct intensities)
+                    <version>/     v0, v1 ... = one generation run, IMMUTABLE once finished
+                        config.json        frozen copy of the generator config
+                        README.md          what changes vs previous version, date, git commit, n cases
+                        logs/
+                        images/            synth_XXXXX.nii.gz
+                        labels/<base>/     nxbsimplified or nxbsimplified_csf (always)
+                        labels/<merged>/   nxb16, nxbsupersynth, nxb18 ... (merges of the base)
+                        meta/              plans/ templates/ trees/ (generator side outputs)
+                        splits/<split>.json  5fold_by_template.json, ...
+        real/                      TEST only
+            <test_set>/            mrixfields, ...
+                README.md, cases.csv       (case, subject, group, contrast, field, ...)
+                images/<input_form>/       complete/, hemis/  (same images, different input form)
+                gt/<gt_source>/<label_space>/
+                                   nextbrain/native, nextbrain/nxb16, supersynth/native, ...
+                                   (merged GTs made by script from native + mapping)
+
+    generate_data/                 CODE that makes data/synthetic: launch scripts, configs
+                                   (the generator library itself stays in dev2/generator).
+                                   Output always goes to data/synthetic/...
+
+    experiments/                   (your "training/") code and runs of each family TOGETHER
+        <family>/                  nnunet, unet, inr, transformer, ...
+            README.md              how to run an experiment of this family, step by step
+            code/                  the family code, ONE copy shared by all its experiments
+                                   nnunet: env.sh, 01_preprocess.sh .. 06_predict.sh,
+                                           make_splits.py, map_labels.py, share_images.py
+                                   unet:   models/ losses/ train.py predict.py ...
+                                   all scripts take the experiment folder (or exp_id) as argument
+                                   and read its config.yaml; no paths written inside the scripts
+            <exp_id>/              one trained model (all its folds)
+                config.yaml        train data (origin/intensity_tree/version), split,
+                                   label_space (target), hyper-parameters, architecture/loss
+                                   names (for hand-made families), parent exp, nnunet dataset id
+                NOTES.md           why, what changes vs parent, decisions, problems, 1-line result
+                meta/              code_version.txt (git commit) + code_snapshot/ copied
+                                   AUTOMATICALLY at launch (what code really ran)
+                train/             family-specific (nnUNet_raw/ nnUNet_preprocessed/
+                                   nnUNet_results/ for nnunet; checkpoints/ for others), logs/
+                predictions/<test_set>/<pred_variant>/<contrast>/<field>/*.nii.gz + run.sh, meta.json
+                evaluation/<test_set>/<gt_source>-<label_space>/<pred_variant>/
+                                   run.sh  meta.json  eval.log  results/  summary.md
+                evaluation/<test_set>/<gt>/_comparisons/<variantA>__vs__<variantB>/
+
+    evaluation/                    (your "evaluation/") evaluation code + ACROSS-experiment results
+        code/                      evaluate.py, compare.py, leaderboard.py: ONE copy used by all
+                                   families (evaluation does not depend on the family, only on
+                                   predictions + GT), writes into experiments/.../evaluation/
+        <test_set>/<label_space>/
+            leaderboard.csv (+ notebook)   one row per (exp, pred_variant, gt), built by globbing
+            <name>/  members.txt  run.sh  results/   paired comparisons; read experiments' CSVs only
+
+    (small Python helpers used everywhere, e.g. registry -> paths, label merging, io:
+     dev2/libraries/, which already exists, instead of a new folder)
+
+    cache/                         EVERYTHING HERE CAN BE DELETED AND REBUILT
+        nnunet_preprocessed/<origin>/<intensity_tree>/<version>/<plans>/   (today shared_preprocessed)
+        gt_merged/<test_set>/<gt_source>-<label_space>/
+
+Why this shape
+--------------
+- Code lives NEXT TO WHAT IT PRODUCES, at the level where it is shared: generation code next to
+  data (generate_data/), training code inside its family (experiments/<family>/code/), evaluation
+  code inside evaluation/. Opening a family folder shows how it is trained AND every model trained
+  with it. Still one copy per family (not one per experiment), so a fix reaches every new
+  experiment, and meta/code_snapshot keeps what each old experiment really ran.
+- data/ and label_spaces/ depend on nothing; experiments depend on data + label spaces + code;
+  cross evaluation depends on experiments. Arrows go one way, so deleting an experiment never
+  breaks another one.
+- An experiment = (training images) x (target label space) x (family + variations). The images
+  are found by path in data/; the label space is a folder in labels/ of those images; the rest is
+  config.yaml. So "train nxbsupersynth on nxb16-intensity images" needs no new data folder.
+- Only 2 levels to reach a model (experiments/<family>/<exp_id>), because the family changes the
+  code and the internal layout. Everything else is in config.yaml and registry/experiments.csv,
+  where you can filter ("all models with label space nxb18", "all trained on intensity nxb18").
+- Inside an experiment the three variant levels match what you change after training: how you
+  predict (pred_variant), against what (gt), how you compare (comparisons). That is
+  evaluations_organizations_feedback.txt applied inside each experiment.
+
+
+PART 3. RULES
+=============
+
+R1. Where does a change go?  (the rule that avoids most confusion)
+    - changes the IMAGES (origin label maps, intensity tree, generator parameters)
+          -> new data/synthetic/<origin>/<intensity_tree>/<version>
+    - changes only the GT of existing images (a new merge of nxbsimplified)
+          -> new labels/<label_space>/ in the existing version (adding is allowed; nothing
+             existing is edited) + mapping in label_spaces/
+    - needs retraining (data, label space, loss, architecture, hyper-param, split)
+          -> NEW experiment, with `parent: <exp_id>` in config.yaml
+    - only changes inference (hemis/complete, fold0/ensemble, TTA, checkpoint, post-processing)
+          -> new pred_variant inside the same experiment
+    - only changes scoring (another GT, another label mapping, another metric)
+          -> new gt folder / new results inside evaluation/
+    - folds of a cross-validation are NOT variants: they are part of one experiment.
+
+R2. Data is immutable. A finished version folder is never regenerated or edited in place
+    (except adding a new labels/<merged>/ or splits/<split>.json, R1). A different generator config
+    means a new version. Experiments refer to it, so old experiments stay reproducible.
+
+R3. Synthetic = train + val, real = test. Never train or tune on data/real/. Validation is
+    always a split file of the synthetic images, never a separate folder.
+
+R4. Intensity tree and label space are never mixed: data/ paths use the intensity tree, experiment
+    configs and evaluation paths use the label space, both are written in config.yaml.
+
+R5. One home per file. Everything else links to it (symlink / hard link) or refers to it by ID.
+    Every link is created by a script (never by hand), so it can be rebuilt.
+
+R6. Code lives next to what it produces, one copy per level where it is shared:
+      generate_data/              -> data/synthetic
+      experiments/<family>/code/  -> experiments/<family>/<exp_id>/
+      evaluation/code/            -> experiments/.../evaluation/ and evaluation/<test_set>/
+    Inside data/ and <exp_id>/ there is no hand-written code: only config.yaml, run.sh (exact
+    command that was run) and meta/code_snapshot (automatic copy at launch, never edited).
+    Scripts take IDs / folders as arguments (--exp e004 --test mrixfields --variant ...).
+    Changing the training code:
+      - new option (loss, block, augmentation) -> add it to the family code behind a config key
+        whose default keeps the old behaviour, so old configs still mean the same thing;
+      - a fundamentally different model (different training loop, framework) -> new family.
+
+R7. Every run (generation, training, prediction, evaluation) writes meta.json: command, date,
+    git commit, conda env, input IDs/paths, n cases done / failed.
+
+R8. Fixed file names in every leaf (results/per_case.csv, results/summary.csv,
+    results/missing.csv, ...), so leaderboards and comparisons are made by globbing, never by
+    paths typed by hand.
+
+R9. Every GT, prediction and evaluation states its label space. Models with different label
+    spaces are compared only in a common space, through a mapping in label_spaces/mappings/, and
+    the comparison folder is under that common space.
+
+R10. IDs and names
+    - exp_id = sequential number + short slug, e.g. e004-nxb18-resencM. The number guarantees
+      uniqueness and order; the slug is only for humans (the truth is config.yaml).
+    - lowercase; "_" inside a field, "-" between fields, "__vs__" / "__to__" between two things.
+    - nnU-Net DatasetXXX IDs come from registry/nnunet_ids.csv and are never reused.
+
+R11. The registry is updated when a dataset / experiment is created and when its status changes
+     (planned / running / trained / evaluated / abandoned). Abandoned experiments are not deleted:
+     keep config.yaml, NOTES.md, logs and results; heavy files (checkpoints, predictions) can go.
+
+R12. Regenerable vs irreplaceable: anything in cache/ may be deleted at any time. Original data
+     outside the project (e.g. /home/Data/MRIXFIELDS, where the nextbrain derivatives are the
+     only copy) is only linked, never moved or written to.
+
+R13. One README per level (data version, test set, experiment, cross evaluation) with one line of
+     "what is this" at the top; NOTES.md holds the history. The top README lists the rules.
+
+
+PART 4. HOW TODAY'S FOLDERS WOULD MAP (example, not to do now)
+==============================================================
+
+data/synthetic/nxb_5subj/nxb16/v0/          <- fixed_tree_training/data_shared/generation
+    labels/nxbsimplified/  labels/nxb16/  labels/nxbsupersynth/
+data/synthetic/nxb_5subj_csf/nxb18/v0/      <- fixed_tree_training_csf/data_shared/generation
+    labels/nxbsimplified_csf/  labels/nxb18/
+data/real/mrixfields/                        <- fixed_tree_training/data_shared/test/mrixfields
+    images/complete/ (today images/)  images/hemis/ (today images_emis/)
+    gt/nextbrain/native/  gt/nextbrain/nxb16/  gt/supersynth/native/
+
+registry/experiments.csv
+    exp_id,                        family, train data (origin/intensity/version), label_space,      nnunet_id, parent, status
+    e001-nxbsimplified-resencM,    nnunet, nxb_5subj/nxb16/v0,                  nxbsimplified,     101,       -,      trained
+    e002-nxb16-resencM,            nnunet, nxb_5subj/nxb16/v0,                  nxb16,             102,       -,      evaluated
+    e003-nxbsupersynth-resencM,    nnunet, nxb_5subj/nxb16/v0,                  nxbsupersynth,     103,       -,      trained
+    e004-nxb18-resencM,            nnunet, nxb_5subj_csf/nxb18/v0,              nxb18,             104 (*),   e002,   evaluated
+    e005-nxbsimplified_csf-resencM,nnunet, nxb_5subj_csf/nxb18/v0,              nxbsimplified_csf, 105 (*),   e001,   planned
+    (*) new IDs: today they reuse 102 / 101.
+
+experiments/nnunet/code/                     <- 01..06_*.sh, env.sh, make_splits.py, map_labels.py,
+                                                share_images.py (today one copy in each training
+                                                folder; merged into one, parametrised by config.yaml)
+evaluation/code/                             <- evaluate.py / compare*.py / make_results_visual.py
+                                                (today copied in every evaluation folder)
+experiments/nnunet/e004-nxb18-resencM/
+    train/                                   <- models/nxb18/{nnUNet_raw,nnUNet_preprocessed,nnUNet_results,logs}
+    predictions/mrixfields/complete-ens5/      <- models/nxb18/predictions/mrixfields
+    predictions/mrixfields/hemis-fold0/        <- models/nxb18/predictions_emis/fold_0/complete_images
+    evaluation/mrixfields/nextbrain-nxb18/complete-ens5/   <- evaluation/mrixfields/nextbrain_nxb18
+    evaluation/mrixfields/nextbrain-nxb18/hemis-fold0/     <- evaluation_emis/mrixfields/nextbrain_nxb18
+    evaluation/mrixfields/supersynth-ventricles_csf/...    <- .../supersynth_ventricles_csf
+evaluation/mrixfields/nxb16/e004__vs__e002/    <- compare_nxb16.py and evaluations_across_models/
+
+cache/nnunet_preprocessed/nxb_5subj/nxb16/v0/nnUNetResEncUNetMPlans_3d_fullres/
+                                               <- fixed_tree_training/data_shared/shared_preprocessed
+
+
+PART 5. ADVICE ON THE MIGRATION (when you decide to do it)
+==========================================================
+- Order: registry + rules (README) first, then the family and evaluation code/ folders (paths resolved from the registry), then
+  move data, then experiments. New experiments follow the new layout from day 1 even if old ones
+  are still in place.
+- Moving nnUNet_results is safe, but the symlinks inside nnUNet_raw / nnUNet_preprocessed
+  (labelsTr, *.b2nd links) must be recreated by script after a move. Check with
+  `find -xtype l` (broken links).
+- Hard links (imagesTr -> images) survive moves on the same filesystem; across filesystems they
+  become copies (disk usage x2).
+- Keep the old top folders read-only for a while (or leave a MOVED.txt pointing to the new place)
+  before deleting anything.

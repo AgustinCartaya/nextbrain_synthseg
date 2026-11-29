@@ -1,0 +1,6 @@
+{
+  "labels": "simplified_trees_and_labels/data/outputs/nxbsimplified/labels",
+  "levels": {"nxb_all": "nxbsimplified", "nxb16": "nxb16", "nxbsupersynth": "nxbsupersynth"},
+  "out": "data/synthetic/nxb-5subj/nxb16/v0",
+  "n": 1000
+}

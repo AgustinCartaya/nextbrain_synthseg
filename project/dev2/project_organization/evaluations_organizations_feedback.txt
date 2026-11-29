@@ -1,0 +1,142 @@
+Feedback on evaluations_organizations.txt
+=========================================
+(2026-11-25. Based on the proposal and on what currently exists in nxb16 / nxb18 /
+evaluations_across_models. Nothing was moved or created.)
+
+
+VERDICT
+-------
+Yes, it is a good base. The hierarchy  dataset -> gt -> variant  is the right order:
+- the dataset is the top-level question ("how does it do on MRIxFields?"),
+- the GT decides the label space, so everything below a GT is directly comparable,
+- variants (hemis / complete / ...) are the leaves you compare against each other.
+
+It also fixes the main problem today: "evaluation" and "evaluation_emis" (and "predictions" and
+"predictions_emis") are parallel trees that will multiply with every new variant.
+
+Below are the points I would settle before applying it, ordered by importance.
+
+
+1. VARIANT NAMES MUST SAY EVERYTHING THAT CHANGES THE PREDICTION (accepted)
+----------------------------------------------------------------
+"hemis" vs "complete" hides a second difference: today the complete-image evaluation uses the
+5-fold ensemble, while predictions_emis uses fold_0 only. So "complete vs hemis" currently
+compares two things at once (input mode AND ensemble vs single fold).
+
+Suggest a fixed naming pattern for variants, e.g.
+    <input>_<folds>[_<extra>]
+    complete_ens5        complete image, 5-fold ensemble
+    complete_fold0       complete image, fold 0
+    hemis_fold0          hemispheres split+merged, fold 0
+    hemis_ens5_tta       (if later you change TTA, checkpoint, postprocessing...)
+Then any two variants that differ in only one token are a clean ablation.
+
+
+2. PREDICTIONS SHOULD MIRROR THE SAME STRUCTURE (accepted)
+-----------------------------------------------
+The variant is a property of the prediction, not of the evaluation. If predictions keep their
+own layout (predictions/, predictions_emis/fold_0/complete_images/...), the link
+evaluation <-> prediction stays implicit. Suggest:
+    <model>/predictions/<dataset>/<variant>/<contrast>/<field>/*.nii.gz
+    <model>/evaluation/<dataset>/<gt>/<variant>/
+with the same <variant> string in both. Then pred_dir can be derived, not hard-coded.
+
+
+3. ONE EVALUATION CODE, NOT ONE COPY PER FOLDER (half accepted, models structures should change)
+-----------------------------------------------
+evaluation_emis/README.md says its scripts are copies of evaluation/ "with only the prediction
+folder changed". With N models x M gts x K variants this becomes N*M*K copies of evaluate.py
+that will drift apart (a bug fixed in one copy stays in the others).
+
+Suggest: shared scripts (e.g. in ../libraries or a models_training/evaluation_tools/ folder)
+with arguments --pred_dir --gt_dir --out_dir, and each variant folder only contains:
+    run.sh            exact command that produced the results (reproducibility)
+    eval.log
+    results/          CSVs / npz
+    meta.json (or .txt)   model, training dir, variant, folds, checkpoint, pred_dir, gt_dir,
+                          n cases evaluated / missing, date, git commit
+GT-specific logic (label mapping 0..16 vs 0..18) can be a small per-GT config file instead of
+a different script.
+
+
+4. FIXED FILE NAMES INSIDE EVERY LEAF (accepted)
+-------------------------------------
+"Not losing information" and cross-model comparison both depend on every leaf having the same
+files: results/per_case.csv, results/summary_contrast.csv, results/missing.csv,
+results/confusion_<field>.npz ... (what nxb18 already produces). Then a script can just glob
+    */models/*/evaluation/<dataset>/<gt>/*/results/per_case.csv
+and never needs paths written by hand. results_summary.md / results_visual.ipynb /
+what_we_see.md can stay per leaf as the human-readable part.
+
+
+5. THE GT LEVEL MIXES TWO THINGS (half accepted, we should put the GT globals)
+--------------------------------
+"nextbrain_nxb16" and "nextbrain_nxb18" are the same reference (NextBrain) mapped to two label
+sets. That is fine as a folder name, but make the convention explicit: <gt_source>_<label_set>.
+It matters for cross-model comparison (point 7), because nxb16 vs nxb18 is only valid on the
+16 shared structures.
+
+Note: the example in the proposal puts nxb18 results under .../nxb18/evaluation/mrixfields/
+nextbrain_nxb16/..., but the existing folder is nextbrain_nxb18. If that is a typo, ignore;
+if you meant to also evaluate nxb18 in the nxb16 label space, then that is a separate GT
+folder and the naming convention above covers it.
+
+Also: the mapped-GT cache (gt_nxb16_cache) lives inside nxb16's evaluation folder and nxb18's
+evaluate.py reads it from there. A GT cache belongs to the GT, not to a model; put it next to
+the GT data (e.g. data_shared/test/mrixfields/segmentations/_cache/<label_set>/) so deleting or
+moving one model does not break the others.
+
+
+6. WITHIN-MODEL COMPARISONS NEED A PLACE
+----------------------------------------
+Comparing hemis vs complete of the SAME model (today: compare.py --ref nxb18 inside
+evaluation_emis) is not covered by the proposal. Suggest:
+    <model>/evaluation/<dataset>/<gt>/_comparisons/<variantA>_vs_<variantB>/
+(leading "_" so it sorts apart from variant folders and globs on variants do not pick it up).
+
+
+7. CROSS-MODEL FOLDER: PROBLEMS WITH model1_vs_model2/model1-varN_vs_model2-varN
+-------------------------------------------------------------------------------
+a) No GT / label-space level. nxb16 vs nxb18 is computed on a common label set; this must be
+   visible in the path, e.g.
+       evaluations_across_models/<dataset>/<common_label_set>/<comparison>/
+b) Ordering ambiguity: nxb16_vs_nxb18 and nxb18_vs_nxb16 can both appear. Fix a rule, e.g.
+   always <candidate>_vs_<reference> (sign of the difference = candidate - reference), or
+   alphabetical.
+c) Separators: model names already contain "_" (nxbsimplified_csf) and variants will too. Use
+   distinct separators, e.g.  model--variant  and  __vs__ :
+       nxb18--hemis_fold0__vs__nxb16--complete_ens5
+d) Pairwise folders grow as N^2 and the existing folder already deviates ("all_predictions" is
+   not a variant pair). Consider, in addition to pairwise folders, one leaderboard per
+   dataset/label-space: a single table with one row per (model, variant, gt) built by globbing
+   the per-model results (point 4). That answers "which is best" without opening N^2 folders;
+   pairwise folders are then only for paired statistics (Wilcoxon, % improved, etc.).
+e) Comparison folders should only READ the per-model results/per_case.csv (never re-evaluate),
+   and record in their meta/run.sh which leaf folders they read. Single source of truth.
+
+
+8. SMALL THINGS
+---------------
+- Singular/plural: the proposal says "evaluations", the folders are "evaluation". Pick one.
+- Model names must be unique across training dirs (fixed_tree_training vs
+  fixed_tree_training_csf). They are today; a small models registry (models.csv: name, path,
+  label set, short description) would let cross-model scripts find models without hard-coded
+  relative paths like DEV2 = HERE.parents[6] in compare_nxb16.py.
+- Secondary GTs such as supersynth_ventricles_csf fit naturally as another <gt> folder. Good.
+- Loose notes (TODO.txt, claude.txt) at the evaluation root: keep them, but maybe one README.md
+  per model evaluation folder listing which dataset/gt/variant leaves exist and their status.
+
+
+PROPOSED SHAPE (summary)
+------------------------
+<model>/
+    predictions/<dataset>/<variant>/...
+    evaluation/<dataset>/<gt_source>_<label_set>/
+        <variant>/            run.sh  meta.json  eval.log  results/  results_summary.md
+        _comparisons/<variantA>_vs_<variantB>/
+
+evaluations_across_models/<dataset>/<label_set>/
+    leaderboard.csv (+ notebook)
+    <modelA>--<variantA>__vs__<modelB>--<variantB>/   run.sh  meta.json  results/
+
+shared evaluation code in one place, parametrised by paths.

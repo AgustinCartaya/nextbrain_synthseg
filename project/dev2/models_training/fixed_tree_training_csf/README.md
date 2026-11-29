@@ -74,7 +74,38 @@ Cross-validation on synthetic images (step 5):
 
 | net | CV Dice (mean over labels) | per fold (held-out template case-1..5) | postprocessing |
 |---|---|---|---|
-| `nxb18` | | | |
+| `nxb18` (18 labels) | 0.822 (0.822 after pp) | 0.809 0.826 0.838 0.816 0.820 | largest component of WM, GM, pallidum, gray hypothalamus (+0.0001; not applied to MRIxFields) |
+| `nxb18`, only the 16 nxb16 labels | 0.819 | 0.805 0.823 0.835 0.812 0.818 | |
 | `nxb16` (reference, `../fixed_tree_training`) | 0.829 | 0.814 0.832 0.844 0.823 0.831 | largest component of pallidum and gray hypothalamus |
 
-MRIxFields (step 7): see `models/nxb18/evaluation/mrixfields/nextbrain_nxb18/results_summary.md`.
+Per label (CV Dice, 1000 validation images): new labels **ventricles 0.926**, **CSF 0.766**. The 16
+shared labels are 0.00–0.03 lower than in nxb16 (largest drops: hippocampal WM −0.030, cerebellum
+GM −0.027, gray hypothalamus −0.024, cerebellar other −0.017; pallidum and white hypothalamus equal).
+The two CVs are **not on the same images** (different generation, and the nxb18 label maps have CSF
+and ventricles where nxb16 had background), so this compares the tasks, not only the nets.
+Log: `models/nxb18/logs/crossval_stdout.log`; details: `models/nxb18/nnUNet_results/Dataset102_nxb18/inference_information.json`.
+
+MRIxFields (step 7), mean Dice of the 16 shared structures vs NextBrain, paired with nxb16 (948 cases):
+
+| | T1w 3T | T1w 7T | FLAIR 3T | FLAIR 7T | T2w 3T | T2w 7T |
+|---|---|---|---|---|---|---|
+| nxb16 | 0.628 | 0.641 | 0.611 | 0.594 | 0.505 | 0.508 |
+| **nxb18** | **0.641** | **0.643** | **0.606** | **0.602** | **0.602** | **0.589** |
+| cases improved | 91 % | 64 % | 50 % | 71 % | 100 % | 100 % |
+
+Ventricles / CSF vs SuperSynth: ventricle Dice 0.86–0.87 (T1w), 0.81–0.83 (T2w), 0.74–0.80 (FLAIR);
+CSF Dice 0.63–0.71 (definition mismatch, see the summary). nxb18 fixes the T2w ventricle filling of nxb16
+(T2w caudate volume error +125 % → −1 %); the FLAIR 3T `sub-P*` scans get worse in the brainstem.
+Details: `models/nxb18/evaluation/mrixfields/nextbrain_nxb18/results_summary.md` and `results_visual.ipynb`;
+open points: `models/nxb18/evaluation/TODO.txt`.
+
+## Disk use (2026-11-25)
+| path | size |
+|---|---|
+| `data_shared/shared_preprocessed/` | 55 GB |
+| `data_shared/generation/` | 4.7 GB |
+| `models/nxb18/nnUNet_raw/` | 28 GB |
+| `models/nxb18/nnUNet_preprocessed/` | 11 GB |
+| `models/nxb18/nnUNet_results/` (5 folds, no validation probabilities) | 10 GB |
+| `models/nxb18/predictions/mrixfields/` (948 segmentations; `_work/` deleted) | 1.9 GB |
+| whole folder (without the `data_shared/test` symlink) | ~109 GB |

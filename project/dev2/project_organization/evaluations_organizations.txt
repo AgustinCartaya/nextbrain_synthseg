@@ -1,0 +1,38 @@
+As we are training more and more models, 
+we should create an structure to easily evaluate results of the same model (for example changing some parameters or predicting by hemispheres)
+and also evaluate across different models
+
+
+I propose the following structures.
+
+
+inside each model we will create the internal evaluations, the structure will be:
+
+evaluations # folder containing internal evaluations
+    - dataset_name # folder containing the evaluations for this specific dataset
+        - gt1_name # folder containing the evaluations for this specific ground truth
+            - model_varian1 # folder containing the evaluations for this specific model variant
+            - model_varian2
+        - gt2_name
+            - model_varian1
+            - model_varian2
+
+
+For example
+
+for the model /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18
+the folder evaluation exista at /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/evaluation
+this contain the evaluations for the dataset mrixfields at  /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/evaluation/mrixfields
+and for the nextbrain-nxb16 gt at /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/evaluation/mrixfields/nextbrain_nxb16 
+for the predicted images using hemispheres as input the results should go at /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/evaluation/mrixfields/nextbrain_nxb16/hemis 
+and for the predicted images using the complete images as input the results should go at /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/evaluation/mrixfields/nextbrain_nxb16/complete 
+
+
+
+For the cross model evaluate
+
+evaluations_across_models
+    - dataset_name
+        - model1_vs_model2
+            -model1-variantN_vs_model2-variantN
+

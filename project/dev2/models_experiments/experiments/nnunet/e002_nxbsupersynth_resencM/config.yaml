@@ -1,0 +1,21 @@
+exp_id: e002_nxbsupersynth_resencM
+family: nnunet
+status: evaluated              # planned | preprocessed | running | trained | evaluated | abandoned | deleted
+parent: null
+description: >-
+  nnU-Net ResEnc M on the 1000 synthetic images (5 subjects, intensity tree nxb16), 18 SuperSynth-like structures (right ids for both sides). Evaluated on MRIxFields vs SuperSynth.
+train_data:                 # data/synthetic/<origin>/<intensity_tree>/<version>
+  origin: nxb-5subj
+  intensity_tree: nxb16
+  version: v0
+split: 5fold-by-template    # data/synthetic/.../splits/5fold-by-template.json (fold k = template k held out)
+label_space: nxbsupersynth             # what the model segments (labels/<label_space>/ of the data version)
+nnunet:
+  dataset_id: 1             # = data_id of train_data in registry/datasets.csv
+  dataset_name: Dataset001_nxbsupersynth
+  planner: nnUNetPlannerResEncM
+  plans: nnUNetResEncUNetMPlans
+  configuration: 3d_fullres
+  trainer: nnUNetTrainer
+  folds: [0, 1, 2, 3, 4]
+moved_from: models_training/fixed_tree_training/models/nxbsupersynth   # before the reorganization of 2026-11-26

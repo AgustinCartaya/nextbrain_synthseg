@@ -1,0 +1,20 @@
+{
+  "command": "python rank.py --out_dir /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/evaluation/mrixfields/nxb16/e003_vs_e001/results --prefix rank_nxb16 --method e001_complete=e001_nxb16_resencM/nextbrain_nxb16/complete_ens5 --method e001_hemis=e001_nxb16_resencM/nextbrain_nxb16/hemis_fold0 --method e003_complete=e003_nxb18_resencM/nextbrain_nxb18/complete_ens5 --method e003_hemis=e003_nxb18_resencM/nextbrain_nxb18/hemis_fold0",
+  "cwd": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/evaluation/code",
+  "date": "2026-11-27T00:13:39",
+  "user": "agustin",
+  "conda_env": "nxb",
+  "git_commit": "f036c57dda1bef0f6e84b9893a97f5dd832de842",
+  "ranking": [
+    "e001_complete",
+    "e001_hemis",
+    "e003_complete",
+    "e003_hemis"
+  ],
+  "inputs": {
+    "e001_complete": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e001_nxb16_resencM/evaluation/mrixfields/nextbrain_nxb16/complete_ens5/results/per-case.csv",
+    "e001_hemis": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e001_nxb16_resencM/evaluation/mrixfields/nextbrain_nxb16/hemis_fold0/results/per-case.csv",
+    "e003_complete": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e003_nxb18_resencM/evaluation/mrixfields/nextbrain_nxb18/complete_ens5/results/per-case.csv",
+    "e003_hemis": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e003_nxb18_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results/per-case.csv"
+  }
+}

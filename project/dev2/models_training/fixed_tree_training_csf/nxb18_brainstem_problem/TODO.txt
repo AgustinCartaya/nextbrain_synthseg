@@ -1,0 +1,20 @@
+In simples word we are to divide the images into emispheres, predic each amesphere and then combine the emisphere to obtein the complete segmentation
+
+# step 1:
+split emispheres of the input images at /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training/data_shared/test/mrixfields/images
+and save the results (with the same structure as the input) at /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training/data_shared/test/mrixfields/images_emis
+use the code /home/agustin/phd/synthseg_nextbrain/project/dev2/libraries/new_nextbrain_utils/split_hemis.py with only the commands --i and --o for each images
+use all the availables gpu to do it.
+save the script to perform that split at /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training/data_shared/test/mrixfields/images_emis
+
+
+# step 2:
+perfomr the prediction per emisphere using the splited images and the model /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18 (using only fold 0 to save time)
+save the results at /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/predictions_emis/fold_0/splited_images
+ save the .sh to do that at /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/predictions_emis/fold_0/
+
+# step 3:
+merge the results using /home/agustin/phd/synthseg_nextbrain/project/dev2/libraries/new_nextbrain_utils/merge_emis.py
+and save the merged image at /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/predictions_emis/fold_0/complete_images
+save the script to do that at /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/predictions_emis/fold_0/
+

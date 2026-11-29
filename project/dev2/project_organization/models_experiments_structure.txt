@@ -1,0 +1,37 @@
+ I think we will have to change the whole
+models_experiments structure (currently at
+/home/agustin/phd/synthseg_nextbrain/project/dev2/models_training) becuase right now we are
+using just nnunes and syntehtic data from the 5 subjects.
+
+
+some things that are variable and define the structure we have to create
+
+the type of the model: nn-unet, unet (this includes all possible variations that can be created by hand and not automaticly like nnune), INRs, transofmers, ....
+the data for training: synthetic form the 5 org subject, synthetic form nexbrain segmentations, real data, combined, ....
+the number of levels that a model segments: 16, 18, supersynth, nextbrain symplified, nexbrain, ...
+the internal variations of each model: loss, architecture, hiper parameters, cross vals...
+
+
+global folder architecture
+
+models_experiments
+    - data # data folder containing all images for training test and val
+        -synthetic # 
+            -train 
+                -nxb-5-cases # synthetic origin
+                    -nxb16 # diferenciable tissueas in the generated image (it also refers to the ontology type)
+                        -v0 #dataset_name
+                    -nxb18
+            -val
+        -real
+            -test
+
+
+    -generate_data # generative scripts to generate all synthetic data
+
+    -training # folders containng models architecture, training, chk, logs, models predictions, ...
+
+    -evaluation # contains the evaluation of the creted models 
+
+
+

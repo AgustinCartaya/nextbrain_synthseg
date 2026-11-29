@@ -1,0 +1,4 @@
+exp_id,family,train_data,split,label_space,parent,status,test_evaluations,notes
+e001_nxb16_resencM,nnunet,nxb-5subj/nxb16/v0,5fold-by-template,nxb16,,evaluated,mrixfields: nextbrain_nxb16 {complete_ens5; hemis_fold0},was models_training/fixed_tree_training/models/nxb16
+e002_nxbsupersynth_resencM,nnunet,nxb-5subj/nxb16/v0,5fold-by-template,nxbsupersynth,,evaluated,mrixfields: supersynth_nxbsupersynth {complete_ens5},was models_training/fixed_tree_training/models/nxbsupersynth
+e003_nxb18_resencM,nnunet,nxb-5subj-csf/nxb18/v0,5fold-by-template,nxb18,e001_nxb16_resencM,evaluated,mrixfields: nextbrain_nxb18 {complete_ens5; hemis_fold0} + supersynth_ventricles-csf {complete_ens5; hemis_fold0},was models_training/fixed_tree_training_csf/models/nxb18

@@ -1,0 +1,21 @@
+model:   /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/nnUNet_results (Dataset 102, nnUNetTrainer, nnUNetResEncUNetMPlans, 3d_fullres, fold 0)
+input:   /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/predictions_emis/fold_0/_inputs (948 cases = 1896 hemispheres)
+output:  /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/predictions_emis/fold_0/splited_images
+GPUs:    1 2 3   (NPP=4 NPS=4 per GPU)
+  FLAIR/3T: 326 hemispheres
+  FLAIR/7T: 208 hemispheres
+  T1w/3T: 326 hemispheres
+  T1w/7T: 510 hemispheres
+  T2w/3T: 324 hemispheres
+  T2w/7T: 202 hemispheres
+start:   mié 25 nov 2026 03:55:40 UTC
+worker 0 on GPU 1: pid 1609142
+worker 1 on GPU 2: pid 1609143
+worker 2 on GPU 3: pid 1609144
+  FLAIR/3T: 326 / 326 predicted
+  FLAIR/7T: 208 / 208 predicted
+  T1w/3T: 326 / 326 predicted
+  T1w/7T: 510 / 510 predicted
+  T2w/3T: 324 / 324 predicted
+  T2w/7T: 202 / 202 predicted
+finished: mié 25 nov 2026 06:49:23 UTC. Next: bash merge_hemis.sh

@@ -1,0 +1,28 @@
+model:   /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/nnUNet_results/Dataset102_nxb18/nnUNetTrainer__nnUNetResEncUNetMPlans__3d_fullres (folds 0 1 2 3 4)
+input:   /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/data_shared/test/mrixfields/images
+output:  /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/predictions/mrixfields
+GPUs:    1 2 3   (NPP=4 NPS=4 per GPU)
+postprocessing: no
+  FLAIR/3T: 163 images
+  FLAIR/7T: 104 images
+  T1w/3T: 163 images
+  T1w/7T: 255 images
+  T2w/3T: 162 images
+  T2w/7T: 101 images
+start:   mar 24 nov 2026 20:13:07 UTC
+worker 0 on GPU 1: pid 853981, log /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/predictions/mrixfields/logs/gpu1_part0.log
+worker 1 on GPU 2: pid 853982, log /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/predictions/mrixfields/logs/gpu2_part1.log
+worker 2 on GPU 3: pid 853983, log /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/predictions/mrixfields/logs/gpu3_part2.log
+  FLAIR/3T: 163 / 163 predicted
+  FLAIR/7T: 104 / 104 predicted
+  T1w/3T: 163 / 163 predicted
+  T1w/7T: 255 / 255 predicted
+  T2w/3T: 162 / 162 predicted
+  T2w/7T: 101 / 101 predicted
+163 predictions mapped to raw values (/home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/nnUNet_raw/Dataset102_nxb18/label_space.json) -> /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/predictions/mrixfields/FLAIR/3T
+104 predictions mapped to raw values (/home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/nnUNet_raw/Dataset102_nxb18/label_space.json) -> /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/predictions/mrixfields/FLAIR/7T
+163 predictions mapped to raw values (/home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/nnUNet_raw/Dataset102_nxb18/label_space.json) -> /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/predictions/mrixfields/T1w/3T
+255 predictions mapped to raw values (/home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/nnUNet_raw/Dataset102_nxb18/label_space.json) -> /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/predictions/mrixfields/T1w/7T
+162 predictions mapped to raw values (/home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/nnUNet_raw/Dataset102_nxb18/label_space.json) -> /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/predictions/mrixfields/T2w/3T
+101 predictions mapped to raw values (/home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/nnUNet_raw/Dataset102_nxb18/label_space.json) -> /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/predictions/mrixfields/T2w/7T
+finished: mié 25 nov 2026 05:42:06 UTC. Final segmentations in /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/predictions/mrixfields/<contrast>/<field>/; /home/agustin/phd/synthseg_nextbrain/project/dev2/models_training/fixed_tree_training_csf/models/nxb18/predictions/mrixfields/_work can be deleted.

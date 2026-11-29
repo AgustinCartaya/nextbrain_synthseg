@@ -1,0 +1,4 @@
+To do in the future:
+Include supersynth visualization to see if deep gm structures share a border with cortex
+
+

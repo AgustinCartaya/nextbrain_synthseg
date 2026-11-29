@@ -1,0 +1,24 @@
+What changed:
+
+┌──────────────────────────────────────────────────┬──────────────────────────────────────────────────┐
+│                       File                       │                  Now reads from                  │
+├──────────────────────────────────────────────────┼──────────────────────────────────────────────────┤
+│ models/nxb18/predictions/mrixfields/predict.sh   │ IN = ../fixed_tree_training/data_shared/test/mri │
+│                                                  │ xfields/images                                   │
+├──────────────────────────────────────────────────┼──────────────────────────────────────────────────┤
+│ models/nxb18/evaluation/mrixfields/nextbrain_nxb │ GT_DIR =                                         │
+│ 18/evaluate.py                                   │ fixed_tree_training/.../segmentations/nextbrain  │
+├──────────────────────────────────────────────────┼──────────────────────────────────────────────────┤
+│ models/nxb18/evaluation/mrixfields/supersynth_ve │ GT_DIR =                                         │
+│ ntricles_csf/evaluate.py                         │ fixed_tree_training/.../segmentations/supersynth │
+├──────────────────────────────────────────────────┼──────────────────────────────────────────────────┤
+│ nextbrain_nxb18/make_results_visual.py and       │ IMG, NBRAW, SSDIR go through NXB16_TRAIN         │
+│ results_visual.ipynb                             │ (already defined as fixed_tree_training)         │
+├──────────────────────────────────────────────────┼──────────────────────────────────────────────────┤
+│ nxb18_brainstem_problem/nxb18_vs_nxb16_FLAIR_3T_ │ a new TEST variable for                          │
+│ visual.ipynb                                     │ fixed_tree_training/data_shared/test; IMG, NB    │
+│                                                  │ and NB16 use it                                  │
+├──────────────────────────────────────────────────┼──────────────────────────────────────────────────┤
+│                                                  │ the line describing the symlink now says the     │
+│ fixed_tree_training_csf/README.md                │ test set is read from fixed_tree_training        │
+│                                                  │ directly

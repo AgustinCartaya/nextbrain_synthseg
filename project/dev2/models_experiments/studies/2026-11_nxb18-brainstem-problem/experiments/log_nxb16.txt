@@ -1,0 +1,148 @@
+There are 6 cases in the source folder
+I am process 0 out of 1 (max process ID is 0, we start counting with 0!)
+There are 6 cases that I would like to predict
+overwrite was set to False, so I am only working on cases that haven't been predicted yet. That's 6 cases.
+
+Predicting sub-P0001_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-P0001_ses-3T_FLAIR
+
+Predicting sub-P0004_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-P0004_ses-3T_FLAIR
+
+Predicting sub-P0006_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-P0006_ses-3T_FLAIR
+
+Predicting sub-P0014_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-P0014_ses-3T_FLAIR
+
+Predicting sub-R0340_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-R0340_ses-3T_FLAIR
+
+Predicting sub-R0408_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-R0408_ses-3T_FLAIR
+GPU prediction completed. Waiting for remaining segmentation exports to finish...
+Segmentation export complete.
+nxb16 csfdark done
+There are 6 cases in the source folder
+I am process 0 out of 1 (max process ID is 0, we start counting with 0!)
+There are 6 cases that I would like to predict
+overwrite was set to False, so I am only working on cases that haven't been predicted yet. That's 6 cases.
+
+Predicting sub-P0001_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-P0001_ses-3T_FLAIR
+
+Predicting sub-P0004_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-P0004_ses-3T_FLAIR
+
+Predicting sub-P0006_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-P0006_ses-3T_FLAIR
+
+Predicting sub-P0014_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-P0014_ses-3T_FLAIR
+
+Predicting sub-R0340_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-R0340_ses-3T_FLAIR
+
+Predicting sub-R0408_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-R0408_ses-3T_FLAIR
+GPU prediction completed. Waiting for remaining segmentation exports to finish...
+Segmentation export complete.
+nxb16 hemiL done
+There are 6 cases in the source folder
+I am process 0 out of 1 (max process ID is 0, we start counting with 0!)
+There are 6 cases that I would like to predict
+overwrite was set to False, so I am only working on cases that haven't been predicted yet. That's 6 cases.
+
+Predicting sub-P0001_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-P0001_ses-3T_FLAIR
+
+Predicting sub-P0004_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-P0004_ses-3T_FLAIR
+
+Predicting sub-P0006_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-P0006_ses-3T_FLAIR
+
+Predicting sub-P0014_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-P0014_ses-3T_FLAIR
+
+Predicting sub-R0340_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-R0340_ses-3T_FLAIR
+
+Predicting sub-R0408_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-R0408_ses-3T_FLAIR
+GPU prediction completed. Waiting for remaining segmentation exports to finish...
+Segmentation export complete.
+nxb16 hemiR done
+There are 6 cases in the source folder
+I am process 0 out of 1 (max process ID is 0, we start counting with 0!)
+There are 6 cases that I would like to predict
+overwrite was set to False, so I am only working on cases that haven't been predicted yet. That's 6 cases.
+
+Predicting sub-P0001_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-P0001_ses-3T_FLAIR
+
+Predicting sub-P0004_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-P0004_ses-3T_FLAIR
+
+Predicting sub-P0006_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-P0006_ses-3T_FLAIR
+
+Predicting sub-P0014_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-P0014_ses-3T_FLAIR
+
+Predicting sub-R0340_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-R0340_ses-3T_FLAIR
+
+Predicting sub-R0408_ses-3T_FLAIR:
+perform_everything_on_device: True
+sending off prediction to background worker for resampling and export
+done with sub-R0408_ses-3T_FLAIR
+GPU prediction completed. Waiting for remaining segmentation exports to finish...
+Segmentation export complete.
+nxb16 orig done
