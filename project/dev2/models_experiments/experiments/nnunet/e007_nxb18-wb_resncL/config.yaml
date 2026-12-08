@@ -1,0 +1,22 @@
+exp_id: e007_nxb18-wb_resncL
+family: nnunet
+status: planned                # planned | preprocessed | running | trained | evaluated | abandoned | deleted
+parent: e006_nxb18-wb_resncM
+description: >-
+  Same data and label space as e006 (nxb-5subj-wb/nxb18/v0, nxb18), but a ResEnc L 3d_fullres whose patch covers
+  the whole image (384x512x448 at 0.4 mm, batch 1): no patch sampling in training, one sliding-window tile in
+  inference. Plan made by code/make_plan.py (nnUNetPlannerResEncL with the patch forced to the largest image).
+train_data:                 # data/synthetic/<origin>/<intensity_tree>/<version>
+  origin: nxb-5subj-wb
+  intensity_tree: nxb18
+  version: v0
+split: 5fold-by-template    # data/synthetic/.../splits/5fold-by-template.json (fold k = template k held out)
+label_space: nxb18             # what the model segments (labels/<label_space>/ of the data version)
+nnunet:
+  dataset_id: 4             # = data_id of train_data in registry/datasets.csv
+  dataset_name: Dataset004_nxb18
+  planner: nnUNetPlannerResEncLWholeImage   # code/make_plan.py (not a planner nnUNetv2_plan_experiment knows)
+  plans: nnUNetResEncUNetLWholeImagePlans
+  configuration: 3d_fullres
+  trainer: nnUNetTrainer
+  folds: [0]                # fold 0 only for now (5 folds = [0, 1, 2, 3, 4])

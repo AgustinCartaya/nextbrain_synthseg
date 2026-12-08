@@ -1,0 +1,25 @@
+{
+    "checkpoint": "checkpoint_final.pt",
+    "n_cases": 200,
+    "mean_dice": 0.7855776253889054,
+    "dice_per_class": {
+        "white_matter": 0.729268597493641,
+        "gray_matter": 0.7953992678617398,
+        "cerebellum_white_matter": 0.8235661637557317,
+        "cerebellum_gray_matter": 0.8482443483381392,
+        "caudate_and_accumbens": 0.8986265856290351,
+        "putamen": 0.895698271134901,
+        "white_thalamus": 0.8338079784955835,
+        "gray_thalamus": 0.8383730230263424,
+        "pallidum": 0.8797138186352628,
+        "substantia_nigra_and_stn_and_red_nucleus": 0.739711191847332,
+        "gray_brainstem_nuclei": 0.8263903299705795,
+        "white_brainstem_nuclei": 0.8278312099907663,
+        "gray_hypothalamus": 0.7870011597323675,
+        "white_hypothalamus": 0.6118378062055976,
+        "cerebellar_other": 0.6747868205342639,
+        "hippocampal_white_matter": 0.4781147423770263,
+        "ventricles": 0.9050842773742335,
+        "csf": 0.7469416645977547
+    }
+}

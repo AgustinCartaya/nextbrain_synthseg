@@ -1,0 +1,12 @@
+{
+  "command": "python /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/evaluation/mrixfields/nxbsimplififed/e004_hemis_vs_e005_hemis/compare_nxbsimplified.py --ref /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e005_nxbsimplified-csf-from-nxbsimplififed-csf_resencM/evaluation/mrixfields/nextbrain_nxbsimplified/hemis_fold0/results/per-case.csv --ref_name e005 --cand /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified_csf_resencM/evaluation/mrixfields/nextbrain_nxbsimplified/hemis_fold0/results/per-case.csv --cand_name e004 --out_dir /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/evaluation/mrixfields/nxbsimplififed/e004_hemis_vs_e005_hemis/results --prefix compare_nxbsimplified",
+  "cwd": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/evaluation/code",
+  "date": "2026-12-08T14:55:07",
+  "user": "agustin",
+  "conda_env": "nxb",
+  "git_commit": "796411906ab2d469bd1e70ca060bfa47b04fb525",
+  "comparison": "e004 vs e005",
+  "reference": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e005_nxbsimplified-csf-from-nxbsimplififed-csf_resencM/evaluation/mrixfields/nextbrain_nxbsimplified/hemis_fold0/results/per-case.csv",
+  "candidate": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified_csf_resencM/evaluation/mrixfields/nextbrain_nxbsimplified/hemis_fold0/results/per-case.csv",
+  "renamed_labels": "{611: ('white_matter_of_hindbrain_611', 'white_matter_of_brainstem'), 846: ('white_matter_of_hindbrain_846', 'white_matter_of_cerebellum')}"
+}

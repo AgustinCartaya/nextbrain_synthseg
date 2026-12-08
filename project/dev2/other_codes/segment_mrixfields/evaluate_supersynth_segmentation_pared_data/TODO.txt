@@ -1,0 +1,6 @@
+I would like to do a similar evaluation but now using supersynth segmentations.
+the supersynth segmentations are at /home/Data/MRIXFIELDS/derivatives/supersynth.
+this time you are going to evaluate all the supersynth labels (combining the division by hemisphere)
+to combine emisphere you can use /home/agustin/phd/synthseg_nextbrain/project/dev2/libraries/nextbrain-utils/nextbrain_utils/lut/SuperSynthWholeLUT.txt
+please write the necessary code and results at /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/segment_mrixfields/evaluate_supersynth_segmentation_pared_data
+do not modigy or write enything ouside this folder

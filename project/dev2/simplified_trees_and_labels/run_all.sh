@@ -6,11 +6,12 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 SCRIPTS=(
-    # nxballen_to_nxbsimplified.py
-    # nxballen_to_nxb6.py
-    # nxbsimplified_to_nxb16.py
+    nxballen_to_nxbsimplified.py
+    nxballen_to_nxb6.py
+    nxbsimplified_to_nxb16.py
+    nxbsimplified_to_nxbsupersynth.py
+    nxbsimplified_to_nxbsimplified_csf.py
     nxbsimplified_csf_to_nxb18.py
-    # nxbsimplified_to_nxbsupersynth.py
 )
 
 for s in "${SCRIPTS[@]}"; do

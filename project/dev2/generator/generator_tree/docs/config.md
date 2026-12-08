@@ -104,6 +104,7 @@ value per axis from the same spec.
 | `min_sigma` | `0.0` | Lower bound of every label std. |
 | `intensity_scale` | `255.0` | Image divided by this after the synthesis. |
 | `resolution` | `"acquisition"` | Resolution for node visibility: `"acquisition"` (coarsest spacing of step 0) or a spec (mm). |
+| `r_max_shift` | `null` | Optional fixed shift (mm) added to the `r_max` of every node: visible iff resolution ≤ `r_max` + shift (with either `resolution` mode). > 0 more nodes visible, < 0 fewer; `null` `r_max` stays always visible. `null` = no shift (the key can be omitted; while `null` it is not part of the config hash). The generator warns once, when it is created, about nodes the shift makes never visible. |
 
 ### `bias` (step 5a)
 | key | default | meaning |

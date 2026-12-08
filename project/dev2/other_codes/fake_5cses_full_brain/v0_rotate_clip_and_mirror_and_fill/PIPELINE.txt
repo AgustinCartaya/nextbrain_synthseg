@@ -1,0 +1,91 @@
+Objective: build a fake whole brain (both hemispheres) from each NextBrain hemisphere label map
+why: train a network that sees a whole brain instead of just a hemisphere
+
+working folder: /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/fake_5cses_full_brain/v0_mirror_and_fill
+code: v0_mirror_and_fill.py   (run: conda run -n nxb python v0_mirror_and_fill.py [--cases 1 2 3 4 5])
+
+input images: /home/agustin/phd/synthseg_nextbrain/project/dev2/atlas_subjects/data/outputs/restored_adria/recon_holes_0.2mm_improved
+  - label maps (uint16, ~300 NextBrain labels, NOT lateralized -> the mirrored half keeps the same ids)
+  - 0.2 mm isotropic, RAS
+  - case 1,2,3 = right hemisphere, case 4,5 = left hemisphere
+label classes: /home/agustin/phd/synthseg_nextbrain/project/dev2/atlas_subjects/data/inputs/mapping_seg7.yaml
+  - "cortex" = Gray Matter + Cerebellum Gray Matter groups; everything else (WM, deep GM, brainstem,
+    CSF, unmapped ids) = "non-cortical"
+
+
+---- observations that changed the basic approach ----:
+- the medial face is NOT a plane aligned with the voxel x axis: the midline is tilted 2-6 deg and the
+  medial cortex is deformed (ex vivo), it moves ~10 mm in x along the face.
+- on an intact hemisphere only cortex (and cerebellar cortex) is exposed on the medial surface.
+  Non-cortical tissue on the medial face (corpus callosum WM, thalamus, 3rd ventricle, brainstem)
+  is exposed only where the knife CUT it -> those voxels lie on the true midsagittal (cut) plane.
+- a plain axis flip + "put side by side" leaves a wedge gap of several mm (too big for a closing
+  without merging sulci / the interhemispheric fissure) and a bent / doubled brainstem.
+
+
+---- v0 mirror and fill (with modifications) ----:
+
+step 0. orientation
+   left hemispheres (4,5) are flipped in x so that, for all cases, the medial side is at low x.
+   (the affine is flipped accordingly; geometry in world space is preserved)
+
+step 1. hemisphere mask
+   mask = labels > 0                                              -> steps/case-N_01_hemi_mask.nii.gz
+
+step 2. fit the midsagittal (cut) plane   x = a*y + b*z + c   (working voxel space)
+   - for every (y,z) column take the most medial tissue voxel (medial surface points)
+   - keep only the points whose label is non-cortical (= cut surface)
+   - RANSAC (2000 iters, inlier threshold 1 mm) + least-squares refinement on the inliers
+   - save a QC overlay (1 = cut-surface points, 2 = RANSAC inliers, 3 = plane)
+                                                                  -> steps/case-N_02_plane.nii.gz
+                                                                  -> steps/case-N_plane.json
+
+step 3. align the hemisphere to the plane (instead of reflecting across the voxel axis)
+   - rotate (rigid, nearest neighbour, labels never interpolated) into a frame whose first axis is
+     the plane normal; the plane falls exactly between two voxel layers
+   - tissue that crosses the plane (contralateral side) is CLIPPED (0.2-1.5 % of voxels,
+     mostly medial cortex pushed over the midline by ex vivo deformation)
+   - the affine keeps the rotation, so the result is still in the original world position
+                                                                  -> steps/case-N_03_hemi_aligned.nii.gz
+
+step 4. mirror
+   full = [flip(H), H] along the plane normal. Midline structures cut by the plane (brainstem,
+   vermis, corpus callosum, 3rd ventricle...) are rebuilt as ONE continuous structure, no overlap,
+   no duplication, the seam is exactly on the plane.                -> steps/case-N_04_mirrored.nii.gz
+
+step 5. binary brain mask + closing (only around the seam)
+   - slab = voxels within 3 mm of the plane
+   - closing of the tissue mask (radius 3 mm, EDT based), restricted to the slab
+                                                                  -> steps/case-N_05_closed_mask.nii.gz
+
+step 6. fill the seam gaps with the closest tissue label
+   - candidates = closed mask AND background AND inside the slab
+   - nearest tissue label (3D EDT with indices, nearest neighbour, never interpolated)
+   - only filled if that nearest label is NON-cortical: gaps between cut structures (CC, brainstem,
+     thalamus, 3rd ventricle) are closed, but background lined by cortex (interhemispheric fissure,
+     sulci near the midline) stays open
+   - the 3rd ventricle is NOT labelled in the inputs (background between the thalami): gaps whose
+     nearest label is Deep Gray Matter (thalamus / hypothalamus = 3rd ventricle walls) are filled with
+     CSF label 50 instead (only CSF id known by the downstream mappings; 162 = third_ventricle in LUT)
+   - the fill is computed on one side and mirrored, so the result is exactly symmetric
+                                                                  -> steps/case-N_06_seam_fill.nii.gz (added labels only)
+
+step 7. save
+   reoriented to the closest canonical orientation (RAS), oblique affine kept
+                                                                  -> labels/case-N.nii.gz
+   QC png (axial / coronal / sagittal-near-midline views of the final image)
+                                                                  -> steps/qc/case-N.png
+   per-case stats (plane, clipped voxels, filled voxels, shapes)  -> steps/case-N_plane.json
+
+
+save the steps at: /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/fake_5cses_full_brain/v0_mirror_and_fill/data/outputs/steps
+and the final images at: /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/fake_5cses_full_brain/v0_mirror_and_fill/data/outputs/labels
+
+
+---- known limitations / not done in v0 ----:
+- the result is perfectly symmetric. Not broken here on purpose: the generator's non-linear spatial
+  augmentation already breaks it; if needed later, add a random smooth deformation to the mirrored half.
+- clipped medial cortex meets its mirror at the plane, so the interhemispheric fissure is closed
+  where the ex vivo cortex crossed the midline.
+- one rigid plane: no correction of non-rigid bending of the hemisphere.
+- nearest-neighbour rotation (<= 6 deg) adds 1-voxel (0.2 mm) staircase on label borders.

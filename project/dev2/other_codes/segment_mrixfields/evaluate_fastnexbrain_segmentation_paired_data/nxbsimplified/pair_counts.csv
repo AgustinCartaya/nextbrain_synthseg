@@ -1,0 +1,10 @@
+comparison,P,R,total
+3T T1w vs T2w,20,142,162
+3T T1w vs FLAIR,20,143,163
+3T T2w vs FLAIR,20,142,162
+7T T1w vs T2w,20,0,20
+7T T1w vs FLAIR,20,0,20
+7T T2w vs FLAIR,20,81,101
+T1w 3T vs 7T,20,0,20
+T2w 3T vs 7T,20,0,20
+FLAIR 3T vs 7T,20,0,20

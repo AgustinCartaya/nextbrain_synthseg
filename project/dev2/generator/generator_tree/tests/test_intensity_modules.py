@@ -49,6 +49,61 @@ def test_visible_nodes_same_values_at_any_resolution():
         assert fine['mu'][i] == coarse['mu'][i]
 
 
+def test_r_max_shift_visibility():
+    gm, part = None, None
+    # gm_part r_max = 1 (T2: 2)
+    for res, shift, visible in [(2.0, None, False), (2.0, 0.0, False),
+                                (2.0, 1.0, True), (1.5, 0.6, True),
+                                (0.8, None, True), (0.8, -0.5, False)]:
+        kw = {} if shift is None else dict(r_max_shift=shift)
+        p, ls = _tree_params(res=res, **kw)
+        gm, part = ls.index[GM], ls.index[GM_PART]
+        assert (p['class_of'][part] != p['class_of'][gm]) == visible, \
+            (res, shift)
+        assert p['resolution_mm'] == res
+    t2, _ = _tree_params(res=2.5, contrast='T2', r_max_shift=0.5)
+    assert t2['class_of'][part] != t2['class_of'][gm]   # r_max(T2) + 0.5
+
+
+def test_r_max_shift_keeps_draws_and_old_plans():
+    base, ls = _tree_params(res=0.8, seed=3)
+    zero, _ = _tree_params(res=0.8, seed=3, r_max_shift=0.0)
+    assert 'r_max_shift' not in base and 'visibility_resolution_mm' not in base
+    assert zero['r_max_shift'] == 0.0 and zero['visibility_resolution_mm'] == 0.8
+    for k in ('colors_mu', 'colors_sigma', 'mu', 'sigma', 'class_of',
+              'class_names', 'noise_seed'):
+        assert base[k] == zero[k], k
+    # shift = 1.2 at res 2.0 == no shift at res 0.8 (same draws)
+    shifted, _ = _tree_params(res=2.0, seed=3, r_max_shift=1.2)
+    for k in ('mu', 'sigma', 'class_of', 'noise_seed'):
+        assert shifted[k] == base[k], k
+
+
+def test_r_max_shift_never_visible_and_hash():
+    from nxgen.core.config import config_hash
+    t = tree()
+    cfg = load_config()
+    assert tree_intensities.never_visible(t, cfg['tree'], 1.0)[0] == []
+    hidden, finest = tree_intensities.never_visible(
+        t, load_config(tree=dict(r_max_shift=-0.5))['tree'], 1.0)
+    assert hidden == ['gm_part'] and finest == 1.0     # 1 - 0.5 < 1
+    hidden, _ = tree_intensities.never_visible(          # T2: 2 - 0.5 >= 1
+        t, load_config(tree=dict(r_max_shift=-0.5))['tree'], 1.0, ['T1', 'T2'])
+    assert hidden == []
+    assert tree_intensities.never_visible(
+        t, load_config(tree=dict(r_max_shift=-0.5, resolution=[0.4, 2]))['tree'],
+        1.0) == ([], 0.4)
+    # a null shift does not change the hash; a value does
+    assert config_hash(load_config(tree=dict(r_max_shift=None))) == config_hash(cfg)
+    assert config_hash(load_config(tree=dict(r_max_shift=0.5))) != config_hash(cfg)
+    for bad in ('0.5', True, [0, 1]):
+        try:
+            load_config(tree=dict(r_max_shift=bad))
+        except ValueError:
+            continue
+        raise AssertionError(f'accepted r_max_shift={bad!r}')
+
+
 def test_null_nodes_and_min_sigma():
     p, ls = _tree_params(res=1.0, min_sigma=3.0)
     assert p['mu'][ls.index[BG]] == 0 and p['sigma'][ls.index[BG]] == 0

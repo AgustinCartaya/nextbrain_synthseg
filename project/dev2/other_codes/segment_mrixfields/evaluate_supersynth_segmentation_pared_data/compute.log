@@ -1,0 +1,25 @@
+cohort            P    R  total
+comparison                     
+3T T1w vs T2w    20  142    162
+3T T1w vs FLAIR  20  143    163
+3T T2w vs FLAIR  20  142    162
+7T T1w vs T2w    20    0     20
+7T T1w vs FLAIR  20    0     20
+7T T2w vs FLAIR  20   81    101
+T1w 3T vs 7T     20    0     20
+T2w 3T vs 7T     20    0     20
+FLAIR 3T vs 7T   20    0     20
+20/244 subjects
+40/244 subjects
+60/244 subjects
+80/244 subjects
+100/244 subjects
+120/244 subjects
+140/244 subjects
+160/244 subjects
+180/244 subjects
+200/244 subjects
+220/244 subjects
+240/244 subjects
+244/244 subjects
+wrote 16512 rows to per_pair_structure.csv and 688 rows to per_pair.csv

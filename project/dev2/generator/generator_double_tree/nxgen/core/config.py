@@ -23,7 +23,7 @@ Rules
   A fixed value pins the parameter, which is how a config gives
   predictable results.
 * Relative paths (`labels.tree`, `merging.levels.*.script/tree`) are
-  relative to the config file.
+  relative to the config file (`merging.levels.*.mapping` is a name).
 
 Difference with v2: ranges are explicit. In v2, `"rotations": 10` meant
 U(-10, 10); here `"rotation_deg": 10` means exactly 10 degrees and the v2
@@ -165,15 +165,23 @@ DEFAULTS = {
         # Resolution (mm) deciding node visibility: 'acquisition' (coarsest
         # spacing of step 0) or a distribution spec (e.g. [0.75, 3]).
         'resolution': 'acquisition',
+        # Optional fixed shift (mm) added to the r_max of every node: a node
+        # is visible at resolution r iff r <= r_max + r_max_shift (and its
+        # parent is visible). > 0: more nodes visible; < 0: fewer. null r_max
+        # (always visible) stays always visible. null = no shift; while null
+        # the key is left out of the config hash (older configs keep theirs).
+        'r_max_shift': None,
     },
 
     # -- label levels (nxgen.core.merging) -----------------------------------
     'merging': {
-        # Output label levels: {name: null | {"script": path, "tree": path,
-        # "options": {...}}}. null = the fine labels themselves (tree =
-        # labels.tree, the morphological tree MT). Otherwise the augmented
-        # HR labels are merged with the script's label_mapping(**options)
-        # and the level's labels are those of "tree". Each level gets its
+        # Output label levels: {name: null | {"mapping": name, "tree": path}
+        # | {"script": path, "tree": path, "options": {...}}}. null = the
+        # fine labels themselves (tree = labels.tree, the morphological tree
+        # MT). Otherwise the augmented HR labels are merged with the preset
+        # "mapping" of libraries/nxb_mappings/nxb_label_mapping.py (nxb16,
+        # nxb18, nxbsupersynth, ...) or, legacy, with the script's
+        # label_mapping(**options); the level's labels are those of "tree". Each level gets its
         # own segmentation (partial volume of the merged HR labels).
         # Empty = one identity level 'all' (single-tree generator).
         'levels': {},
@@ -233,6 +241,11 @@ CHOICES = {
     ('normalization', 'method'): ('minmax', 'percentile', 'none'),
 }
 
+# Optional keys (default null): not hashed while null (see `config_hash`).
+OPTIONAL_KEYS = (
+    ('tree', 'r_max_shift'),
+)
+
 # Keys that hold distribution specs (checked with `check_spec`).
 SPECS = {
     'morphology': ('n_iter',),
@@ -276,7 +289,8 @@ def load_config(path=None, **overrides):
     for spec in cfg['merging']['levels'].values():
         if isinstance(spec, dict):
             for key in ('script', 'tree'):
-                spec[key] = absolute(spec.get(key))
+                if key in spec:
+                    spec[key] = absolute(spec[key])
     validate(cfg)
     return cfg
 
@@ -308,6 +322,11 @@ def validate(cfg):
     res = cfg['tree']['resolution']
     if res != 'acquisition':
         check_spec(res, 'tree.resolution')
+    shift = cfg['tree']['r_max_shift']
+    if shift is not None and (isinstance(shift, bool)
+                              or not isinstance(shift, (int, float))):
+        raise ValueError(f'tree.r_max_shift must be null or a number (mm), '
+                         f'got {shift!r}')
     size = cfg['patch']['size']
     if size is not None and (len(size) != 3 or min(size) < 1):
         raise ValueError(f'patch.size must be null or [x, y, z], got {size}')
@@ -327,10 +346,16 @@ def validate(cfg):
     for name, spec in levels.items():
         if spec is None:
             continue
-        if not isinstance(spec, dict) or set(spec) - {'script', 'tree',
-                                                      'options'} \
-                or not spec.get('script') or not spec.get('tree'):
-            raise ValueError(f'merging.levels.{name} must be null or '
+        ok = isinstance(spec, dict) and bool(spec.get('tree'))
+        if ok and spec.get('mapping') is not None:
+            ok = set(spec) <= {'mapping', 'tree'} \
+                and isinstance(spec['mapping'], str) and bool(spec['mapping'])
+        elif ok:
+            ok = set(spec) <= {'script', 'tree', 'options'} \
+                and bool(spec.get('script'))
+        if not ok:
+            raise ValueError(f'merging.levels.{name} must be null, '
+                             f'{{"mapping", "tree"}} or '
                              f'{{"script", "tree", "options"?}}, got {spec!r}')
     if principal is not None and principal not in (levels or {'all': None}):
         raise ValueError(f'merging.principal {principal!r} is not a level '
@@ -355,5 +380,11 @@ def validate(cfg):
 
 def config_hash(cfg):
     """Short hash (10 hex digits) of a config, to name saved copies."""
+    # optional keys left at null are not hashed, so adding one to DEFAULTS
+    # does not change the hash of the configs that do not use it
+    cfg = copy.deepcopy(cfg)
+    for section, key in OPTIONAL_KEYS:
+        if section in cfg and cfg[section].get(key) is None:
+            cfg[section].pop(key, None)
     text = json.dumps(cfg, sort_keys=True)
     return hashlib.sha1(text.encode()).hexdigest()[:10]

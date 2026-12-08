@@ -61,6 +61,7 @@ grid pooled by `factor` = target_voxel_mm / h. A patch is a box of the
 output grid; `patch.size: null` = the whole output grid.
 """
 
+import warnings
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -198,6 +199,19 @@ class Generator:
         self.levels, self.principal = build_levels(
             self.cfg, self.tree, self.labels, self.device)
         self.itree = self.levels[self.principal].tree
+        # tree.r_max_shift: warn once, here, about nodes it makes invisible
+        hidden, finest = tree_intensities.never_visible(
+            self.itree, self.cfg['tree'], self.voxel_mm,
+            self.cfg['acquisition']['contrasts'])
+        if hidden:
+            warnings.warn(
+                f"tree.r_max_shift = {self.cfg['tree']['r_max_shift']}: "
+                f'{len(hidden)} nodes of the intensity tree that could be '
+                f'visible without the shift now have r_max + shift < {finest} '
+                f'mm (finest resolution): never visible, they always use an '
+                f'ancestor\'s Gaussian: '
+                f'{hidden[:10]}{" ..." if len(hidden) > 10 else ""}',
+                stacklevel=2)
         # name of an identity level (its PV is the fine one), if any
         self._fine_level = next((n for n, lv in self.levels.items()
                                  if lv.lut is None), None)

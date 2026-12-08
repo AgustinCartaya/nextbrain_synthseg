@@ -1,0 +1,20 @@
+exp_id: e005_nxbsimplified-csf-from-nxbsimplififed-csf_resencM
+family: nnunet
+status: evaluated                # planned | preprocessed | running | trained | evaluated | abandoned | deleted
+parent: e003_nxb18_resencM
+description: >-
+  Same recipe as e003 (ResEnc M, 3d_fullres) on images synthesised from the full base label space (intensity tree nxbsimplified, data nxb-5subj-csf/nxbsimplified/v0), learning the full label space nxbsimplified-csf (233 labels incl. background).
+train_data:                 # data/synthetic/<origin>/<intensity_tree>/<version>
+  origin: nxb-5subj-csf
+  intensity_tree: nxbsimplified
+  version: v0
+split: 5fold-by-template    # data/synthetic/.../splits/5fold-by-template.json (fold k = template k held out)
+label_space: nxbsimplified-csf   # what the model segments (labels/<label_space>/ of the data version)
+nnunet:
+  dataset_id: 3             # = data_id of train_data in registry/datasets.csv (row still to be added: next free = 003)
+  dataset_name: Dataset003_nxbsimplified-csf
+  planner: nnUNetPlannerResEncM
+  plans: nnUNetResEncUNetMPlans
+  configuration: 3d_fullres
+  trainer: nnUNetTrainer
+  folds: [0]                # fold 0 only for now (5 folds = [0, 1, 2, 3, 4])

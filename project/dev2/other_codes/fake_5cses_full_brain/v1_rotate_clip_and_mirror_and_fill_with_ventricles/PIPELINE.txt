@@ -1,0 +1,74 @@
+Objective: build a fake whole brain (both hemispheres) from each NextBrain hemisphere label map,
+           keeping the ventricles OPEN
+why: train a network that sees a whole brain instead of just a hemisphere; in v0 the ventricles were only
+     partly labelled, so the mirroring + seam fill closed parts of them (3rd ventricle) with tissue
+
+working folder: /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/fake_5cses_full_brain/v1_mirror_and_fill_with_ventricles
+code: v1_mirror_and_fill_with_ventricles.py
+      (run: conda run -n nxb python v1_mirror_and_fill_with_ventricles.py [--cases 1 2 3 4 5] [--no-steps] [--no-dgm-fallback])
+comparison against v0: compare_v0_v1.ipynb (+ compare_utils.py)
+
+input images: /home/agustin/phd/synthseg_nextbrain/project/dev2/atlas_subjects/data/outputs/restored_adria/recon_holes_0.2mm_improved
+  - label maps (uint16, ~300 NextBrain labels, not lateralized), 0.2 mm, RAS
+  - case 1,2,3 = right hemisphere, case 4,5 = left hemisphere
+  - ventricles: only partly labelled (50 = anterior horn of lateral ventricle, 14-21 cm3 per case);
+    3rd / 4th ventricle and the rest of the lateral ventricles are background
+SuperSynth segmentations (ventricles): /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/add_csf_to_labels/data/inputs/supersynth
+  - 0.4 mm, same world space as the inputs
+ventricle code (used as is, imported): /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/add_csf_to_labels/combined_approach/add_csf_combined.py
+  - only the ventricle part, NOT the cortical CSF (label 24)
+label classes: /home/agustin/phd/synthseg_nextbrain/project/dev2/atlas_subjects/data/inputs/mapping_seg7.yaml
+
+
+---- v1 mirror and fill with ventricles ----:
+(steps 0-7 identical to v0, see ../v0_mirror_and_fill/PIPELINE.txt; only the differences are explained)
+
+step 00. add the ventricles (NEW, before anything else, in the original hemisphere space)
+   combined approach, ventricle part:
+   - SuperSynth ventricles (4/43 lateral, 5/44 inferior lateral, 14 3rd, 15 4th) resampled to the 0.2 mm grid
+     (linear + 0.5 threshold)
+   - dilated 0.6 mm
+   - pasted as label 50 ONLY on background voxels (tissue is never overwritten)
+                                                                  -> steps/case-N_00_ventricles_added.nii.gz
+                                                                  -> steps/case-N_00_labels_with_ventricles.nii.gz
+   result: +2.4 / +5.0 / +9.1 / +6.8 / +5.9 cm3 of ventricle (cases 1..5)
+
+step 0. orientation (as v0)
+step 1. hemisphere mask (as v0, now includes the ventricles)      -> steps/case-N_01_hemi_mask.nii.gz
+step 2. midsagittal (cut) plane (as v0)                           -> steps/case-N_02_plane.nii.gz
+   the half 3rd ventricle now lies on the cut face and is non-cortical -> it is used as cut-surface point
+   (planes change by <= 0.3 deg compared with v0)
+step 3. align the hemisphere to the plane, clip the other side   -> steps/case-N_03_hemi_aligned.nii.gz
+step 4. mirror                                                    -> steps/case-N_04_mirrored.nii.gz
+   the two halves of the 3rd ventricle (and of the 4th ventricle / aqueduct) meet on the plane and form one
+   open midline ventricle
+step 5. binary brain mask + closing around the seam (3 mm)        -> steps/case-N_05_closed_mask.nii.gz
+step 6. fill the seam gaps with the closest label                  -> steps/case-N_06_seam_fill.nii.gz
+   - as v0: only if the nearest label is NON-cortical (fissure and sulci stay open)
+   - the nearest label is now often the ventricle itself (50) -> gaps next to the ventricles become ventricle
+   - deep-GM fallback (v0 rule, kept ON by default, --no-dgm-fallback to disable): gaps whose nearest label is
+     Deep Gray Matter are filled with 50. Reason: the SuperSynth 3rd ventricle is thinner than the real gap
+     between the two thalami; without the rule 324-705 mm3 of thalamus / hypothalamus labels per case were
+     extruded into the 3rd ventricle.
+step 7. save                                                       -> labels/case-N.nii.gz
+   QC png (tissue fill magenta, ventricle fill cyan)              -> steps/qc/case-N.png
+   per-case stats                                                  -> steps/case-N_plane.json
+
+save the steps at: /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/fake_5cses_full_brain/v1_mirror_and_fill_with_ventricles/data/outputs/steps
+and the final images at: /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/fake_5cses_full_brain/v1_mirror_and_fill_with_ventricles/data/outputs/labels
+
+
+---- comparison v0 vs v1 (compare_v0_v1.ipynb) ----:
+metrics (in the pre-canonical frame, midline slab = +-3 mm around the plane):
+- ventricle volume (total and in the midline slab)
+- ventricle area ON the plane (ventricle voxels touching the plane on both sides = ventricle crossing the midline)
+- enclosed background (cavities sealed off from the outside = unlabelled spaces closed by the mirroring / fill)
+- seam fill composition by tissue class
++ side by side slices of v0 and v1 through the 3rd ventricle (same world point)
+
+
+---- known limitations / not done in v1 ----:
+- the same as v0 (perfect symmetry, clipped medial cortex, one rigid plane, NN rotation staircase)
+- the ventricles come from SuperSynth on synthetic images of the hemisphere: their borders are 0.4 mm
+  resampled + dilated, not histology-precise
+- still no cortical CSF (label 24): only the ventricles were requested

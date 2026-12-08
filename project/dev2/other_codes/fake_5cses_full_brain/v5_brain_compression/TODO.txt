@@ -1,0 +1,62 @@
+let's create another approach combining  v2_rotate_clip_and_mirror and registration and deformations. the idea is the following
+Steps:
+
+step 0  orientation      left hemispheres are flipped in x, so the medial (cut) side is always at low x.
+                         The affine gets the same flip, so the image keeps its world position.
+step 1  cut plane        for every (y, z) column take the first tissue voxel along x (= medial surface).
+                         On an intact hemisphere only cortex is exposed medially, so the NON-cortical
+                         surface points (corpus callosum, thalamus, brainstem...) are where the knife
+                         cut. A plane x = a*y + b*z + c is fitted on them with RANSAC + least squares.
+step 2  align            nearest-neighbour resampling in a frame whose first axis is the plane normal,
+                         so the plane lies exactly between two voxel layers. 
+                         in a different way than the v2_rotate_clip_and_mirror approach 
+                         tissue tissue beyond the plane is also maintained (similar to v3_mirror_org_wins).
+step 3  mirror           [flipped hemisphere | hemisphere] along the normal: a pure array flip.
+                         
+
+
+
+We now have the original segmentation (SR) and the flipped version (SL)
+if we create a complete image with both segmentation, we do not know what to do with the tissue betyond the plane.
+in v3_mirror_org_wins we set SR to win and in v4_mirror_sdf_mean we computed a mean with signed distance.
+but none of these version visually convinced me.
+
+Wath we will try to do now is to use the deformations described at 
+/home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/fake_5cses_full_brain/v5_brain_compression/tests/2D/v1_gpt_irregular.py
+this file compress two segmentation with irregular border to make a complete segmentation.
+the deformation field is computed with a simple formula and no fancy things.
+please do something similar to collide both brains and let me play with the possible parameter to visually decide them
+
+
+TODO:
+1. write the initial code and step 0-3 in /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/fake_5cses_full_brain/v5_brain_compression/tests/3D/rotate_and_mirror.py
+2. write the adaptation of the compress_segmentations function at /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/fake_5cses_full_brain/v5_brain_compression/tests/3D/v1_gpt_irregular_3D.py
+3. test with case-1 and save the results and intermediate steps at /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/fake_5cses_full_brain/v5_brain_compression/tests/3D/data
+
+you can only modify or write files at /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/fake_5cses_full_brain/v5_brain_compression/tests/3D
+everithing outside there is read only
+
+
+
+
+
+Final code creation ------------------
+
+Ok let's create the pipeline to perform this:
+
+let's write at /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/fake_5cses_full_brain/v5_brain_compression. 
+
+rotate_and_mirror.py: same as /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/fake_5cses_full_brain/v5_brain_compression/tests/3D/rotate_and_mirror.py
+collide.py: same as /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/fake_5cses_full_brain/v5_brain_compression/tests/3D/v1_gpt_irregular_3D.py
+    - defaults:
+        keep reference=plane, 
+        change the name intesity for compression and keep it to 0
+        sigma=80
+    
+    make the code as simple as possible and well documented to share with other people
+run_all.py: code to run all cases.
+
+run the pipeline for all the cases saving all the steps 
+do not perfomr quality control or anything
+
+

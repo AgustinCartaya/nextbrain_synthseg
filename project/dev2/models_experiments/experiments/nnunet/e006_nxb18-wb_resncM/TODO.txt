@@ -1,0 +1,12 @@
+claude --resume 54f602bb-79ac-4bbf-9143-e186269f43ce
+
+1:
+Generate the synthetic images using /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/generate-data/configs/nxb-5subj-wb_nxb18_v0
+and add it to /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/registry/datasets.csv
+
+2: 
+train a nnunet similar to the one at /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e003_nxb18_resencM
+but now with thise new synthetic data
+(you will have to perfrom all the step, nnunet preprocessing, training and so on)
+train just one fold (fold 0)
+and use the GPU with the most free space    

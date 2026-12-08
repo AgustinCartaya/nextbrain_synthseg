@@ -1,0 +1,28 @@
+Objective: try approaches to create a whole brain from just one emisphere
+why: train a network that can see a whol brain instead of just an amisphere
+
+working folder: /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/fake_5cses_full_brain
+(all other folders are read only)
+
+input images: /home/agustin/phd/synthseg_nextbrain/project/dev2/atlas_subjects/data/outputs/restored_adria/recon_holes_0.2mm_improved
+
+
+---- approaches ----:
+
+---- v0 mirror and flip:
+basic approach 
+working folder for this apporach:  /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/fake_5cses_full_brain/v0_mirror_and_fill
+estrategy:
+## not do this step 0. crop the image to the foreground tissue (maybe no)
+1. mirror the image to obtain the other smisphere (case 1,2 and 3 are right and the others are left)
+2. create a complete image with the original and the flipped next to it (the closest voxels side by side should be neighbour).
+3. create a binary brain mask with morphological operations and apply a closing to fill the wholes in the middle line
+4. fill the midel line empty voxels with the closest tissue value.
+
+save the code to perform in at /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/fake_5cses_full_brain/v0_mirror_and_fill
+    this code should work in with the command line and the minimun parameters are --i (input image path), --o (output image path), --hemis (r ot l, to refer to left or right, by default r)
+save the steps at: /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/fake_5cses_full_brain/v0_mirror_and_fill/data/outputs/steps
+and the final images at: /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/fake_5cses_full_brain/v0_mirror_and_fill/data/outputs/labels
+
+
+

@@ -1,0 +1,23 @@
+@nxballen_to_nxbsimplified.py should only simplify the tree, remove all the referent tothe labels. 
+the input tree is /home/agustin/phd/synthseg_nextbrain/project/dev2/ontology/complete/data/outputs/nextbrain_tree_allen_gyral.json 
+and the labels to simplify are at: /home/agustin/phd/synthseg_nextbrain/project/dev2/libraries/nxb_mappings/mappings/labels_to_remove_for_nxbsimplififed.yaml.
+
+the .yaml is red in the following way
+
+- all leaves wich labels are under "null" should be pruned. 
+- all the leaves with labels under an specific label should be pruned and the common parent node will take the specific label and will now be a leave
+
+once pruning is done, any node without leaves is removed.
+
+
+the librarie to manege trees is at:
+/home/agustin/phd/synthseg_nextbrain/project/dev2/libraries/trees
+
+keep the code simple, and well documented to share with other people
+the output tree should be saved at /home/agustin/phd/synthseg_nextbrain/project/dev2/ontology/simplified/data/outputs/nexsymplified_tree.json
+also run the plot with the following command
+
+ python plot_tree.py \
+ --i /home/agustin/phd/synthseg_nextbrain/project/dev2/ontology/simplified/data/outputs/nexsymplified_tree.json \
+ --o /home/agustin/phd/synthseg_nextbrain/project/dev2/ontology/simplified/data/outputs/nexsymplified_tree_0.1mm.png \
+ --resolution 0.1 --colors allen

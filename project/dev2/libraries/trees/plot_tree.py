@@ -322,6 +322,6 @@ if __name__ == '__main__':
 
 # AllenLabelTree file (allen_* fields), boxes colored with the Allen colors:
 # python plot_tree.py \
-# --i /home/agustin/phd/synthseg_nextbrain/project/dev2/simplified_trees_and_labels/data/outputs/simplifiednxb/nextbrain_tree_allen_gyral_simplified.json \
-# --o /home/agustin/phd/synthseg_nextbrain/project/dev2/simplified_trees_and_labels/data/outputs/simplifiednxb/nextbrain_tree_allen_gyral_simplified_0.1mm.png \
+# --i /home/agustin/phd/synthseg_nextbrain/project/dev2/ontology/complete/data/outputs/nextbrain_tree_allen_gyral.json \
+# --o /home/agustin/phd/synthseg_nextbrain/project/dev2/ontology/complete/data/outputs/nextbrain_tree_allen_gyral_0.1mm.png \
 # --resolution 0.1 --colors allen

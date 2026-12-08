@@ -52,7 +52,7 @@ value per axis from the same spec.
 ### `merging` (label levels, step 3a)
 | key | default | meaning |
 |---|---|---|
-| `levels` | `{}` | `{name: null \| {"script": path, "tree": path, "options": {...}}}`. `null` = the fine labels (tree MT). Otherwise the augmented HR labels are merged with the script's `label_mapping(**options)`; the level's labels are those of `tree`. One segmentation per level. Paths relative to the config file. Empty = one identity level `all`. |
+| `levels` | `{}` | `{name: null \| {"mapping": name, "tree": path} \| {"script": path, "tree": path, "options": {...}}}`. `null` = the fine labels (tree MT). `mapping` = a preset of the shared library `libraries/nxb_mappings/nxb_label_mapping.py` (`nxb7`, `nxb16`, `nxb18`, `nxbsupersynth`, `nxbsupersynth-csf-vent`; folder overridable with the env var `NXGEN_MAPPINGS`; no `options`). `script` (legacy) = a file whose `label_mapping(**options)` gives the mapping. The level's labels are those of `tree`. One segmentation per level. Paths relative to the config file. Empty = one identity level `all`. |
 | `principal` | `null` | Level the image is synthesised from; its tree is the intensity tree IT. `null` = the first level. |
 
 ### `template` (offline only)
@@ -110,6 +110,7 @@ value per axis from the same spec.
 | `min_sigma` | `0.0` | Lower bound of every label std. |
 | `intensity_scale` | `255.0` | Image divided by this after the synthesis. |
 | `resolution` | `"acquisition"` | Resolution for node visibility: `"acquisition"` (coarsest spacing of step 0) or a spec (mm). |
+| `r_max_shift` | `null` | Optional fixed shift (mm) added to the `r_max` of every node: visible iff resolution ≤ `r_max` + shift (with either `resolution` mode). > 0 more nodes visible, < 0 fewer; `null` `r_max` stays always visible. `null` = no shift (the key can be omitted; while `null` it is not part of the config hash). The generator warns once, when it is created, about nodes the shift makes never visible. |
 
 ### `bias` (step 5a)
 | key | default | meaning |

@@ -1,0 +1,24 @@
+
+Running:
+e004_nxbsimplified_csf_resencM (from images with 18 intensitites)
+e005_nxbsimplified-csf-from-nxbsimplififed-csf_resencM (from images with max all intensitites)
+
+
+Current best pipeline
+
+images:
+    - Adrias's images (to ensure we are not inventing labels)
+    - resotre (fill gaps)
+    - add ventricles and csf (vetricles with supersynth, csf with morphological operations)
+    - generate images using double tree (18 labels)
+    - train nnunet with 18 labels
+    - predict image using hemispheres
+
+
+Some conclusions:
+
+predictions using nnunet for 16 and 18 labels worked
+Add ventricles and CSF can help to the predictions (nxb18)
+predictions by hemisphere is the best (training images are like that)
+
+

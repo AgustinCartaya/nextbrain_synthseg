@@ -1,0 +1,14 @@
+the only changes are:
+
+org
+white_matter_of_hindbrain:
+  - 846  # cerebellum
+  - 611  # brainstem
+
+
+new
+white_matter_of_cerebellum:
+  - 846  # cerebellum
+
+white_matter_of_brainstem:
+  - 611  # brainstem

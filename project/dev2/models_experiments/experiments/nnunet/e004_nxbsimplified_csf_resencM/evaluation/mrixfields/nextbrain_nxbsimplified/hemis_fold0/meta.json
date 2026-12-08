@@ -1,0 +1,16 @@
+{
+  "command": "python /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified_csf_resencM/evaluation/mrixfields/nextbrain_nxbsimplified/hemis_fold0/evaluate_nxbsimplified.py --pred_dir /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified_csf_resencM/predictions/mrixfields/hemis_fold0 --gt_dir /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/data/real/mrixfields/gt/nextbrain/native --out_dir /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified_csf_resencM/evaluation/mrixfields/nextbrain_nxbsimplified/hemis_fold0/results --fields 7T --workers 24",
+  "cwd": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified_csf_resencM",
+  "date": "2026-12-03T00:08:09",
+  "user": "agustin",
+  "conda_env": "nxb",
+  "git_commit": "796411906ab2d469bd1e70ca060bfa47b04fb525",
+  "evaluation": "nextbrain_nxbsimplified",
+  "label_space": "nxbsimplified-csf",
+  "pred_dir": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified_csf_resencM/predictions/mrixfields/hemis_fold0",
+  "gt_dir": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/data/real/mrixfields/gt/nextbrain/native",
+  "gt_conversion": "nxb_label_mapping.simplify",
+  "n_structures": 230,
+  "n_cases": 460,
+  "n_errors": 0
+}

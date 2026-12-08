@@ -1,0 +1,47 @@
+Goal: measure how consistent FastNextBrain is with itself on MRIxFields, using
+subjects scanned more than once. This gives the ceiling for any model
+evaluated against it.
+
+Input: FastNextBrain segmentations in /home/Data/MRIXFIELDS/derivatives/nextbrain
+(read only). The images are already registered within each subject, so no
+preprocessing or resampling is needed. 
+
+Work folder: /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/segment_mrixfields/evaluate_fastnexbrain_segmentation_paired_data
+Do not write or modify anything outside this folder.
+
+first, only the 16 nxb16 structures:
+Working folder: /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/segment_mrixfields/evaluate_fastnexbrain_segmentation_paired_data/nxb16
+
+Labels: first, only the 16 nxb16 structures. Merge the native labels with
+map_segmentation(seg, "nxb16") from
+/home/agustin/phd/synthseg_nextbrain/project/dev2/libraries/new_nextbrain_utils/nxb_label_mapping.py.
+
+Comparisons (same subject):
+1. Across contrasts, same field: T1w vs T2w, T1w vs FLAIR, T2w vs FLAIR, at 3T and at 7T.
+2. Across fields, same contrast: 3T vs 7T, for each contrast.
+
+Metrics, per structure and as the mean over structures:
+- Dice
+- Volume: absolute and relative difference, plus correlation or ICC across subjects.
+
+Outputs, in the work folder:
+- Per-pair and summary CSV tables.
+- results-summary.md: number of pairs per comparison, tables, and conclusions.
+  State which structures FastNextBrain segments consistently and which it does not.
+- results-visual.ipynb, executed: tables, plots, and visual examples
+  (image | seg A | seg B | disagreement) for typical and worst pairs.
+- run.sh with the exact commands.
+
+Before running everything, list the pairs found per comparison and confirm.
+
+
+Second, all structures:
+working folder: /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/segment_mrixfields/evaluate_fastnexbrain_segmentation_paired_data/nxbsimplified
+do what you did for nxb16 but with all nextbrain strucutres 
+
+thrid, supersynth structures:
+Working folder: /home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/segment_mrixfields/evaluate_fastnexbrain_segmentation_paired_data/nxbsupersynth
+Labels: only the supersynth structures. Merge the native labels with
+map_segmentation(seg, "nxbsupersynth") from
+/home/agustin/phd/synthseg_nextbrain/project/dev2/libraries/new_nextbrain_utils/nxb_label_mapping.py.
+

@@ -1,0 +1,92 @@
+cohort            P    R  total
+comparison                     
+3T T1w vs T2w    20  142    162
+3T T1w vs FLAIR  20  143    163
+3T T2w vs FLAIR  20  142    162
+7T T1w vs T2w    20    0     20
+7T T1w vs FLAIR  20    0     20
+7T T2w vs FLAIR  20   81    101
+T1w 3T vs 7T     20    0     20
+T2w 3T vs 7T     20    0     20
+FLAIR 3T vs 7T   20    0     20
+cohort            P    R  total
+comparison                     
+3T T1w vs T2w    20  142    162
+3T T1w vs FLAIR  20  143    163
+3T T2w vs FLAIR  20  142    162
+7T T1w vs T2w    20    0     20
+7T T1w vs FLAIR  20    0     20
+7T T2w vs FLAIR  20   81    101
+T1w 3T vs 7T     20    0     20
+T2w 3T vs 7T     20    0     20
+FLAIR 3T vs 7T   20    0     20
+20/244 subjects
+40/244 subjects
+60/244 subjects
+80/244 subjects
+100/244 subjects
+120/244 subjects
+140/244 subjects
+160/244 subjects
+180/244 subjects
+200/244 subjects
+220/244 subjects
+240/244 subjects
+244/244 subjects
+wrote 16512 rows to per_pair_structure.csv and 688 rows to per_pair.csv
+QC threshold (brain-mask Dice) = 0.9663
+                          n  qc_pass  brain_dice_min  brain_dice_median
+comparison      cohort                                                 
+3T T1w vs T2w   P        20       20        0.974815           0.981565
+                R       142      100        0.904151           0.969008
+3T T1w vs FLAIR P        20       20        0.970770           0.978364
+                R       143      131        0.902347           0.978341
+3T T2w vs FLAIR P        20       20        0.972013           0.981165
+                R       142      132        0.912489           0.977112
+7T T1w vs T2w   P        20       20        0.967815           0.976670
+7T T1w vs FLAIR P        20       20        0.966329           0.974717
+7T T2w vs FLAIR P        20       20        0.974420           0.982173
+                R        81       60        0.908725           0.971951
+T1w 3T vs 7T    P        20       20        0.983672           0.990216
+T2w 3T vs 7T    P        20       20        0.988478           0.995097
+FLAIR 3T vs 7T  P        20       20        0.992551           0.994443
+     comparison cohort  n_pairs Dice (mean ± sd) Dice min |ΔV| % median ICC
+  3T T1w vs T2w      P       20    0.852 ± 0.045    0.699    8.4      0.917
+  3T T1w vs T2w      R      142    0.688 ± 0.098    0.273    8.8      0.872
+  3T T1w vs T2w   R_qc      100    0.716 ± 0.069    0.525    8.6      0.866
+  3T T1w vs T2w    all      162    0.709 ± 0.108    0.273    8.8      0.906
+  3T T1w vs T2w all_qc      120    0.739 ± 0.083    0.525    8.6      0.899
+3T T1w vs FLAIR      P       20    0.789 ± 0.020    0.733   13.5      0.838
+3T T1w vs FLAIR      R      143    0.727 ± 0.100    0.271   10.5      0.872
+3T T1w vs FLAIR   R_qc      131    0.747 ± 0.067    0.564   10.4      0.869
+3T T1w vs FLAIR    all      163    0.735 ± 0.096    0.271   10.9      0.870
+3T T1w vs FLAIR all_qc      151    0.752 ± 0.065    0.564   10.8      0.867
+3T T2w vs FLAIR      P       20    0.766 ± 0.027    0.698   16.0      0.807
+3T T2w vs FLAIR      R      142    0.772 ± 0.087    0.322   12.3      0.886
+3T T2w vs FLAIR   R_qc      132    0.788 ± 0.046    0.610   12.3      0.873
+3T T2w vs FLAIR    all      162    0.771 ± 0.082    0.322   12.8      0.906
+3T T2w vs FLAIR all_qc      152    0.785 ± 0.045    0.610   12.8      0.897
+  7T T1w vs T2w      P       20    0.817 ± 0.037    0.692   14.0      0.803
+  7T T1w vs T2w    all       20    0.817 ± 0.037    0.692   14.0      0.803
+  7T T1w vs T2w all_qc       20    0.817 ± 0.037    0.692   14.0      0.803
+7T T1w vs FLAIR      P       20    0.766 ± 0.020    0.732   17.2      0.713
+7T T1w vs FLAIR    all       20    0.766 ± 0.020    0.732   17.2      0.713
+7T T1w vs FLAIR all_qc       20    0.766 ± 0.020    0.732   17.2      0.713
+7T T2w vs FLAIR      P       20    0.755 ± 0.023    0.711   19.1      0.747
+7T T2w vs FLAIR      R       81    0.696 ± 0.116    0.311   14.1      0.807
+7T T2w vs FLAIR   R_qc       60    0.734 ± 0.059    0.623   14.0      0.796
+7T T2w vs FLAIR    all      101    0.707 ± 0.107    0.311   15.1      0.819
+7T T2w vs FLAIR all_qc       80    0.739 ± 0.053    0.623   15.3      0.819
+   T1w 3T vs 7T      P       20    0.918 ± 0.017    0.875    6.3      0.932
+   T1w 3T vs 7T    all       20    0.918 ± 0.017    0.875    6.3      0.932
+   T1w 3T vs 7T all_qc       20    0.918 ± 0.017    0.875    6.3      0.932
+   T2w 3T vs 7T      P       20    0.902 ± 0.011    0.878    5.2      0.924
+   T2w 3T vs 7T    all       20    0.902 ± 0.011    0.878    5.2      0.924
+   T2w 3T vs 7T all_qc       20    0.902 ± 0.011    0.878    5.2      0.924
+ FLAIR 3T vs 7T      P       20    0.859 ± 0.011    0.835    7.7      0.859
+ FLAIR 3T vs 7T    all       20    0.859 ± 0.011    0.835    7.7      0.859
+ FLAIR 3T vs 7T all_qc       20    0.859 ± 0.011    0.835    7.7      0.859
+wrote results-visual.ipynb
+[NbConvertApp] Converting notebook results-visual.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 9068947 bytes to results-visual.ipynb

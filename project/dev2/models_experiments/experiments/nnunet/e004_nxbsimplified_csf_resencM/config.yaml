@@ -1,0 +1,20 @@
+exp_id: e004_nxbsimplified_csf_resencM
+family: nnunet
+status: evaluated              # planned | preprocessed | running | trained | evaluated | abandoned | deleted
+parent: e003_nxb18_resencM
+description: >-
+  Same recipe and images as e003 (nxb-5subj-csf/nxb18/v0, intensity tree nxb18), but learns the full base label space nxbsimplified-csf (233 labels incl. background) instead of nxb18 (19).
+train_data:                 # data/synthetic/<origin>/<intensity_tree>/<version>
+  origin: nxb-5subj-csf
+  intensity_tree: nxb18
+  version: v0
+split: 5fold-by-template    # data/synthetic/.../splits/5fold-by-template.json (fold k = template k held out)
+label_space: nxbsimplified-csf   # what the model segments (labels/<label_space>/ of the data version)
+nnunet:
+  dataset_id: 2             # = data_id of train_data in registry/datasets.csv
+  dataset_name: Dataset002_nxbsimplified-csf
+  planner: nnUNetPlannerResEncM
+  plans: nnUNetResEncUNetMPlans
+  configuration: 3d_fullres
+  trainer: nnUNetTrainer
+  folds: [0]                # fold 0 only for now (5 folds = [0, 1, 2, 3, 4])

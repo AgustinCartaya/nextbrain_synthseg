@@ -1,0 +1,26 @@
+claude --resume 5479e9e1-09d4-4c69-8bab-0030c6528bc6
+ tmux a -t images
+ 
+the labels 611 and 846 are now separarated in the segmentations. i did the changes in
+  /home/agustin/phd/synthseg_nextbrain/project/dev2/ontology/data/inputs/NextBrainLabels.yaml and now i would like to modify
+  the /home/agustin/phd/synthseg_nextbrain/project/dev2/ontology/nextbrain_to_allen_tree.ipynb for these chnages. you may
+  place the changes white_matter_of_cerebellum: 846 and white_matter_of_brainstem: 611  under white_matter_of_hindbrain in 4.3 Special cases and hand-made decisions.
+  explain it and change everithing related to the labels 611 and 846 for this new version in the notebook and maybe rerun
+  /home/agustin/phd/synthseg_nextbrain/project/dev2/ontology/compute_node_min_resolution.py using
+  /home/agustin/phd/synthseg_nextbrain/project/dev2/atlas_subjects/data/outputs/restored_adria/recon_holes_0.2mm_improved. you
+  can only modify the files inside the folder /home/agustin/phd/synthseg_nextbrain/project/dev2/ontology except
+  /home/agustin/phd/synthseg_nextbrain/project/dev2/ontology/old_version and everithing else will be read only.
+  do all the changes and produce all the output
+
+
+I added to the segmentation the label 24 for the CSF
+and I set the label 50 for all the ventricles (lateral, inferior, 3rd and 4th) (commenting  anterior_horn_of_lateral_ventricle)
+I would like to add a new level 1 called CSF.
+this should be a color, and should have the two new leves 
+ventricles and csf.
+update  /home/agustin/phd/synthseg_nextbrain/project/dev2/ontology/nextbrain_to_allen_tree.ipynb
+and /home/agustin/phd/synthseg_nextbrain/project/dev2/ontology/compute_node_min_resolution.py
+the inputs are at /home/agustin/phd/synthseg_nextbrain/project/dev2/ontology/data/inputs
+and /home/agustin/phd/synthseg_nextbrain/project/dev2/gt_labels_5_cases/06_add_csf/data/labels
+
+you wan only write or modify inside  the folder /home/agustin/phd/synthseg_nextbrain/project/dev2/ontology/complete

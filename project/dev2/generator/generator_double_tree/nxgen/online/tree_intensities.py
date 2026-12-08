@@ -14,7 +14,10 @@ one image:
 
 Visibility uses the resolution of the image: by default the coarsest
 spacing of the acquisition (step 0), so labels the scan cannot resolve
-share one Gaussian. Labels that share a Gaussian form a *generation class*
+share one Gaussian. With `tree.r_max_shift` = s, a node is visible iff
+r <= r_max + s; this is computed as (r - s) <= r_max, i.e. the tree is
+queried at the resolution r - s (same result for every node, the tree is
+not modified, the random draws do not change). Labels that share a Gaussian form a *generation class*
 (named after the visible node they use); WP4 merges them in the loss.
 
 Two normal numbers are drawn for every node, visible or not, in the tree's
@@ -104,8 +107,10 @@ def sample(cfg, rng, tree, label_space, acquisition):
     else:
         res = float(draw(cfg['resolution'], rng))
     contrast = acquisition['contrast']
-    stats = node_stats(tree, C, V, rng, res, contrast, cfg['min_sigma'])
-    rep = tree.representative(res, contrast)
+    shift = cfg.get('r_max_shift')            # optional key (older configs)
+    res_vis = res if shift is None else res - float(shift)
+    stats = node_stats(tree, C, V, rng, res_vis, contrast, cfg['min_sigma'])
+    rep = tree.representative(res_vis, contrast)
     l2n = tree.label_to_node
 
     mu, sigma, class_of, class_names = [], [], [], []
@@ -118,8 +123,55 @@ def sample(cfg, rng, tree, label_space, acquisition):
         mu.append(m)
         sigma.append(s)
         class_of.append(class_names.index(name))
-    return dict(colors_mu=C.tolist(), colors_sigma=V.tolist(),
-                resolution_mm=res, contrast=contrast, mu=mu, sigma=sigma,
-                class_of=class_of, class_names=class_names,
-                intensity_scale=float(cfg['intensity_scale']),
-                noise_seed=new_seed(rng))
+    out = dict(colors_mu=C.tolist(), colors_sigma=V.tolist(),
+               resolution_mm=res, contrast=contrast, mu=mu, sigma=sigma,
+               class_of=class_of, class_names=class_names,
+               intensity_scale=float(cfg['intensity_scale']),
+               noise_seed=new_seed(rng))
+    if shift is not None:       # plans without a shift stay as before
+        out.update(r_max_shift=float(shift), visibility_resolution_mm=res_vis)
+    return out
+
+
+def never_visible(tree, cfg, voxel_mm, contrasts=None):
+    """
+    Nodes that no image can show *because of* `tree.r_max_shift`.
+
+    A node (level >= 2, finite r_max) is listed when, for every contrast c in
+    use (`acquisition.contrasts`, or the default r_max), r_max(c) + shift <
+    the finest resolution the config can draw, while for some contrast
+    r_max(c) >= it (without the shift it could be visible). Nodes already
+    below the finest resolution without a shift are not listed. The finest
+    resolution is the output voxel for 'acquisition', else the lower bound
+    of the `tree.resolution` spec.
+
+    Returns
+    -------
+    names : list of node names (empty without a shift)
+    finest : float, the finest resolution (mm) used for the check
+    """
+    shift = cfg.get('r_max_shift')
+    finest = float(voxel_mm) if cfg['resolution'] == 'acquisition' \
+        else _spec_min(cfg['resolution'])
+    if shift is None:
+        return [], finest
+    contrasts = list(contrasts) if contrasts else [None]
+    names = []
+    for name in tree.order()[1:]:
+        n = tree.nodes[name]
+        if n.level < 2:
+            continue
+        r = [n.r_max_for(c) for c in contrasts]
+        if all(x + shift < finest for x in r) and any(x >= finest for x in r):
+            names.append(name)
+    return names, finest
+
+
+def _spec_min(spec):
+    """Smallest value a distribution spec (`nxgen.core.rng.draw`) can give."""
+    if isinstance(spec, dict):
+        (kind, values), = spec.items()
+        return float(min(values))
+    if isinstance(spec, (list, tuple)):
+        return float(min(spec))
+    return float(spec)

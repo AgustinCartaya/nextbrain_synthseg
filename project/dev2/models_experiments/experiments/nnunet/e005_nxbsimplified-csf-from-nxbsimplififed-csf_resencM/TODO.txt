@@ -1,0 +1,10 @@
+I want to train a nnunet model like the one in /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e003_nxb18_resencM
+but instead of using the dataset nxb18 I would like to use the dataset nxbsimplified (/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/data/synthetic/nxb-5subj-csf/nxbsimplified)
+and instead of using the nxb18 labels I would like to use the nxbsimplified-csf labels.
+
+the labels are at: /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/data/synthetic/nxb-5subj-csf/nxbsimplified/v0/labels/nxbsimplified-csf
+and tha shared training images does not exist we have to create them by launching the preprocessing have to create them and save them at /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/cache/nnunet-preprocessed/nxb-5subj-csf/nxbsimplified-csf/v0/nnUNetPlans_3d_fullres
+
+please prepare the script to train this nnunet (just fold 0 for the moment) following the conventsiona at /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/ORGANIZATION.md
+you only have writting access to /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e005_nxbsimplified-csf-from-nxbsimplififed-csf_resencM and to the shared images folder everithing else is reading only
+

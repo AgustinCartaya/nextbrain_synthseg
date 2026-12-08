@@ -1,0 +1,87 @@
+==================== CLARIFIED INSTRUCTIONS (written by Claude, 2026-12-02; original text below) ====================
+Paths relative to models_experiments/. E4 = experiments/nnunet/e004_nxbsimplified_csf_resencM.
+Start: after fold 0 training AND its final validation have finished (checkpoint_final.pth + validation/summary.json).
+Writes only inside E4. Test set: MRIxFields 7T only, all contrasts = T1w 255 + FLAIR 104 + T2w 101 = 460 cases.
+
+P1. Hemisphere predictions, fold 0 -> E4/predictions/mrixfields/hemis_fold0/<contrast>/7T/<case>.nii.gz
+    - Same as e003 hemis_fold0: input data/real/mrixfields/images/hemis/<contrast>/7T/<case>/<case>_0000.{left,right}.nii.gz,
+      checkpoint_final, test-time mirroring, no postprocessing; merge left+right with
+      dev2/libraries/new_nextbrain_utils/merge_emis.py (left wins where both are non-zero).
+    - Output in RAW nxbsimplified-csf values (label_space.json), not nnU-Net indices (rule of predictions/).
+    - code/predict_hemis.sh cannot be used as is: it refuses label spaces whose indices != raw values
+      (true for nxbsimplified-csf) and it does all fields. So a variant-specific script in hemis_fold0/
+      does: link 7T inputs -> nnUNetv2_predict (indices, _work/split_preds) -> merge_emis.py (_work/merged_idx)
+      -> code/map_labels.py (raw values, final). run.sh + logs/ as usual.
+    - Memory: 233 classes x ~55M voxels per hemisphere (after nnU-Net crops the empty half) ~ 50 GB of
+      probabilities per case in export -> GPUs 2,3 only, few export workers (NPS=1-2, tuned from the RAM
+      seen in the training validation).
+
+P2. Map P1 to nxb18 -> E4/predictions/mrixfields/hemis_fold0_nxb18/<contrast>/7T/<case>.nii.gz   (see QUESTION 1)
+    - nxb_label_mapping.map_segmentation(seg, "nxb18", zooms=...).
+    - CHECKED 2026-12-02 on the training labels: the "nxb18" preset DOES delete the ventricles
+      (label 50 is in mapping/labels_to_remove.yaml with fill 0, so they become background); CSF (24 -> 18) is kept.
+      Fix: after mapping, set voxels with raw label 50 to 17. Verified on 5 training cases: the result equals
+      the official labels/nxb18 except ~0.004% boundary voxels (generator deforms each level separately).
+    - Output labels 0..18 (16 nxb16 structures + ventricles 17 + CSF 18).
+
+E1. Evaluation on the 16 nxb16 structures -> E4/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/
+    - evaluation/code/evaluate_nextbrain.py --label_space nxb18 --pred_dir <P2> --gt_dir data/real/mrixfields/gt/nextbrain/nxb16
+      --fields 7T --out_dir .../results   (17/18 count as "not that structure", as for e003).
+    - Leaf as in ORGANIZATION.md section 4: run.sh, results/, meta.json, log, results-summary.md,
+      make_results_visual.py + what-we-see.md + executed results-visual.ipynb (copied from e003 hemis_fold0).
+    - Numbers directly comparable with e003 hemis_fold0 7T (same GT, same 16 structures) - but the comparison
+      itself goes to a comparison leaf, not here (rule 3.4); not part of this task unless asked.
+
+E2. Evaluation on all nxbsimplified structures -> E4/evaluation/mrixfields/nextbrain_nxbsimplified/hemis_fold0/   (see QUESTION 2)
+    - Prediction: P1 (raw nxbsimplified-csf). Reference: data/real/mrixfields/gt/nextbrain/native, converted to
+      nxbsimplified with nxb_label_mapping.simplify (= the same label removal/filling used to make the training
+      labels: 50 -> 0, cortical 2001.. -> 3, other removed labels -> nearest kept region). CHECKED on one case:
+      native 259 labels -> 226 labels, all inside nxbsimplified-csf; no CSF (24) / ventricles (50) in NextBrain.
+    - Scored: the 230 nxbsimplified structures (background, CSF 24 and ventricles 50 not scored; predicted
+      24/50 count as "not that structure", reported apart like per-case_csf.csv). Structures absent from both
+      GT and prediction in a case -> NaN, not Dice 1 (reported in a count column).
+    - evaluate_nextbrain.py only knows nxb16/nxb18, and evaluation/code/ is read-only for me, so the script
+      lives in the leaf (evaluate_nxbsimplified.py, using evalcommon.py tables). Suggest moving it to
+      evaluation/code/ later.
+    - Extra tables: Dice per size group (< 1k, 1k-10k, > 10k voxels in GT) besides the plain mean.
+    - Same leaf files as E1.
+
+After: NOTES.md (results, history), config.yaml status. Registry / family README rows are left for the user.
+
+QUESTION 1 (ANSWERED 2026-12-02: use predictions/mrixfields/hemis_fold0_nxb18): P2 location. TODO says E4/predictions/nxb18. Proposed predictions/mrixfields/hemis_fold0_nxb18 so that
+            it follows predictions/<test_set>/<variant>/ and evaluate_nextbrain.py --exp/--variant finds it.
+QUESTION 2 (ANSWERED 2026-12-02: use nextbrain_nxbsimplified): E2 folder. TODO says nextbrain_nxbsimplififed (typo). Proposed nextbrain_nxbsimplified
+            (= <gt_source>_<label space it is scored in>).
+==========================================================================================================
+
+Predictions:
+Preform predictions by hemisphre for the mrixfields dataset similar to the ones done in /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e003_nxb18_resencM/predictions/mrixfields/hemis_fold0
+do it only for the 7T images (all modalitites)
+preictions should be saved at /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified_csf_resencM/predictions with the same organization as for hemis_fold0
+once the predictions are done, merge the predictions into the 18 labels using the librarie /home/agustin/phd/synthseg_nextbrain/project/dev2/libraries/new_nextbrain_utils/nxb_label_mapping.py  with mapping = nxb18
+this mapping has not been tested and may delete the ventricles, if it does, after merging please add the ventricles back (and the CSF if it is removed too)
+those merged predictions shoudl be save in the sub forlder /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified_csf_resencM/predictions/nxb18
+
+
+evaluation:
+After the predictions are done perform the evaluation similar to /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e003_nxb18_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0
+First evaluate only with the 16 labels using the nxb18 merged labels that you saved at /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified_csf_resencM/predictions/nxb18
+against the GT /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/data/real/mrixfields/gt/nextbrain/nxb16
+save this evaluation at /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified_csf_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0
+
+the perform a second evaluation using all labels and the GT at:
+GT /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/data/real/mrixfields/gt/nextbrain/native
+and save that evaluation at:
+/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified_csf_resencM/evaluation/mrixfields/nextbrain_nxbsimplififed/hemis_fold0
+
+
+
+---- Training (already running)
+I want to train a nnunet model like the one in /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e003_nxb18_resencM
+but instead of using the nxb18 labels I would like to use the nxbsimplified labels.
+those are at: /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/data/synthetic/nxb-5subj-csf/nxb18/v0/labels/nxbsimplified-csf
+and tha shared training images are at /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/cache/nnunet-preprocessed/nxb-5subj-csf/nxb18/v0/nnUNetPlans_3d_fullres
+
+please prepare the script to train this nnunet (just fold 0 for the moment) following the conventsiona at /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/ORGANIZATION.md
+you only have writting access to /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified_csf_resencM everithing else is reading only
+

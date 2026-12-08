@@ -9,6 +9,7 @@ experiment (`<exp_id>/`), all run with the code in `code/` (one copy). Rules and
 | e001_nxb16_resencM | nxb-5subj/nxb16/v0 | nxb16 (17) | evaluated | nextbrain_nxb16: complete_ens5, hemis_fold0 |
 | e002_nxbsupersynth_resencM | nxb-5subj/nxb16/v0 | nxbsupersynth (19) | evaluated | supersynth_nxbsupersynth: complete_ens5 |
 | e003_nxb18_resencM | nxb-5subj-csf/nxb18/v0 | nxb18 (19) | evaluated | nextbrain_nxb18, supersynth_ventricles-csf: complete_ens5, hemis_fold0 |
+| e006_nxb18-wb_resncM | nxb-5subj-wb/nxb18/v0 | nxb18 (19) | evaluated (fold 0) | 7T: nextbrain_nxb18, supersynth_ventricles-csf: complete_fold0 |
 
 ## Layout of an experiment
 

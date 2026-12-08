@@ -1,0 +1,36 @@
+work in this directory:
+/home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/add_csf_and_ventricles_to_labels/add_csf_to_complete_image
+everithing outside her is read only:
+
+
+input labels:
+/home/agustin/phd/synthseg_nextbrain/project/dev2/gt_labels_5_cases/05_fill_gaps/data/labels
+
+
+task: 
+create a script to add sourrounding CSF, label 24 to the complete images
+
+steps:
+obtain cortical mask (cortex and carebellar cortex)
+dilate the cortical mask
+substract brain mask to cortical mask
+the remaining voxels are the CSF
+
+you can reuse the code at 
+/home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/add_csf_and_ventricles_to_labels/combined_approach/add_csf_combined.py
+
+outputs:
+data/labels
+data/steps
+add_csf.py #library
+run_all.py #run the librarie for all the input images 
+steps_visualization.ipynb #visualize steps for all the subjects
+
+notes:
+we will not use supersynth 
+you can use:
+/home/agustin/phd/synthseg_nextbrain/project/dev2/gt_labels_5_cases/src/mapping_seg7.yaml
+as in /home/agustin/phd/synthseg_nextbrain/project/dev2/gt_labels_5_cases/03_labels_cleaning/restore.py
+to obtain a simplified version of the brain and work with cortical simpler labels 
+
+keep the code as simple as possible and well docummented. do not add fancy things

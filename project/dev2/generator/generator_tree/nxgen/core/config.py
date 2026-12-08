@@ -164,6 +164,12 @@ DEFAULTS = {
         # Resolution (mm) deciding node visibility: 'acquisition' (coarsest
         # spacing of step 0) or a distribution spec (e.g. [0.75, 3]).
         'resolution': 'acquisition',
+        # Optional fixed shift (mm) added to the r_max of every node: a node
+        # is visible at resolution r iff r <= r_max + r_max_shift (and its
+        # parent is visible). > 0: more nodes visible; < 0: fewer. null r_max
+        # (always visible) stays always visible. null = no shift; while null
+        # the key is left out of the config hash (older configs keep theirs).
+        'r_max_shift': None,
     },
 
     # -- step 5a: bias field (nxgen.online.bias) -----------------------------
@@ -216,6 +222,11 @@ CHOICES = {
     ('noise', 'space'): ('lowres', 'highres'),
     ('normalization', 'method'): ('minmax', 'percentile', 'none'),
 }
+
+# Optional keys (default null): not hashed while null (see `config_hash`).
+OPTIONAL_KEYS = (
+    ('tree', 'r_max_shift'),
+)
 
 # Keys that hold distribution specs (checked with `check_spec`).
 SPECS = {
@@ -287,6 +298,11 @@ def validate(cfg):
     res = cfg['tree']['resolution']
     if res != 'acquisition':
         check_spec(res, 'tree.resolution')
+    shift = cfg['tree']['r_max_shift']
+    if shift is not None and (isinstance(shift, bool)
+                              or not isinstance(shift, (int, float))):
+        raise ValueError(f'tree.r_max_shift must be null or a number (mm), '
+                         f'got {shift!r}')
     size = cfg['patch']['size']
     if size is not None and (len(size) != 3 or min(size) < 1):
         raise ValueError(f'patch.size must be null or [x, y, z], got {size}')
@@ -320,5 +336,11 @@ def validate(cfg):
 
 def config_hash(cfg):
     """Short hash (10 hex digits) of a config, to name saved copies."""
+    # optional keys left at null are not hashed, so adding one to DEFAULTS
+    # does not change the hash of the configs that do not use it
+    cfg = copy.deepcopy(cfg)
+    for section, key in OPTIONAL_KEYS:
+        if section in cfg and cfg[section].get(key) is None:
+            cfg[section].pop(key, None)
     text = json.dumps(cfg, sort_keys=True)
     return hashlib.sha1(text.encode()).hexdigest()[:10]

@@ -175,3 +175,96 @@ def test_training_stream_levels(device='cpu'):
     assert set(segs) == {'all', 'coarse'}
     for g in segs.values():
         assert g.shape == image.shape and g.dtype == torch.int64
+
+
+# -- "mapping": preset of the shared library (libraries/nxb_mappings) --------
+
+FAKE_LIBRARY = '''
+import numpy as np
+PRESETS = {{'coarse': None}}
+MAPPING = {mapping}
+
+def map_segmentation(seg, groups, unknown=0, simplify_seg=True, **kw):
+    missing = sorted(set(np.unique(seg).tolist()) - set(MAPPING))
+    if missing and unknown == 'error':
+        raise ValueError(f'Labels in segmentation but not in mapping: {{missing}}')
+    return np.array([MAPPING[int(v)] for v in np.ravel(seg)])
+'''
+
+
+def mapping_generator(mapping=COARSE_MAP, device='cpu'):
+    """Like double_generator, with the level given as a library preset."""
+    from nxgen.core import merging
+    from nxgen.pipeline import Generator
+    folder = workdir()
+    tpl, mt, _, tree = level_inputs(folder)
+    lib = os.path.join(folder, 'lib')
+    os.makedirs(lib, exist_ok=True)
+    with open(os.path.join(lib, 'nxb_label_mapping.py'), 'w') as f:
+        f.write(FAKE_LIBRARY.format(mapping=mapping))
+    levels = {'all': None, 'coarse': {'mapping': 'coarse', 'tree': tree}}
+    cfg = config(mt, merging={'levels': levels, 'principal': 'coarse'})
+    old, merging.MAPPINGS_DIR = merging.MAPPINGS_DIR, lib
+    try:
+        return Generator([tpl], cfg, device=device)
+    finally:
+        merging.MAPPINGS_DIR = old
+
+
+def test_mapping_level_equals_script_level(device='cpu'):
+    a = double_generator(device).levels['coarse']
+    b = mapping_generator(device=device).levels['coarse']
+    assert a.labels.values == b.labels.values
+    assert torch.equal(a.lut, b.lut)
+
+
+def test_mapping_level_missing_label_raises():
+    try:
+        mapping_generator({k: v for k, v in COARSE_MAP.items()
+                           if k != GM_PART})
+    except ValueError as e:
+        assert str(GM_PART) in str(e) and 'coarse' in str(e)
+    else:
+        raise AssertionError('a label missing from the mapping must raise')
+
+
+def test_level_spec_validation():
+    from nxgen.core.config import load_config
+    good = [{'mapping': 'nxb18', 'tree': 't.json'},
+            {'script': 's.py', 'tree': 't.json'},
+            {'script': 's.py', 'tree': 't.json', 'options': {'side': 'R'}}]
+    bad = [{'mapping': 'nxb18', 'script': 's.py', 'tree': 't.json'},
+           {'mapping': 'nxb18', 'tree': 't.json', 'options': {}},
+           {'mapping': 'nxb18'}, {'tree': 't.json'}, {'mapping': 3,
+                                                      'tree': 't.json'}]
+    for spec in good:
+        cfg = load_config(merging={'levels': {'a': spec}})
+        assert os.path.isabs(cfg['merging']['levels']['a']['tree'])
+        assert cfg['merging']['levels']['a'].get('mapping') == \
+            spec.get('mapping')                     # a name, not a path
+    for spec in bad:
+        try:
+            load_config(merging={'levels': {'a': spec}})
+        except ValueError:
+            continue
+        raise AssertionError(f'{spec} must raise')
+
+
+def test_real_library_nxb18_equals_legacy_script():
+    """nxb18 preset == simplified_trees_and_labels/nxbsimplified_csf_to_nxb18.py
+    (skipped when the library or the script is not there)."""
+    from nxgen.core import merging
+    script = os.path.normpath(os.path.join(
+        merging.MAPPINGS_DIR, '../../simplified_trees_and_labels',
+        'nxbsimplified_csf_to_nxb18.py'))
+    if not (os.path.isdir(merging.MAPPINGS_DIR) and os.path.isfile(script)):
+        return
+    import sys
+    # the script imports nxb_label_mapping from libraries/new_nextbrain_utils,
+    # now libraries/nxb_mappings
+    sys.path.insert(0, merging.MAPPINGS_DIR)
+    try:
+        legacy = merging.load_script(script).label_mapping()
+    finally:
+        sys.path.remove(merging.MAPPINGS_DIR)
+    assert merging.library_mapping('nxb18', list(legacy)) == legacy

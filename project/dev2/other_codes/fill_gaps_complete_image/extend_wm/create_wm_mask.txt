@@ -1,0 +1,8 @@
+input:
+/home/agustin/phd/synthseg_nextbrain/project/dev2/gt_labels_5_cases/05_fill_gaps/data/labels/case-1.nii.gz
+
+
+
+
+output:
+/home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/fill_gaps_complete_image/data/wm_mask/case-1.nii.gz

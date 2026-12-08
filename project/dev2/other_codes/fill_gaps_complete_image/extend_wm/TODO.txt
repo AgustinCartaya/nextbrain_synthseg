@@ -1,0 +1,44 @@
+images:
+for i in range(1,6):
+input: 
+/home/agustin/phd/synthseg_nextbrain/project/dev2/gt_labels_5_cases/04_create_full_brain/data/steps/case-[i]_03_compressed.nii.gz
+output: 
+
+/home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/fill_gaps_complete_image/data/complete_wm_and_ventricles/case-[i].nii.gz
+
+
+
+Fill 
+wm corpus callosus
+and ventricles mid line
+
+
+steps:
+for each coronal slide plane
+
+starting from last voxel (horizontally) with a maring of 3mm 
+find from top to bottom find the last cortical voxel before the corpus colloso (TC)
+find the bottom to top find the last cortical voxel before the corpus colloso (BC)
+
+between TC and BC do the following
+
+for the WM:
+for each row
+from the exterior of the brain to the middel if the last label before complete background is wm, complete with wm the backgound voxels until the end
+same for ventricles (fill with ventricles)
+
+
+
+Algorithm 2:
+WM = 7
+ventricles = 50
+cortex = 3
+
+for each coronal slide:
+    for each row
+        obtain the last label and its distance to the border
+            if the distance to is less than 3mm and 
+                if the label is 7 or 50
+                    fill until the end with 7 or 50 respectivelly
+
+freate filled mask and output labels 

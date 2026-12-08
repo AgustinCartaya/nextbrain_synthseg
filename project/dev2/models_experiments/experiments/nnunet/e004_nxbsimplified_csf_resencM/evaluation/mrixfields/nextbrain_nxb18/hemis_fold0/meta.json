@@ -1,0 +1,15 @@
+{
+  "command": "python evaluate_nextbrain.py --label_space nxb18 --pred_dir /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified_csf_resencM/predictions/mrixfields/hemis_fold0_nxb18 --gt_dir /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/data/real/mrixfields/gt/nextbrain/nxb16 --out_dir /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified_csf_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results --fields 7T --workers 48",
+  "cwd": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/evaluation/code",
+  "date": "2026-12-03T00:05:36",
+  "user": "agustin",
+  "conda_env": "nxb",
+  "git_commit": "796411906ab2d469bd1e70ca060bfa47b04fb525",
+  "evaluation": "nextbrain",
+  "label_space": "nxb18",
+  "pred_dir": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified_csf_resencM/predictions/mrixfields/hemis_fold0_nxb18",
+  "gt_dir": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/data/real/mrixfields/gt/nextbrain/nxb16",
+  "gt_native": false,
+  "n_cases": 460,
+  "n_errors": 0
+}

@@ -1,0 +1,28 @@
+images path:
+/home/agustin/phd/synthseg_nextbrain/project/nextbrain_atlas_files/registered_images/NextBrain-Case-1/P57-16/mri_rotated/mri.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/nextbrain_atlas_files/registered_images/NextBrain-Case-2/P41-16/mri_rotated/mri.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/nextbrain_atlas_files/registered_images/NextBrain-Case-3/P58-16/mri_rotated/mri.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/nextbrain_atlas_files/registered_images/NextBrain-Case-4/P85-18/mri_rotated/mri.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/nextbrain_atlas_files/registered_images/NextBrain-Case-5/EX9-19/mri_rotated/mri.nii.gz
+
+
+target path:
+/home/agustin/phd/synthseg_nextbrain/project/dev2/gt_labels_5_cases/01_labels_creation_from_histology/data/outputs/adria/recon_holes_0.2mm_improved/case-1.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/dev2/gt_labels_5_cases/01_labels_creation_from_histology/data/outputs/adria/recon_holes_0.2mm_improved/case-2.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/dev2/gt_labels_5_cases/01_labels_creation_from_histology/data/outputs/adria/recon_holes_0.2mm_improved/case-3.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/dev2/gt_labels_5_cases/01_labels_creation_from_histology/data/outputs/adria/recon_holes_0.2mm_improved/case-4.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/dev2/gt_labels_5_cases/01_labels_creation_from_histology/data/outputs/adria/recon_holes_0.2mm_improved/case-5.nii.gz
+
+output path:
+/home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/resample_5case_org_images/data/outputs/case-1.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/resample_5case_org_images/data/outputs/case-2.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/resample_5case_org_images/data/outputs/case-3.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/resample_5case_org_images/data/outputs/case-4.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/resample_5case_org_images/data/outputs/case-5.nii.gz
+
+mri_vol2vol \
+--mov [images pat] \
+--targ [target path] \
+--regheader --interp trilin \
+--o [output path]
+

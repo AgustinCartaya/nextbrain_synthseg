@@ -1,0 +1,11 @@
+{
+  "command": "python compare.py --ref /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e003_nxb18_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results/per-case.csv --ref_name e003 --cand /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e006_nxb18-wb_resncM/evaluation/mrixfields/nextbrain_nxb18/complete_fold0/results/per-case.csv --cand_name e006 --out_dir /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/evaluation/mrixfields/nxb16/e006_vs_e003_hemis/results --prefix compare_nxb16",
+  "cwd": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/evaluation/code",
+  "date": "2026-12-08T17:23:35",
+  "user": "agustin",
+  "conda_env": "nxb",
+  "git_commit": "796411906ab2d469bd1e70ca060bfa47b04fb525",
+  "comparison": "e006 vs e003",
+  "reference": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e003_nxb18_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results/per-case.csv",
+  "candidate": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e006_nxb18-wb_resncM/evaluation/mrixfields/nextbrain_nxb18/complete_fold0/results/per-case.csv"
+}

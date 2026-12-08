@@ -148,15 +148,23 @@ mixes boundaries.
  "resolution_mm": float, "contrast": str | null,
  "mu": [K], "sigma": [K],            # per label index, tree units
  "class_of": [K], "class_names": [G],   # generation classes
- "intensity_scale": float, "noise_seed": int}
+ "intensity_scale": float, "noise_seed": int,
+ "r_max_shift": float, "visibility_resolution_mm": float}   # only with tree.r_max_shift
 ```
+
+With `tree.r_max_shift` = s the tree is queried at `visibility_resolution_mm`
+= `resolution_mm` - s (same as r_max + s for every node). `never_visible(tree,
+cfg, voxel_mm, contrasts)` lists the nodes no image can show with that shift
+(the Generator warns once about them).
 
 Sampling rules in the module docstring (same model as v2 `TreeSampling`).
 `class_of` tells which labels share a Gaussian at this resolution (for the
 WP4 loss).
 
 Tests: collapsed node == parent (and same class), per-contrast `r_max`,
-visible nodes identical at any resolution, null nodes, `min_sigma`.
+visible nodes identical at any resolution, null nodes, `min_sigma`,
+`r_max_shift` (visibility, unchanged draws, never-visible list, plans without
+a shift unchanged).
 
 ## 4b. `synthesis.py`
 
@@ -224,7 +232,7 @@ Tests: std, same seed same noise, sigma 0.
 | `io.py` | NIfTI (uint16 labels, float32 images), JSON, `file_sha256` |
 | `tree.py` | `LabelTree` (from v2 `tree_sampling.py`, unchanged) |
 | `label_space.py` | `LabelSpace`: indices <-> raw values/names, `resolve(group)`, `lut` |
-| `merging.py` | label levels: `Level` (tree, label space, lut fine index -> level index), `build_levels`, `load_script` |
+| `merging.py` | label levels: `Level` (tree, label space, lut fine index -> level index), `build_levels`, `load_script` (legacy `script`), `library_mapping` (`mapping` presets of `libraries/nxb_mappings`) |
 | `geometry.py` | `rotation_matrix`, `affine_matrix`, `pooled_affine`, `shifted_affine` |
 | `bspline.py` | smooth fields from control points (`axis_weights`, `evaluate`) |
 | `recorder.py` | `Recorder`: keep/save intermediate steps, time each step |

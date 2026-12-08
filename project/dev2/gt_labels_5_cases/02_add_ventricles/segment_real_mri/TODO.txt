@@ -1,0 +1,53 @@
+images path:
+/home/agustin/phd/synthseg_nextbrain/project/nextbrain_atlas_files/registered_images/NextBrain-Case-1/P57-16/mri_rotated/mri.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/nextbrain_atlas_files/registered_images/NextBrain-Case-2/P41-16/mri_rotated/mri.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/nextbrain_atlas_files/registered_images/NextBrain-Case-3/P58-16/mri_rotated/mri.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/nextbrain_atlas_files/registered_images/NextBrain-Case-4/P85-18/mri_rotated/mri.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/nextbrain_atlas_files/registered_images/NextBrain-Case-5/EX9-19/mri_rotated/mri.nii.gz
+
+HEMI = {1: "right", 2: "right", 3: "right", 4: "left", 5: "left"}
+
+output
+/home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/segment_real_mri/data/outputs/case-1/
+/home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/segment_real_mri/data/outputs/case-2/
+/home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/segment_real_mri/data/outputs/case-3/
+/home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/segment_real_mri/data/outputs/case-4/
+/home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/segment_real_mri/data/outputs/case-5/
+
+command
+mri_histo_atlas_segment_fireants \
+ --i [image path] \
+ --o [output path] \
+ --device cuda:3 \
+ --side [HEMI] \
+ --mode exvivo \
+ --skip_bf
+
+
+
+# other script
+
+resample:
+
+target labels:
+/home/agustin/phd/synthseg_nextbrain/project/dev2/gt_labels_5_cases/03_labels_simplification/data/outputs/case-1.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/dev2/gt_labels_5_cases/03_labels_simplification/data/outputs/case-2.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/dev2/gt_labels_5_cases/03_labels_simplification/data/outputs/case-3.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/dev2/gt_labels_5_cases/03_labels_simplification/data/outputs/case-4.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/dev2/gt_labels_5_cases/03_labels_simplification/data/outputs/case-5.nii.gz
+
+output
+/home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/segment_real_mri/data/outputs/case-1/SuperSynth/segmentation_resampled.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/segment_real_mri/data/outputs/case-2/SuperSynth/segmentation_resampled.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/segment_real_mri/data/outputs/case-3/SuperSynth/segmentation_resampled.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/segment_real_mri/data/outputs/case-4/SuperSynth/segmentation_resampled.nii.gz
+/home/agustin/phd/synthseg_nextbrain/project/dev2/other_codes/segment_real_mri/data/outputs/case-5/SuperSynth/segmentation_resampled.nii.gz
+
+mri_vol2vol \
+--mov [output seg]/SuperSynth/segmentation.mgz \
+--targ [target] \
+--regheader --interp nearest \
+--o [output]
+
+
+ 

@@ -1,0 +1,20 @@
+exp_id: e006_nxb18-wb_resncM
+family: nnunet
+status: evaluated                # planned | preprocessed | running | trained | evaluated | abandoned | deleted
+parent: e003_nxb18_resencM
+description: >-
+  Same recipe as e003 (ResEnc M, 3d_fullres, label space nxb18) on images made from the whole-brain label maps of the new gt_labels_5_cases pipeline (data nxb-5subj-wb/nxb18/v0, intensity tree nxb18).
+train_data:                 # data/synthetic/<origin>/<intensity_tree>/<version>
+  origin: nxb-5subj-wb
+  intensity_tree: nxb18
+  version: v0
+split: 5fold-by-template    # data/synthetic/.../splits/5fold-by-template.json (fold k = template k held out)
+label_space: nxb18             # what the model segments (labels/<label_space>/ of the data version)
+nnunet:
+  dataset_id: 4             # = data_id of train_data in registry/datasets.csv
+  dataset_name: Dataset004_nxb18
+  planner: nnUNetPlannerResEncM
+  plans: nnUNetResEncUNetMPlans
+  configuration: 3d_fullres
+  trainer: nnUNetTrainer
+  folds: [0]                # fold 0 only for now (5 folds = [0, 1, 2, 3, 4])

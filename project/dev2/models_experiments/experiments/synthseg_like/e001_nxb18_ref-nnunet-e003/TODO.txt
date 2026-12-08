@@ -1,0 +1,31 @@
+Implement and train a PyTorch segmentation model similar to the nnU-Net model in:
+
+`/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e003_nxb18_resencM`
+
+Unlike nnU-Net, explicitly define the network architecture, training loop, validation, evaluation, and checkpoint saving. Use the following script as a reference for the code structure:
+
+`/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/synthseg_like/e001_nxb18_ref-nnunet-e003/training_reference/training_brainst_img.py`
+
+**Requirements:**
+
+- Inspect the reference nnU-Net experiment and reproduce its architecture and training configuration as closely as possible.
+- Use existing PyTorch libraries such as MONAI for the network architecture whenever possible.
+- Make all architecture and training hyperparameters explicitly defined and easily configurable.
+- Implement a simple training and validation loop, checkpoint saving, and model evaluation.
+- Keep the code clean, readable, and straightforward. Avoid unnecessary abstractions and complex implementations, as this will serve as a baseline for future segmentation models.
+
+**Data:**
+
+- Images: `/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/data/synthetic/nxb-5subj-csf/nxb18/v0/images`
+- Labels: `/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/data/synthetic/nxb-5subj-csf/nxb18/v0/labels/nxb18`
+- Splits: `/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/data/synthetic/nxb-5subj-csf/nxb18/v0/splits`
+
+Use only split 0 and segment the 18 classes.
+
+**Working directory:**
+
+`/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/synthseg_like/e001_nxb18_ref-nnunet-e003`
+
+This is the only directory where you are allowed to create or modify files. All other directories must be treated as read-only.
+
+The goal is to establish a simple, functional, and fully customizable segmentation baseline without relying on the nnU-Net training framework.

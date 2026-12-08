@@ -1,0 +1,141 @@
+Parameter selection for collide.py (v5 brain compression)
+written: 2026-12-07
+
+final parameters (defaults of collide.py / run_all.py):
+    reference           = plane
+    compression_mm      = 0
+    sigma_mm            = 80
+    stiffness           = 1 : 1 (original : mirror)
+    smoothing           = none (columns independent)
+    fold guard          = per column (clip only the columns that would fold)
+    overlap left        = the original wins
+
+experiments (all in tests/3D, results in tests/3D/data/<name>):
+    play_parameters.ipynb   first look at every parameter (case-1)
+    play_collision.ipynb    reference=contact, intensity 0..15 mm in steps of 5, sigma 40 (case-1)
+    play_sigma.ipynb        reference=plane, intensity 0, smooth 0, sigma 2..80 mm (case-1) + label volume check
+    play_smooth.ipynb       reference=plane, intensity 0, sigma 80, smooth 0..4 mm (cases 2 and 3)
+    (in the test code "intensity" = "compression" in collide.py)
+comparison with v2/v3/v4: ../evaluation/evaluate_versions.ipynb
+
+vocabulary:
+    column       one line of voxels along the plane normal, at a fixed (y, z); each column is deformed on its own
+    overhang     tissue of the original that lies beyond the fitted cut plane (midline structures, irregular knife cut)
+    penetration  per column, how much the two halves overlap; it has to be absorbed by the deformation
+    ratio        label volume in the whole brain / (2 x volume in the input hemisphere)
+
+
+---- reference = plane ----
+why: it is the natural starting point of a mirrored brain. The mirror is placed exactly at its reflection across the
+     fitted cut plane, the same placement as v2/v3/v4. "contact" (the 2D code) starts where the two halves touch in
+     a single column, a position that depends on the single most protruding voxel of the cut, i.e. on noise.
+facts:
+    - both references give the same result for the same relative position; only the zero changes:
+      plane intensity X = contact intensity X + 2 x (max overhang). case-1: offset 10.8 mm. Checked: plane 2.1 mm and
+      contact 12.9 mm give voxel-identical outputs.
+    - the offset is case dependent (2 x max overhang = 10.8 / 21.2 / 18.0 / 9.6 / 14.8 mm for cases 1-5), so with
+      "contact" the same number would mean a different brain width in every case. With "plane" 0 means the same
+      thing in every case.
+    - with "contact", the first point to touch in case-1 is already cortex (label 3, cut cortex beyond the plane).
+      The two medial cortices only press against each other at large intensities (contact 10 mm: 19 % of the label-3
+      medial surface; 15 mm: 61 %, i.e. the interhemispheric fissure is closed).
+
+
+---- compression = 0 ----
+why: no tissue is pushed further than needed. At the plane placement the compression only absorbs the overhang
+     (the tissue that crosses the plane, exists in both halves and therefore overlaps). The brain keeps the width of a
+     plain mirror and the interhemispheric fissure stays open where the medial cortex was intact.
+facts (case-1, sigma 10, play_parameters):
+    - total tissue at compression 0 = the plain mirror (1100.2 cm3); the overlap removed is exactly 2 x overhang
+      (2 x 2.99 cm3).
+    - compression > 0 closes the fissure and squeezes the medial cortex against itself (collision series);
+      compression < 0 opens gaps on the midline where the cut lies lateral to the plane.
+    - with 1:1 stiffness and two exact mirror halves, the halves meet on a flat midline exactly at the plane.
+
+
+---- sigma = 80 mm ----
+why: sigma is the depth over which the push decays to 0. The code uses reach = min(sigma, column length), and no
+     column in the 5 cases is longer than 73 mm (case 1: 73, 2: 66, 3: 67, 4: 69, 5: 72 mm). So sigma = 80 mm is the
+     same as sigma = infinity: the deformation always goes from the contact surface to the lateral surface of each
+     column. This adapts automatically to each case and each column (no per-case tuning needed), and it is the value
+     that minimizes the local strain: with the quadratic profile the largest compression is at the contact surface,
+     2 x push / reach, so the longest reach gives the smallest strain (typical push 3 mm over a 60 mm column: about
+     10 %).
+     A smaller sigma would need its own justification ("only the medial X mm deform"): an arbitrary depth.
+     Justification in one sentence: the lateral surface of each hemisphere is kept fixed, and the overlap is
+     absorbed over the whole hemisphere with the smallest possible local strain.
+facts (case-1, play_sigma, ratio = output / (2 x input), 300 labels):
+    sigma   labels lost  <90 %  <75 %  <50 %  worst ratio  columns clipped (fold)  overlap left
+    2 mm        0          33     19     5       0.33           37779               1158 mm3
+    5 mm        0          41     13     0       0.59            1996                 96 mm3
+    10 mm       0          32      0     0       0.75             127                  1 mm3
+    20 mm       0          10      0     0       0.82               0                  0
+    40 mm       0           2      0     0       0.83               0                  0
+    80 mm       0           0      0     0       0.91               0                  0
+    - the total tissue removed does not depend on sigma (about 5.9 cm3 in case-1); sigma only decides how it is
+      shared among the labels: small sigma squeezes the few labels at the cut (small midline nuclei: ventral
+      tegmental area, interpeduncular, central medial thalamic...), large sigma spreads it thinly.
+    - the nearest-neighbour rotation alone keeps every label >= 0.95.
+    - caveat: with nearest neighbour resampling a smooth compression appears as single voxel layers dropped here
+      and there. For labels < 10 mm3, differences of about 10 % between sigmas are partly chance (a dropped layer
+      falls inside the nucleus or not).
+
+
+---- stiffness = 1 : 1 ----
+why: original and mirror are the same tissue, so neither should be softer. With 1:1 the interface is exactly the
+     fitted plane and the brain stays symmetric. 2:1 moves the interface towards the mirror side and breaks the
+     symmetry (play_parameters).
+
+
+---- no smoothing (columns independent) ----
+why: with smoothing a column is no longer pushed by its own penetration, so the two surfaces stop meeting. Where the
+     push is too small the halves still overlap (the original wins, the mirror loses voxels); where it is too big,
+     also in columns that were not in contact, a gap opens on the midline. The stripes that smoothing would remove are
+     already small at sigma 80 (mean push difference between neighbouring columns 0.09-0.11 mm, half a voxel).
+facts (play_smooth, sigma 80):
+    case  smooth  contact columns touching  overlap   new gap columns  labels <90 %  worst ratio
+    2     0         100 %                     0.4 mm3        0             4           0.81
+    2     0.5 mm     57 %                     778 mm3    12786            14           0.77
+    2     4 mm       19 %                    3239 mm3    72591            33           0.50
+    3     0          99.5 %                    25 mm3        0            13           0.82
+    3     0.5 mm     48 %                    1044 mm3    16767            18           0.77
+    3     4 mm       18 %                    4122 mm3    88848            43           0.49
+    collide.py therefore has no smoothing option.
+
+
+---- fold guard per column, the original wins in the remaining overlap ----
+why: the quadratic profile folds (the map stops being monotonic) when a push is larger than half of the column
+     reach. The 2D rule ("global") lowers the compression of the WHOLE brain until the thinnest contact column does
+     not fold (case-1: 10.8 -> 9.8 mm, i.e. the brain cannot reach the plane placement). Clipping only the affected
+     columns keeps the chosen placement everywhere else; the little overlap left is given to the original, so the
+     real hemisphere is never overwritten by its mirror.
+facts (run_all.py, final parameters):
+    case  fold-clipped columns  overlap left
+    1           0                  0
+    2          41                  0.4 mm3
+    3         734                 25 mm3
+    4          66                  0.4 mm3
+    5           0                  0
+
+
+---- result with these parameters (evaluation/evaluate_versions.ipynb, 5 cases, ~300 labels per case) ----
+    version   labels lost  <90 %  <75 %  <50 %  worst ratio  original voxels kept in place
+    v2           6          200    135     65     0.00         99.3-99.8 %
+    v3           0          270    153      0     0.50 (*)     100 %
+    v4           0          334    194     58     0.17         99.0-99.3 %
+    v5           0           21      0      0     0.81         95.4-99.0 %
+    (*) 0.5 = the label exists only once (one-sided midline)
+
+
+---- known limitations (to keep in mind) ----
+- the plane is global: the compression absorbs where the real cut deviates from it, it does not find the true
+  local midline.
+- the "2 x input" target favours v5: unpaired midline structures (pineal body, infundibular stalk, interpeduncular
+  nucleus...) and tissue beyond the plane end up twice and compressed, not once at their real size.
+- each column is deformed on its own (1D model, not a 3D elastic deformation); background inside a column
+  (ventricles, sulci) is compressed too.
+- the original is not exactly preserved: 1-5 % of its voxels move (up to a few mm at the midline, fractions of a
+  mm laterally).
+- cases 2 and 3 have the largest overhangs (max 10.6 / 9.0 mm, penetration 21 / 18 mm) and deserve a visual check.
+- possible next step: a local mirror (shift each column so that its own cut surface becomes the midline, only where
+  the surface is a cut, blended smoothly between columns) instead of compressing towards a plane.

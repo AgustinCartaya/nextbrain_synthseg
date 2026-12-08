@@ -1,5 +1,7 @@
 # ORGANIZATION of `models_experiments/`
 
+code to resume claude: claude --resume c7886e4c-2c36-4e1d-b37d-ea444df5cf34
+
 How this folder is organized, the rules every change must follow, and step-by-step procedures to
 generate data, train nnU-Net models, predict, evaluate, compare, and add a new model family.
 Written 2026-11-27 for people **and for future Claude agents**: read sections 0–3 before changing

@@ -1,0 +1,27 @@
+the idea is to fill the following background gaps with the neares labels
+
+1. Mask 1 (M1) enclosed holes  background components NOT connected to the outer background and NOT touching
+the cortex (GM, cerebellar GM): cavities inside WM / deep GM (and the other
+non-cortical tissue: brainstem, CSF). 
+Cavities touching the cortex are left to step 2 (or kept).
+
+2. Mask 2 (M2) GM-WM gaps       
+background voxels (outer or enclosed) in a NARROW gap between cortex (GM, cerebellar GM)
+AND white matter (WM, cerebellar WM). A voxel is a gap voxel when
+- it is added by a morphological closing of the brain mask (ball of radius
+gap_mm): only concavities narrower than ~2 * gap_mm are closed, so the
+outer surface and wide spaces (cisterns, fissures) are never touched, and
+- it is within gap_mm of white matter AND within gap_mm of cortex.
+Sulci are kept open: a sulcus is bordered by cortex on both sides and its
+fundus is about one cortical thickness (~2-3 mm) away from the WM, so with the
+default gap_mm (0.6 mm) it does not satisfy the WM condition.
+
+
+3. Mask 3 (M3) brainstem gaps:
+the brainstem is a compact complete strcuture, the problem is that when we created the complete image
+using the hemispheres, some holes remained in the middle if this structure due to the mirroring and the plane.
+to solve it I would like to perform a binary closing in the brainstem to obtain just one structure.
+the remove the original brainstem and obtain the gaps mask.
+
+
+for all the voxels in the union of the masks we fill them with the neares label

@@ -48,6 +48,7 @@ grid pooled by `factor` = target_voxel_mm / h. A patch is a box of the
 output grid; `patch.size: null` = the whole output grid.
 """
 
+import warnings
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -173,6 +174,19 @@ class Generator:
         self.labels = label_space
         # bad pair names fail here, not only when the pair is drawn
         morphology.check_pairs(self.cfg['morphology'], self.labels, self.tree)
+        # tree.r_max_shift: warn once, here, about nodes it makes invisible
+        hidden, finest = tree_intensities.never_visible(
+            self.tree, self.cfg['tree'], self.voxel_mm,
+            self.cfg['acquisition']['contrasts'])
+        if hidden:
+            warnings.warn(
+                f"tree.r_max_shift = {self.cfg['tree']['r_max_shift']}: "
+                f'{len(hidden)} nodes of the tree that could be visible '
+                f'without the shift now have r_max + shift < {finest} mm '
+                f'(finest resolution): never visible, they always use an '
+                f'ancestor\'s Gaussian: '
+                f'{hidden[:10]}{" ..." if len(hidden) > 10 else ""}',
+                stacklevel=2)
 
         self.templates = [self._load(path, seg, affine)
                           for path, seg, affine, _ in raw]
