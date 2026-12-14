@@ -9,8 +9,8 @@ ME=$(cd "$(dirname "$0")" && while [ ! -d registry ] && [ "$PWD" != / ]; do cd .
 source "$(conda info --base)/etc/profile.d/conda.sh"; conda activate nxb
 cd "$ME/evaluation/code"
 python compare.py \
-    --ref "$ME/experiments/nnunet/e003_nxb18_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results/per-case.csv" --ref_name e003 \
-    --cand "$ME/experiments/nnunet/e006_nxb18-wb_resncM/evaluation/mrixfields/nextbrain_nxb18/complete_fold0/results/per-case.csv" --cand_name e006 \
+    --ref "$ME/experiments/nnunet/e003_nxb18_synth-fixed-nxb18_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results/per-case.csv" --ref_name e003 \
+    --cand "$ME/experiments/nnunet/e006_nxb18_synth-fixed-nxb18-wb_resencM/evaluation/mrixfields/nextbrain_nxb18/complete_fold0/results/per-case.csv" --cand_name e006 \
     --out_dir "$ME/evaluation/mrixfields/nxb16/e006_vs_e003_hemis/results" --prefix compare_nxb16 \
     > "$ME/evaluation/mrixfields/nxb16/e006_vs_e003_hemis/compare.log" 2>&1
 # notebook (needs results/ above and the evaluations + predictions of both; computes results/brainstem_union-* and

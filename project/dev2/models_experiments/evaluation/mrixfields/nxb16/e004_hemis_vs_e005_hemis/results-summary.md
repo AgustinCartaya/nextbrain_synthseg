@@ -1,6 +1,6 @@
 # e004 hemis_fold0 (e004) vs e005 hemis_fold0 (e005), against NextBrain, MRIxFields 7T
 
-**e004** = `e004_nxbsimplified_csf_resencM`, **e005** = `e005_nxbsimplified-csf-from-nxbsimplififed-csf_resencM`. Both
+**e004** = `e004_nxbsimplified-csf_synth-fixed-nxb18_resencM`, **e005** = `e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM`. Both
 are nnU-Net ResEnc M fold 0 trained on the same synthetic label maps (`nxb-5subj-csf`) and the same 233-label space
 nxbsimplified-csf; only the synthetic images differ: e004's come from the **nxb18** intensity tree (one intensity per
 nxb18 region), e005's from the **nxbsimplified** tree (every base structure its own intensity). Both run per hemisphere
@@ -9,8 +9,8 @@ the 16 nxb16 structures against NextBrain mapped to nxb16 (a predicted 17 / 18 c
 paired case by case (460 cases, **7T only**: both evaluations are 7T only). Δ = e004 − e005. Written 2026-12-08, with
 the same sections as `../e003_hemis_vs_e001_hemis/`.
 
-Inputs: `experiments/nnunet/e004_nxbsimplified_csf_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results/per-case.csv`
-and `experiments/nnunet/e005_nxbsimplified-csf-from-nxbsimplififed-csf_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results/per-case.csv`.
+Inputs: `experiments/nnunet/e004_nxbsimplified-csf_synth-fixed-nxb18_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results/per-case.csv`
+and `experiments/nnunet/e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results/per-case.csv`.
 Commands: `run.sh` (`compare.py` → `results/compare_nxb16_*.csv`); figures: `python make_results_visual.py` then
 execute `results-visual.ipynb` (env `nxb`). The notebook also writes `results/brainstem_union-e004_vs_e005.csv` (Dice
 of labels 11 + 12 together) and `results/caudate_on-background_e004_vs_e005.csv` (mL of NextBrain background labeled

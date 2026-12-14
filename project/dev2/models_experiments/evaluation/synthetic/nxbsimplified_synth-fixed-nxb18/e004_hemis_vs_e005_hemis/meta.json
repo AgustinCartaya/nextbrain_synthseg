@@ -1,0 +1,12 @@
+{
+  "command": "python /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/evaluation/synthetic/nxbsimplified_synth-fixed-nxb18/e004_hemis_vs_e005_hemis/compare_synthetic.py --ref /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM/evaluation/synthetic/synth-fixed-nxb18/nextbrain_nxbsimplified/fold0/results/per-case.csv --ref_name e005 --cand /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified-csf_synth-fixed-nxb18_resencM/evaluation/synthetic/synth-fixed-nxb18/nextbrain_nxbsimplified/fold0/results/per-case.csv --cand_name e004 --out_dir /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/evaluation/synthetic/nxbsimplified_synth-fixed-nxb18/e004_hemis_vs_e005_hemis/results --prefix compare_synthetic",
+  "cwd": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/evaluation/code",
+  "date": "2026-12-11T00:51:50",
+  "user": "agustin",
+  "conda_env": "nxb",
+  "git_commit": "f06bc83b56fecc61677cf0e2d94e6d8b51a542ce",
+  "comparison": "e004 vs e005",
+  "reference": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM/evaluation/synthetic/synth-fixed-nxb18/nextbrain_nxbsimplified/fold0/results/per-case.csv",
+  "candidate": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified-csf_synth-fixed-nxb18_resencM/evaluation/synthetic/synth-fixed-nxb18/nextbrain_nxbsimplified/fold0/results/per-case.csv",
+  "renamed_labels": "{}"
+}

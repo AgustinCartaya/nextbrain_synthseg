@@ -44,7 +44,7 @@ models_experiments/
 | generator config | `generate-data/configs/<origin>_<intensity_tree>_v<N>/` | `nxb-5subj_nxb16_v0` |
 | label space | one field | `nxb16`, `nxbsimplified-csf` |
 | split | one field | `5fold-by-template` |
-| experiment | `e<NNN>_<label_space>_<short>` (number = order, unique) | `e003_nxb18_resencM` |
+| experiment | `e<NNN>_<label_space>_<short>` (number = order, unique) | `e003_nxb18_synth-fixed-nxb18_resencM` |
 | nnU-Net dataset | `Dataset<data_id>_<label_space>` (rule 9) | `Dataset002_nxb18` |
 | prediction variant | `<input_form>_<folds>` | `complete_ens5`, `hemis_fold0` |
 | evaluation folder | `<gt_source>_<label_space>` | `nextbrain_nxb16`, `supersynth_ventricles-csf` |

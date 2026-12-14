@@ -10,8 +10,8 @@ ME=$(cd "$HERE" && while [ ! -d registry ] && [ "$PWD" != / ]; do cd ..; done &&
 source "$(conda info --base)/etc/profile.d/conda.sh"; conda activate nxb
 cd "$ME/evaluation/code"
 python "$HERE/compare_nxbsimplified.py" \
-    --ref "$ME/experiments/nnunet/e005_nxbsimplified-csf-from-nxbsimplififed-csf_resencM/evaluation/mrixfields/nextbrain_nxbsimplified/hemis_fold0/results/per-case.csv" --ref_name e005 \
-    --cand "$ME/experiments/nnunet/e004_nxbsimplified_csf_resencM/evaluation/mrixfields/nextbrain_nxbsimplified/hemis_fold0/results/per-case.csv" --cand_name e004 \
+    --ref "$ME/experiments/nnunet/e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM/evaluation/mrixfields/nextbrain_nxbsimplified/hemis_fold0/results/per-case.csv" --ref_name e005 \
+    --cand "$ME/experiments/nnunet/e004_nxbsimplified-csf_synth-fixed-nxb18_resencM/evaluation/mrixfields/nextbrain_nxbsimplified/hemis_fold0/results/per-case.csv" --cand_name e004 \
     --out_dir "$HERE/results" --prefix compare_nxbsimplified > "$HERE/compare.log" 2>&1
 # notebook (needs results/ above, both evaluations' results/ incl. confusion_7T.npz, and the raw predictions
 # hemis_fold0 of both; the NextBrain native segmentations are simplified on the fly for the image figures):

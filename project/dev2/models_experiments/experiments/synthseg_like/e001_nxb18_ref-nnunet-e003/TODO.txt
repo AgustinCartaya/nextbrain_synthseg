@@ -1,6 +1,6 @@
 Implement and train a PyTorch segmentation model similar to the nnU-Net model in:
 
-`/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e003_nxb18_resencM`
+`/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e003_nxb18_synth-fixed-nxb18_resencM`
 
 Unlike nnU-Net, explicitly define the network architecture, training loop, validation, evaluation, and checkpoint saving. Use the following script as a reference for the code structure:
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Plan + preprocess one dataset and give nnU-Net the split of its data version.
 # Usage: bash 01_preprocess.sh <exp>            exp: experiment id (experiments/nnunet/<exp>) or folder
-#        PLANNER=nnUNetPlannerResEncL PLANS=nnUNetResEncUNetLPlans bash 01_preprocess.sh e001_nxb16_resencM
+#        PLANNER=nnUNetPlannerResEncL PLANS=nnUNetResEncUNetLPlans bash 01_preprocess.sh e001_nxb16_synth-fixed-nxb16_resencM
 # Run it once the data version is finished and has its split (generate-data/make_splits.py);
 # copy_split.py checks that the split covers exactly labelsTr / numTraining.
 # Builds the raw dataset with make_raw.py first if <exp>/train/nnUNet_raw/<dataset> does not exist.

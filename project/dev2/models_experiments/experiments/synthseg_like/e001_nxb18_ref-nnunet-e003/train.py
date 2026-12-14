@@ -1,4 +1,4 @@
-"""Train the ResEnc U-Net M baseline (PyTorch + MONAI), reproducing nnU-Net e003_nxb18_resencM fold 0.
+"""Train the ResEnc U-Net M baseline (PyTorch + MONAI), reproducing nnU-Net e003_nxb18_synth-fixed-nxb18_resencM fold 0.
 
     conda activate BrainST        # torch + monai + tensorboard + tqdm
     python train.py               # every setting is in config.py

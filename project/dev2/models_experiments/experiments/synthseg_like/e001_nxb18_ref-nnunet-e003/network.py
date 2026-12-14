@@ -2,7 +2,7 @@
 (dynamic_network_architectures.architectures.unet.ResidualEncoderUNet) built from MONAI blocks.
 
 With the M configuration of config.py it has the same layers, the same parameter count (101,953,855)
-and the same initialization as the network of nnU-Net e003_nxb18_resencM.
+and the same initialization as the network of nnU-Net e003_nxb18_synth-fixed-nxb18_resencM.
 
     encoder: stem (conv-norm-act) -> 6 stages; each stage = n residual blocks, the first one strided
     decoder: per level: transposed conv (upsample) -> concat skip -> n conv-norm-act -> 1x1 seg head

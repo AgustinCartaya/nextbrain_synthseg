@@ -21,7 +21,7 @@ import data  # noqa: E402  (../data.py)
 import evaluate  # noqa: E402  (../evaluate.py)
 
 NNUNET_CHECKPOINT = ("/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/"
-                     "e003_nxb18_resencM/train/nnUNet_results/Dataset002_nxb18/"
+                     "e003_nxb18_synth-fixed-nxb18_resencM/train/nnUNet_results/Dataset002_nxb18/"
                      "nnUNetTrainer__nnUNetResEncUNetMPlans__3d_fullres/fold_0/checkpoint_best.pth")
 
 

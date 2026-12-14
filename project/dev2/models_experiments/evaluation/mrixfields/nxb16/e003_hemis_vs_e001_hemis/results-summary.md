@@ -4,10 +4,10 @@
 (nxb16 + 17 ventricles + 18 CSF) fold 0, same per-hemisphere procedure (non-brain tissue removed, brainstem / ventricles
 / CSF kept on both sides). Both scored on the 16 nxb16 structures against NextBrain mapped to nxb16 (a predicted 17 / 18
 counts as "not that structure"), paired case by case (948 cases). Written 2026-11-29, with the same sections as
-`experiments/nnunet/e001_nxb16_resencM/evaluation/mrixfields/nextbrain_nxb16/_comparisons/hemis_fold0_vs_complete_ens5/`.
+`experiments/nnunet/e001_nxb16_synth-fixed-nxb16_resencM/evaluation/mrixfields/nextbrain_nxb16/_comparisons/hemis_fold0_vs_complete_ens5/`.
 
-Inputs: `experiments/nnunet/e001_nxb16_resencM/evaluation/mrixfields/nextbrain_nxb16/hemis_fold0/results/per-case.csv`
-and `experiments/nnunet/e003_nxb18_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results/per-case.csv`.
+Inputs: `experiments/nnunet/e001_nxb16_synth-fixed-nxb16_resencM/evaluation/mrixfields/nextbrain_nxb16/hemis_fold0/results/per-case.csv`
+and `experiments/nnunet/e003_nxb18_synth-fixed-nxb18_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results/per-case.csv`.
 Commands: `run.sh` (`compare.py` → `results/compare_nxb16_*.csv`); figures: `python make_results_visual.py` then
 execute `results-visual.ipynb` (env `nxb`). The notebook also writes `results/brainstem_union-e003_vs_e001.csv` (Dice
 of labels 11 + 12 together) and `results/caudate_on-background_e003_vs_e001.csv` (mL of NextBrain background labeled
@@ -92,5 +92,5 @@ GM +12 → +4, +22 → +11, +43 → +8 %; gray hypothalamus +40 → +44, +94 →
 - Besides the label set, the two hemisphere pipelines differ (e003 removes non-brain tissue before prediction), and
   everything else that differs between the e001 and e003 trainings is also in Δ.
 - The reference has no ventricle / CSF label: e003's 17 / 18 count as background here, so their own accuracy is not
-  measured (vs SuperSynth: `experiments/nnunet/e003_nxb18_resencM/evaluation/mrixfields/supersynth_ventricles-csf/hemis_fold0/`).
+  measured (vs SuperSynth: `experiments/nnunet/e003_nxb18_synth-fixed-nxb18_resencM/evaluation/mrixfields/supersynth_ventricles-csf/hemis_fold0/`).
 - Both are fold 0 only (no ensemble).

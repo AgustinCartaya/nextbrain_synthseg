@@ -1,6 +1,6 @@
 # e004 hemis_fold0 (e004) vs e005 hemis_fold0 (e005) on the 230 nxbsimplified structures, against NextBrain, MRIxFields 7T
 
-**e004** = `e004_nxbsimplified_csf_resencM`, **e005** = `e005_nxbsimplified-csf-from-nxbsimplififed-csf_resencM`.
+**e004** = `e004_nxbsimplified-csf_synth-fixed-nxb18_resencM`, **e005** = `e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM`.
 Both are nnU-Net ResEnc M fold 0 trained on the same synthetic label maps (`nxb-5subj-csf`) and the same 233-label
 space nxbsimplified-csf; only the synthetic images differ: e004's from the **nxb18** intensity tree, e005's from the
 **nxbsimplified** tree (every base structure its own intensity). Raw predictions (`predictions/mrixfields/hemis_fold0`)
@@ -8,8 +8,8 @@ against NextBrain native simplified (same step as the training labels), on the 2
 background, CSF 24, ventricles 50), paired case by case (460 cases, **7T only**). Δ = e004 − e005. Written 2026-12-08;
 the same pair merged to nxb18 (16 structures): `../../nxb16/e004_hemis_vs_e005_hemis/`.
 
-Inputs: `experiments/nnunet/e004_nxbsimplified_csf_resencM/evaluation/mrixfields/nextbrain_nxbsimplified/hemis_fold0/results/`
-and `experiments/nnunet/e005_nxbsimplified-csf-from-nxbsimplififed-csf_resencM/evaluation/mrixfields/nextbrain_nxbsimplified/hemis_fold0/results/`
+Inputs: `experiments/nnunet/e004_nxbsimplified-csf_synth-fixed-nxb18_resencM/evaluation/mrixfields/nextbrain_nxbsimplified/hemis_fold0/results/`
+and `experiments/nnunet/e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM/evaluation/mrixfields/nextbrain_nxbsimplified/hemis_fold0/results/`
 (`per-case.csv`, `confusion_7T.npz`).
 Commands: `run.sh` → leaf script `compare_nxbsimplified.py` → `results/compare_nxbsimplified_*.csv` (per case,
 per structure with BH-FDR q, per P / R group, per size group, per nxb18 region), `compare.log`, `meta.json`. It uses

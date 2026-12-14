@@ -24,8 +24,8 @@ Results (<out_dir>, see evalcommon.py for the tables) + confusion_<field>.npz: o
 over the cases), + meta.json next to <out_dir>.
 
 Usage (conda env nxb):
-    python evaluate_nextbrain.py --exp e001_nxb16_resencM --variant complete_ens5 --workers 48
-    python evaluate_nextbrain.py --exp e003_nxb18_resencM --variant hemis_fold0 --contrasts T1w --fields 7T
+    python evaluate_nextbrain.py --exp e001_nxb16_synth-fixed-nxb16_resencM --variant complete_ens5 --workers 48
+    python evaluate_nextbrain.py --exp e003_nxb18_synth-fixed-nxb18_resencM --variant hemis_fold0 --contrasts T1w --fields 7T
     python evaluate_nextbrain.py --label_space nxb18 --pred_dir <dir> --out_dir <dir>   # any folders
 
 Before the reorganization (2026-11-26): models/nxb16/evaluation*/mrixfields/nextbrain_nxb16/evaluate.py

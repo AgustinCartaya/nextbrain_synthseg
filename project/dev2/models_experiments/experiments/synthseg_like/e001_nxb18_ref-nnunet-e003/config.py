@@ -1,9 +1,9 @@
 """All hyper-parameters of the experiment, in one place.
 
-Values reproduce nnU-Net e003_nxb18_resencM (nnUNetResEncUNetMPlans, 3d_fullres, nnUNetTrainer),
+Values reproduce nnU-Net e003_nxb18_synth-fixed-nxb18_resencM (nnUNetResEncUNetMPlans, 3d_fullres, nnUNetTrainer),
 taken from its plans.json and debug.json:
-    experiments/nnunet/e003_nxb18_resencM/train/nnUNet_preprocessed/Dataset002_nxb18/nnUNetResEncUNetMPlans.json
-    experiments/nnunet/e003_nxb18_resencM/train/nnUNet_results/.../fold_0/debug.json
+    experiments/nnunet/e003_nxb18_synth-fixed-nxb18_resencM/train/nnUNet_preprocessed/Dataset002_nxb18/nnUNetResEncUNetMPlans.json
+    experiments/nnunet/e003_nxb18_synth-fixed-nxb18_resencM/train/nnUNet_results/.../fold_0/debug.json
 
 AXIS ORDER: nnU-Net reads images with SimpleITK, whose arrays are (z, y, x). Here images are read
 with nibabel (MONAI), whose arrays are (x, y, z). Every per-axis value copied from nnU-Net is therefore

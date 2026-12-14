@@ -1,7 +1,7 @@
 """Write results-visual.ipynb (next to this file): e003 nxb18 hemis_fold0 ("e003") vs e001 nxb16 hemis_fold0 ("e001"),
 both against NextBrain mapped to the 16 nxb16 structures. Visual check of results-summary.md.
 
-Same sections as experiments/nnunet/e001_nxb16_resencM/evaluation/mrixfields/nextbrain_nxb16/_comparisons/
+Same sections as experiments/nnunet/e001_nxb16_synth-fixed-nxb16_resencM/evaluation/mrixfields/nextbrain_nxb16/_comparisons/
 hemis_fold0_vs_complete_ens5/ (written 2026-11-29 from its make_results_visual.py).
 Rows of the image figures: image | NextBrain | e001 hemis (nxb16) | e003 hemis (nxb18; 17 ventricles, 18 CSF).
 Needs: results/ of compare.py (run.sh) + results/brainstem_union-e003_vs_e001.csv and
@@ -30,16 +30,16 @@ ws = lambda k: md("**What we see.**\n" + WS.get(k, "(to be filled)"))
 md("""
 # e003 nxb18 hemis vs e001 nxb16 hemis, against NextBrain on MRIxFields 3T and 7T
 
-**e001** = `e001_nxb16_resencM/hemis_fold0`: nxb16 fold 0 run on each hemisphere image (SuperSynth midsagittal cut)
-and merged. **e003** = `e003_nxb18_resencM/hemis_fold0`: nxb18 (nxb16 + 17 ventricles + 18 CSF) fold 0, same
+**e001** = `e001_nxb16_synth-fixed-nxb16_resencM/hemis_fold0`: nxb16 fold 0 run on each hemisphere image (SuperSynth midsagittal cut)
+and merged. **e003** = `e003_nxb18_synth-fixed-nxb18_resencM/hemis_fold0`: nxb18 (nxb16 + 17 ventricles + 18 CSF) fold 0, same
 per-hemisphere procedure (non-brain tissue removed, brainstem / ventricles / CSF kept on both sides).
 Same cases, same NextBrain reference mapped to the 16 nxb16 structures (a predicted 17 / 18 counts as "not that
 structure"). Δ = e003 − e001.
 Each section shows numbers (`results/*.csv` and the two evaluations) then real images:
 **image | NextBrain (mapped to nxb16) | e001 hemis | e003 hemis**.
 
-- Each variant alone: `experiments/nnunet/e001_nxb16_resencM/evaluation/mrixfields/nextbrain_nxb16/hemis_fold0/`,
-  `experiments/nnunet/e003_nxb18_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/`.
+- Each variant alone: `experiments/nnunet/e001_nxb16_synth-fixed-nxb16_resencM/evaluation/mrixfields/nextbrain_nxb16/hemis_fold0/`,
+  `experiments/nnunet/e003_nxb18_synth-fixed-nxb18_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/`.
 - Both are fold 0 on hemisphere images: the difference is the model (training labels with ventricles / CSF, and
   whatever else changed between e001 and e003 training). The two hemisphere pipelines also differ slightly (e003
   removes non-brain tissue).
@@ -61,10 +61,10 @@ EXPD = ME / "experiments/nnunet"
 TEST = ME / "data/real/mrixfields"
 CMP = HERE / "results"
 V = ("e001", "e003")
-RES = {"e001": EXPD / "e001_nxb16_resencM/evaluation/mrixfields/nextbrain_nxb16/hemis_fold0/results",
-       "e003": EXPD / "e003_nxb18_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results"}
-PRED = {"e001": EXPD / "e001_nxb16_resencM/predictions/mrixfields/hemis_fold0",
-        "e003": EXPD / "e003_nxb18_resencM/predictions/mrixfields/hemis_fold0"}
+RES = {"e001": EXPD / "e001_nxb16_synth-fixed-nxb16_resencM/evaluation/mrixfields/nextbrain_nxb16/hemis_fold0/results",
+       "e003": EXPD / "e003_nxb18_synth-fixed-nxb18_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results"}
+PRED = {"e001": EXPD / "e001_nxb16_synth-fixed-nxb16_resencM/predictions/mrixfields/hemis_fold0",
+        "e003": EXPD / "e003_nxb18_synth-fixed-nxb18_resencM/predictions/mrixfields/hemis_fold0"}
 CACHE = TEST / "gt/nextbrain/nxb16"    # NextBrain mapped to nxb16 (<case>_0000.nii.gz)
 IMG = TEST / "images/complete"
 CONTRASTS = ["T1w", "FLAIR", "T2w"]; FIELDS = ["3T", "7T"]

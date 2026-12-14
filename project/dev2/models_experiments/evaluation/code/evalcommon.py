@@ -31,7 +31,7 @@ METRICS = ["dice", "vol_gt_ml", "vol_pred_ml", "vol_diff_ml", "abs_vol_diff_ml",
 
 # ------------------------------------------------------------------ paths
 def exp_dir(exp):
-    """experiment id (e001_nxb16_resencM) or folder -> folder (any family)."""
+    """experiment id (e001_nxb16_synth-fixed-nxb16_resencM) or folder -> folder (any family)."""
     p = Path(exp)
     if p.is_dir():
         return p.resolve()

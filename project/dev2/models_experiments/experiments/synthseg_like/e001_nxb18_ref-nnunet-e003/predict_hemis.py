@@ -1,6 +1,6 @@
 """Segment the MRIxFields hemisphere images (one image per hemisphere, made by
 data/real/mrixfields/images/hemis/split_all.sh) with a model trained by train.py, as nnU-Net's
-predict_hemis.sh does for experiments/nnunet/e003_nxb18_resencM (predictions/mrixfields/hemis_fold0).
+predict_hemis.sh does for experiments/nnunet/e003_nxb18_synth-fixed-nxb18_resencM (predictions/mrixfields/hemis_fold0).
 
     data/real/mrixfields/images/hemis/<contrast>/<field>/<case>/<case>_0000.{left,right}.nii.gz
     -> <out_dir>/_work/split_preds/<contrast>/<field>/<case>_{left,right}.nii.gz   (labels 0..18)

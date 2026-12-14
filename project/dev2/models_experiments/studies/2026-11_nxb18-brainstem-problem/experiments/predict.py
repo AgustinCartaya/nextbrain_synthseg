@@ -5,8 +5,8 @@ import sys, torch
 from pathlib import Path
 from nnunetv2.inference.predict_from_raw_data import nnUNetPredictor
 ME = Path(__file__).resolve().parents[3]          # models_experiments
-RES = {'nxb16': ME / 'experiments/nnunet/e001_nxb16_resencM/train/nnUNet_results/Dataset001_nxb16/nnUNetTrainer__nnUNetResEncUNetMPlans__3d_fullres',
-       'nxb18': ME / 'experiments/nnunet/e003_nxb18_resencM/train/nnUNet_results/Dataset002_nxb18/nnUNetTrainer__nnUNetResEncUNetMPlans__3d_fullres'}
+RES = {'nxb16': ME / 'experiments/nnunet/e001_nxb16_synth-fixed-nxb16_resencM/train/nnUNet_results/Dataset001_nxb16/nnUNetTrainer__nnUNetResEncUNetMPlans__3d_fullres',
+       'nxb18': ME / 'experiments/nnunet/e003_nxb18_synth-fixed-nxb18_resencM/train/nnUNet_results/Dataset002_nxb18/nnUNetTrainer__nnUNetResEncUNetMPlans__3d_fullres'}
 HERE = Path(__file__).resolve().parent
 if __name__ == '__main__':
     gpu, net, *conds = sys.argv[1:]

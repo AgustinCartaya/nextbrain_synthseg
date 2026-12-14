@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # hemis_fold0: models/checkpoint_final.pt (fold 0) on each MRIxFields hemisphere image
 # (data/real/mrixfields/images/hemis), then merge, then evaluation vs NextBrain. 3T only, T1w / T2w / FLAIR.
-# Same pipeline as experiments/nnunet/e003_nxb18_resencM/predictions/mrixfields/hemis_fold0
+# Same pipeline as experiments/nnunet/e003_nxb18_synth-fixed-nxb18_resencM/predictions/mrixfields/hemis_fold0
 # (predict_hemis.sh + merge_hemis.sh), with ../../../predict_hemis.py instead of nnUNetv2_predict.
 #
 #   bash run.sh                 # GPUs "0 3", 2 workers per GPU; runs in the background

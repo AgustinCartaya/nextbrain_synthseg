@@ -1,0 +1,49 @@
+
+
+
+Step 1:
+
+use the synthetic images at 
+/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/data/synthetic/nxb-5subj-csf/nxb18/v0
+only for case 0 and with taking the first 50 images
+
+
+creata a .csv and save it at 
+/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified-csf_synth-fixed-nxb18_resencM/predictions/synthetic/synth-fixed-nxb18/case-0_first-50.csv
+containig the following info:
+image_id
+nb_visible_tissues
+img_path (should be in the folder: /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/data/synthetic/nxb-5subj-csf/nxb18/v0/images)
+gt_nxbsimplififed_path (should be in the folder: /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/data/synthetic/nxb-5subj-csf/nxb18/v0/labels/nxbsimplified-csf)
+
+
+the check if all these cse id are alredy predicted in 
+/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified-csf_synth-fixed-nxb18_resencM/train/nnUNet_results/Dataset002_nxbsimplified-csf/nnUNetTrainer__nnUNetResEncUNetMPlans__3d_fullres/fold_0/validation
+
+
+Step 2:
+create synthetic links in the folders 
+/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified-csf_synth-fixed-nxb18_resencM/predictions/synthetic/synth-fixed-nxb18/fold0/case-0_first-50
+referring to the predictions at 
+/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified-csf_synth-fixed-nxb18_resencM/train/nnUNet_results/Dataset002_nxbsimplified-csf/nnUNetTrainer__nnUNetResEncUNetMPlans__3d_fullres/fold_0/validation
+
+
+Step 3:
+I would like to perform the predictions of the images (img_path) at 
+/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified-csf_synth-fixed-nxb18_resencM/predictions/synthetic/synth-fixed-nxb18/fold0/case-0_first-50
+
+using the trained model at 
+/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM
+and sva those predictions in the corresponding folder 
+/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM/predictions/synthetic/synth-fixed-nxb18/fold0/case-0_first-50
+
+
+you can save the code to perform thos predictions at 
+/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM/predictions/synthetic/synth-fixed-nxb18/
+
+
+you can obly wirte in 
+
+/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e004_nxbsimplified-csf_synth-fixed-nxb18_resencM/predictions/synthetic/synth-fixed-nxb18
+and 
+/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM/predictions/synthetic/synth-fixed-nxb18

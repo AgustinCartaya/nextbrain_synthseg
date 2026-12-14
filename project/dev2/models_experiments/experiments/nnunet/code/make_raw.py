@@ -11,7 +11,7 @@ The experiment is read from <exp>/config.yaml (train_data, label_space, nnunet.d
 Already existing links are kept, so it can be re-run (e.g. after more images were generated).
 Was part of generate-data/generate.py before the reorganization (2026-11-26).
 
-    python make_raw.py --exp e003_nxb18_resencM
+    python make_raw.py --exp e003_nxb18_synth-fixed-nxb18_resencM
     python make_raw.py --exp <folder> --out /tmp/check      # build it somewhere else (test)
 """
 import argparse

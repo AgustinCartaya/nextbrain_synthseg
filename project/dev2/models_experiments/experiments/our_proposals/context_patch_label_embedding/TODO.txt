@@ -1,0 +1,44 @@
+Objetivo:
+dada X una imagen cerberal a la cual se le quieren segmentar los tejidos, se quiere
+entrenar unmodelo de segmentacion de alta resolucion y con mas de 233 labels (nextbrain labels).
+
+se asume que se tiene  una primera segmentacion gruesa de X (Sx) usando un modelo entrenado en cada (o superysnth)
+lo que se quiere es refinar esa segmentacion y sub segmentar las estrucutras que faltan
+
+
+estrategia:
+- combinar informacion global (global): S
+    segmentacion de pocos labels (superysnth labels) gruesa 1mm iso de X.
+- informacion local de intensidad (intensity): X_patch
+    patch de X alrededor de la estructura a segmentar, esta se obtiene upscaling Sx  X resolution y cropped to the tissue
+    si se hace un el mismo cropping a Sx se obtiene: Sx_patch
+- informacion de estructura (structure): Lx # puede tambien contener informacion de la posicion de la estructura
+    label id de la estructura fina, puede ser econdado con cosine encoding o otro para no dar mas pesos a los labels altos
+
+Dos modelos en juego:
+    1. label encoding:
+        toma como entrada:
+            - Lx
+        Devuelve:
+            - Emb_lx
+
+    2. Unet de segmentacion:
+        toma como entrada:
+            - S
+            - X_patch 
+            - Sx_patch
+            - emb_lx
+        Devuelve:
+            - Sx_patch_l # es la segmentacion a alta resolucions
+
+A = Estructura mas grande que el patch
+B = Estructura con multiple subdivisiones
+
+
+existen 4 casos
+A B : result 
+0 0 : caso simple, solo se riene que refinar Sx_patch en los bordes principalmente para obtener Sx_patch_l. e.g. 
+0 1 : caso medio, se tiene que hacer un fordward pass para cada estrucutra, obtener su embeding y su segmentacion 
+1 0 : caso medio, se tiene que ir moviendo el patch para completar la estructura completa 
+1 1 : caso complejo, se tienen que hacer los dos anteriores
+

@@ -1,5 +1,5 @@
 # Source before any nnU-Net command:  source env.sh <exp>
-#   exp: experiment id (e001_nxb16_resencM) or path to experiments/nnunet/<exp_id>
+#   exp: experiment id (e001_nxb16_synth-fixed-nxb16_resencM) or path to experiments/nnunet/<exp_id>
 # Reads <exp>/config.yaml and points nnU-Net to <exp>/train/. Every experiment has its own
 # nnU-Net roots; its raw dataset only links to data/synthetic/<origin>/<intensity_tree>/<version>
 # (imagesTr: hard links to images/, labelsTr: symlink to labels/<label_space>/, see make_raw.py).

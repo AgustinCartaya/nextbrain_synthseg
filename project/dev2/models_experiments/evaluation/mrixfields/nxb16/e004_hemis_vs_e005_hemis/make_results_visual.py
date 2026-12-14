@@ -34,8 +34,8 @@ md("""
 
 Both models are nnU-Net ResEnc M fold 0 trained on the same synthetic label maps (`nxb-5subj-csf`) and the same 233-label
 space **nxbsimplified-csf**; only the synthetic images differ:
-**e004** = `e004_nxbsimplified_csf_resencM`, images from the **nxb18** intensity tree (one intensity per nxb18 region);
-**e005** = `e005_nxbsimplified-csf-from-nxbsimplififed-csf_resencM`, images from the **nxbsimplified** intensity tree
+**e004** = `e004_nxbsimplified-csf_synth-fixed-nxb18_resencM`, images from the **nxb18** intensity tree (one intensity per nxb18 region);
+**e005** = `e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM`, images from the **nxbsimplified** intensity tree
 (every base structure its own intensity). Both run on each hemisphere image (SuperSynth midsagittal cut, non-brain
 tissue removed), merged, then mapped to nxb18 (`predictions/mrixfields/hemis_fold0_nxb18`).
 Same 460 cases (7T only), same NextBrain reference mapped to the 16 nxb16 structures (a predicted 17 / 18 counts as
@@ -43,8 +43,8 @@ Same 460 cases (7T only), same NextBrain reference mapped to the 16 nxb16 struct
 Each section shows numbers (`results/*.csv` and the two evaluations) then real images:
 **image | NextBrain (mapped to nxb16) | e005 hemis | e004 hemis**.
 
-- Each variant alone: `experiments/nnunet/e004_nxbsimplified_csf_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/`,
-  `experiments/nnunet/e005_nxbsimplified-csf-from-nxbsimplififed-csf_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/`.
+- Each variant alone: `experiments/nnunet/e004_nxbsimplified-csf_synth-fixed-nxb18_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/`,
+  `experiments/nnunet/e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/`.
 - Kernel: conda env `nxb`.
 """)
 
@@ -63,8 +63,8 @@ EXPD = ME / "experiments/nnunet"
 TEST = ME / "data/real/mrixfields"
 CMP = HERE / "results"
 V = ("e005", "e004")                   # reference, candidate
-E4 = EXPD / "e004_nxbsimplified_csf_resencM"
-E5 = EXPD / "e005_nxbsimplified-csf-from-nxbsimplififed-csf_resencM"
+E4 = EXPD / "e004_nxbsimplified-csf_synth-fixed-nxb18_resencM"
+E5 = EXPD / "e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM"
 RES = {"e004": E4 / "evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results",
        "e005": E5 / "evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results"}
 PRED = {"e004": E4 / "predictions/mrixfields/hemis_fold0_nxb18",

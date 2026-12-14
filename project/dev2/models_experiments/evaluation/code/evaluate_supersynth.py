@@ -29,8 +29,8 @@ structures:
 Results: tables of evalcommon.py (+ meta.json next to <out_dir>).
 
 Usage (conda env nxb):
-    python evaluate_supersynth.py --protocol nxbsupersynth --exp e002_nxbsupersynth_resencM --variant complete_ens5
-    python evaluate_supersynth.py --protocol ventricles-csf --exp e003_nxb18_resencM --variant hemis_fold0 --workers 48
+    python evaluate_supersynth.py --protocol nxbsupersynth --exp e002_nxbsupersynth_synth-fixed-nxb16_resencM --variant complete_ens5
+    python evaluate_supersynth.py --protocol ventricles-csf --exp e003_nxb18_synth-fixed-nxb18_resencM --variant hemis_fold0 --workers 48
 
 Before the reorganization (2026-11-26): models/nxbsupersynth/evaluation/mrixfields/supersynth_nxbsupersynth/evaluate.py
 and models/nxb18/evaluation*/mrixfields/supersynth_ventricles_csf/evaluate.py (copies in each

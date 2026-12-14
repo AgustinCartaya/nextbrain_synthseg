@@ -8,8 +8,8 @@ ME=$(cd "$(dirname "$0")" && while [ ! -d registry ] && [ "$PWD" != / ]; do cd .
 source "$(conda info --base)/etc/profile.d/conda.sh"; conda activate nxb
 cd "$ME/evaluation/code"
 python compare.py \
-    --ref "$ME/experiments/nnunet/e005_nxbsimplified-csf-from-nxbsimplififed-csf_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results/per-case.csv" --ref_name e005 \
-    --cand "$ME/experiments/nnunet/e004_nxbsimplified_csf_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results/per-case.csv" --cand_name e004 \
+    --ref "$ME/experiments/nnunet/e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results/per-case.csv" --ref_name e005 \
+    --cand "$ME/experiments/nnunet/e004_nxbsimplified-csf_synth-fixed-nxb18_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results/per-case.csv" --cand_name e004 \
     --out_dir "$ME/evaluation/mrixfields/nxb16/e004_hemis_vs_e005_hemis/results" --prefix compare_nxb16 \
     > "$ME/evaluation/mrixfields/nxb16/e004_hemis_vs_e005_hemis/compare.log" 2>&1
 # notebook (needs results/ above and the evaluations + predictions of both; computes results/brainstem_union-* and

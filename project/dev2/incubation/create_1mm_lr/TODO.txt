@@ -1,0 +1,34 @@
+I want to obtain a centered 1mm iso segmentation
+
+use the following images:
+/home/agustin/phd/synthseg_nextbrain/project/dev2/gt_labels_5_cases/data/nxb18
+
+work in this folder:
+/home/agustin/phd/synthseg_nextbrain/project/dev2/incubation/create_1mm_lr
+everithing outside is read only
+
+Steps to follow:
+1. resample org segmentation to 1mm iso using one hot resampling
+2. find center of mass
+3. crop to 192x192x192 and a second version 160x160x160
+
+
+write the whole pipeline in an script at:
+/home/agustin/phd/synthseg_nextbrain/project/dev2/incubation/create_1mm_lr
+agnostic to the input image, this should work using CLI or it can also by called as a function
+the inputs should be:
+ the path to the image, 
+ the path to the output
+ (optional) the output size e.g: 192,192,192 or  160,160,160
+ (optional) the folder to save the intermediate steps
+
+also write a second file called run_all.py 
+that will launch the code for all the subects at 
+/home/agustin/phd/synthseg_nextbrain/project/dev2/gt_labels_5_cases/data/nxb18
+
+and save the results at 
+/home/agustin/phd/synthseg_nextbrain/project/dev2/incubation/create_1mm_lr/data/outputs/labels
+and intermediate steps at 
+/home/agustin/phd/synthseg_nextbrain/project/dev2/incubation/create_1mm_lr/data/outputs/steps
+
+run the code

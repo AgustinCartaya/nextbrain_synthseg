@@ -1,6 +1,6 @@
 # e006 complete_fold0 (e006) vs e003 hemis_fold0 (e003), against NextBrain, MRIxFields 7T
 
-**e006** = `e006_nxb18-wb_resncM`, **e003** = `e003_nxb18_resencM`. Both are nnU-Net ResEnc M fold 0 with the same
+**e006** = `e006_nxb18_synth-fixed-nxb18-wb_resencM`, **e003** = `e003_nxb18_synth-fixed-nxb18_resencM`. Both are nnU-Net ResEnc M fold 0 with the same
 recipe, label space nxb18 (16 nxb16 structures + ventricles 17 + CSF 18) and intensity tree nxb18. Two things differ:
 - **Training label maps:** e006 uses the whole-brain maps of the new `gt_labels_5_cases` pipeline (`nxb-5subj-wb`);
   e003 uses the hemisphere maps of `nxb-5subj-csf`.
@@ -11,8 +11,8 @@ This comparison cannot separate the two causes. Both are scored on the 16 nxb16 
 nxb16 (a predicted 17 / 18 counts as "not that structure"), paired case by case (460 cases, **7T only**: e006 has
 only 7T). Δ = e006 − e003. Written 2026-12-08, with the same sections as `../e004_hemis_vs_e005_hemis/`.
 
-Inputs: `experiments/nnunet/e006_nxb18-wb_resncM/evaluation/mrixfields/nextbrain_nxb18/complete_fold0/results/per-case.csv`
-and `experiments/nnunet/e003_nxb18_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results/per-case.csv`
+Inputs: `experiments/nnunet/e006_nxb18_synth-fixed-nxb18-wb_resencM/evaluation/mrixfields/nextbrain_nxb18/complete_fold0/results/per-case.csv`
+and `experiments/nnunet/e003_nxb18_synth-fixed-nxb18_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results/per-case.csv`
 (its 3T rows are not paired).
 Commands: `run.sh` (`compare.py` → `results/compare_nxb16_*.csv`); figures: `python make_results_visual.py` then
 execute `results-visual.ipynb` (env `nxb`). The notebook also writes:

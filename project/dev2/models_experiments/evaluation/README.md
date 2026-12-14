@@ -17,9 +17,9 @@ rankings and paired comparisons, in the label space they share.
 
 ```bash
 conda activate nxb; cd evaluation/code
-python evaluate_nextbrain.py --exp e001_nxb16_resencM --variant complete_ens5 --workers 48
-python evaluate_supersynth.py --protocol ventricles-csf --exp e003_nxb18_resencM --variant hemis_fold0
-python compare.py --gt nextbrain_nxb16 --ref e001_nxb16_resencM/complete_ens5 --ref_name nxb16 \
+python evaluate_nextbrain.py --exp e001_nxb16_synth-fixed-nxb16_resencM --variant complete_ens5 --workers 48
+python evaluate_supersynth.py --protocol ventricles-csf --exp e003_nxb18_synth-fixed-nxb18_resencM --variant hemis_fold0
+python compare.py --gt nextbrain_nxb16 --ref e001_nxb16_synth-fixed-nxb16_resencM/complete_ens5 --ref_name nxb16 \
     --cand <per-case.csv or exp/variant> --cand_name nxb18 --out_dir <comparison>/results --prefix compare_nxb16
 python leaderboard.py      # optional quick look; do not keep the csv
 ```

@@ -87,7 +87,7 @@ Outside this folder (siblings in `dev2/`, read only from here):
 | intensity tree | which tissues get distinct intensities in the generated images (property of the IMAGES) | `nxb16`, `nxb18` |
 | label space | what a model learns to segment (property of the GT / model); a folder `labels/<space>/` | `nxb16` (16 structures), `nxb18` (nxb16 + ventricles 17 + CSF 18), `nxbsupersynth` (18 SuperSynth-like structures) |
 | data version | `<origin>/<intensity_tree>/v<N>` | `nxb-5subj/nxb16/v0` (data_id 001), `nxb-5subj-csf/nxb18/v0` (002) |
-| experiment | one trained model (all its CV folds included) | `e001_nxb16_resencM` |
+| experiment | one trained model (all its CV folds included) | `e001_nxb16_synth-fixed-nxb16_resencM` |
 | variant | one way of running inference with an experiment: `<input_form>_<folds>` | `complete_ens5` (whole image, 5-fold ensemble), `hemis_fold0` (each hemisphere, fold 0, merged) |
 | gt source | the reference used on the test set | `nextbrain`, `supersynth` |
 | evaluation folder | `<gt_source>_<label_space>` (label space in which it is scored) | `nextbrain_nxb16`, `nextbrain_nxb18`, `supersynth_ventricles-csf` |
@@ -99,9 +99,9 @@ Current inventory (check `registry/` for the live state):
 
 | exp | family | data | label space | parent | predictions (mrixfields) | evaluations |
 |---|---|---|---|---|---|---|
-| e001_nxb16_resencM | nnunet | nxb-5subj/nxb16/v0 | nxb16 | – | complete_ens5, hemis_fold0 | nextbrain_nxb16 (+ _comparisons/hemis_fold0_vs_complete_ens5) |
-| e002_nxbsupersynth_resencM | nnunet | nxb-5subj/nxb16/v0 | nxbsupersynth | – | complete_ens5 | supersynth_nxbsupersynth |
-| e003_nxb18_resencM | nnunet | nxb-5subj-csf/nxb18/v0 | nxb18 | e001 | complete_ens5, hemis_fold0 | nextbrain_nxb18, supersynth_ventricles-csf (+ _comparisons) |
+| e001_nxb16_synth-fixed-nxb16_resencM | nnunet | nxb-5subj/nxb16/v0 | nxb16 | – | complete_ens5, hemis_fold0 | nextbrain_nxb16 (+ _comparisons/hemis_fold0_vs_complete_ens5) |
+| e002_nxbsupersynth_synth-fixed-nxb16_resencM | nnunet | nxb-5subj/nxb16/v0 | nxbsupersynth | – | complete_ens5 | supersynth_nxbsupersynth |
+| e003_nxb18_synth-fixed-nxb18_resencM | nnunet | nxb-5subj-csf/nxb18/v0 | nxb18 | e001 | complete_ens5, hemis_fold0 | nextbrain_nxb18, supersynth_ventricles-csf (+ _comparisons) |
 
 Cross-experiment: `evaluation/mrixfields/nxb16/e003_vs_e001/` ranks the four e001/e003 methods
 (current best: e003 hemis_fold0). Study: `studies/2026-11_nxb18-brainstem-problem/`.
@@ -125,7 +125,7 @@ Cross-experiment: `evaluation/mrixfields/nxb16/e003_vs_e001/` ranks the four e00
 | data version | `<origin>/<intensity_tree>/v<N>` | `nxb-5subj/nxb16/v0` |
 | generator config | `generate-data/configs/<origin>_<intensity_tree>_v<N>/` | `nxb-5subj_nxb16_v0` |
 | label space, split | one field | `nxb16`, `nxbsimplified-csf`, `5fold-by-template` |
-| experiment | `e<NNN>_<label_space>_<short>`; NNN = next free number, never reused | `e003_nxb18_resencM` |
+| experiment | `e<NNN>_<label_space>_synth-<mode>-<intensity_tree>_<net>`; NNN = next free number, never reused; `<label_space>` = what the model predicts; `synth-<mode>-<intensity_tree>` = how its training images were synthesised (`<mode>`: `fixed` = one fixed intensity tree, the former `fixed_tree_training`, e001–e004; `tree` = e005; `<intensity_tree>` = the one in the data version, e.g. `nxb18`); `<net>` = network / plans (`resencM`, `resencL`). Rule set 2026-12-10; a data-origin suffix goes on the intensity tree (`synth-fixed-nxb18-wb` = whole-brain label maps, `nxb-5subj-wb`); synthseg_like e001 still has its older name | `e003_nxb18_synth-fixed-nxb18_resencM`, `e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM`, `e006_nxb18_synth-fixed-nxb18-wb_resencM` |
 | nnU-Net dataset | `Dataset<data_id>_<label_space>` (data_id from `registry/datasets.csv`) | `Dataset002_nxb18` |
 | prediction variant | `<input_form>_<folds>` | `complete_ens5`, `hemis_fold0`, `complete_fold0` |
 | evaluation folder | `<gt_source>_<label_space>` | `nextbrain_nxb16` |
@@ -269,7 +269,7 @@ New GT only (existing images): add `labels/<space>/` and `label-spaces/<space>.j
 
 Env `nnunet`; scripts in `experiments/nnunet/code/`, they all take `<exp>` (id or folder) and run from anywhere.
 
-1. Number: next free `e<NNN>` in `registry/experiments.csv`. Name `e<NNN>_<label_space>_<short>`.
+1. Number: next free `e<NNN>` in `registry/experiments.csv`. Name `e<NNN>_<label_space>_synth-<mode>-<intensity_tree>_<net>` (table in 3.1).
 2. Folder + config: `mkdir experiments/nnunet/<exp>`; copy a `config.yaml` and change `exp_id`,
    `status: planned`, `parent`, `description`, `train_data` (origin / intensity_tree / version),
    `split`, `label_space`, `nnunet.dataset_id` (= data_id) and `nnunet.dataset_name`
@@ -335,8 +335,8 @@ name `<gt_source>_<label_space>`. New reference data goes to `data/real/<test_se
 
 ```bash
 python compare.py --gt nextbrain_nxb16 \
-    --ref  e001_nxb16_resencM/complete_ens5 --ref_name whole \
-    --cand e001_nxb16_resencM/hemis_fold0   --cand_name hemis \
+    --ref  e001_nxb16_synth-fixed-nxb16_resencM/complete_ens5 --ref_name whole \
+    --cand e001_nxb16_synth-fixed-nxb16_resencM/hemis_fold0   --cand_name hemis \
     --out_dir <leaf>/results --prefix compare_nxb16          # inputs: <exp>/<variant> or a per-case.csv path
 ```
 
@@ -368,7 +368,7 @@ are git-ignored. A study that turns into a training becomes a new experiment.
 
 1. `experiments/<family>/` with `README.md` (what the family is, how to run, table of its experiments)
    and `code/` (the only copy of the family code; scripts take `<exp>` and read `<exp>/config.yaml`).
-2. Each experiment `experiments/<family>/e<NNN>_<label_space>_<short>/` — **numbers are global** across
+2. Each experiment `experiments/<family>/e<NNN>_<label_space>_synth-<mode>-<intensity_tree>_<net>/` — **numbers are global** across
    families (next free number in `registry/experiments.csv`, column `family`). `config.yaml` keeps the
    common keys (`exp_id`, `family`, `status`, `parent`, `description`, `train_data`, `split`,
    `label_space`) plus a family-specific block (like `nnunet:`). `train/` holds whatever the family needs

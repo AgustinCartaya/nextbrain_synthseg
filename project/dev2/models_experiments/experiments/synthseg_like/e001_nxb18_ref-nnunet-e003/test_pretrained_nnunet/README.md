@@ -1,6 +1,6 @@
 # test_pretrained_nnunet
 
-Runs the trained nnU-Net e003 (`experiments/nnunet/e003_nxb18_resencM`, fold 0) with the code of this
+Runs the trained nnU-Net e003 (`experiments/nnunet/e003_nxb18_synth-fixed-nxb18_resencM`, fold 0) with the code of this
 experiment (`../network.py`, `../evaluate.py`) instead of nnU-Net.
 
 ```bash

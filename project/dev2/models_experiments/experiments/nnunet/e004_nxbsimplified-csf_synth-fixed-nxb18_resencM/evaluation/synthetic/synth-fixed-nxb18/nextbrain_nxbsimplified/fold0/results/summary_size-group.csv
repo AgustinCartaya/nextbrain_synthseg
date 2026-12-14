@@ -1,0 +1,4 @@
+contrast,size_group,n_structures,dice_mean,dice_median,n_structures_dice_below_0p1,n_structures_never_scored
+case-0_first-50,<0.064mL,138,0.2102040276540953,0.19102847775147608,51,0
+case-0_first-50,0.064-0.64mL,76,0.4854211314553612,0.5063152678970744,0,0
+case-0_first-50,>0.64mL,18,0.7039259764908417,0.7209028459045019,0,0

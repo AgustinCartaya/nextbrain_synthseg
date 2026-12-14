@@ -35,9 +35,9 @@ md("""
 
 Both models are nnU-Net ResEnc M fold 0 with the same recipe, label space **nxb18** (16 nxb16 structures + ventricles
 17 + CSF 18) and intensity tree nxb18; the training label maps and the way the test images are predicted differ:
-**e006** = `e006_nxb18-wb_resncM`, trained on the **whole-brain** label maps of the new `gt_labels_5_cases` pipeline
+**e006** = `e006_nxb18_synth-fixed-nxb18-wb_resencM`, trained on the **whole-brain** label maps of the new `gt_labels_5_cases` pipeline
 (`nxb-5subj-wb`), predicted on the **whole image** (`predictions/mrixfields/complete_fold0`);
-**e003** = `e003_nxb18_resencM`, trained on `nxb-5subj-csf` (hemisphere label maps), run on each hemisphere image
+**e003** = `e003_nxb18_synth-fixed-nxb18_resencM`, trained on `nxb-5subj-csf` (hemisphere label maps), run on each hemisphere image
 (SuperSynth midsagittal cut, non-brain tissue removed) and merged (`predictions/mrixfields/hemis_fold0`).
 So a difference mixes two causes (training data, whole image vs hemispheres) that this comparison cannot separate.
 Same 460 cases (7T only), same NextBrain reference mapped to the 16 nxb16 structures (a predicted 17 / 18 counts as
@@ -45,8 +45,8 @@ Same 460 cases (7T only), same NextBrain reference mapped to the 16 nxb16 struct
 Each section shows numbers (`results/*.csv` and the two evaluations) then real images:
 **image | NextBrain (mapped to nxb16) | e003 hemis | e006 complete**.
 
-- Each model alone: `experiments/nnunet/e003_nxb18_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/`,
-  `experiments/nnunet/e006_nxb18-wb_resncM/evaluation/mrixfields/nextbrain_nxb18/complete_fold0/`.
+- Each model alone: `experiments/nnunet/e003_nxb18_synth-fixed-nxb18_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/`,
+  `experiments/nnunet/e006_nxb18_synth-fixed-nxb18-wb_resencM/evaluation/mrixfields/nextbrain_nxb18/complete_fold0/`.
 - Kernel: conda env `nxb`.
 """)
 
@@ -67,8 +67,8 @@ EXPD = ME / "experiments/nnunet"
 TEST = ME / "data/real/mrixfields"
 CMP = HERE / "results"
 V = ("e003", "e006")                   # reference, candidate
-E6 = EXPD / "e006_nxb18-wb_resncM"
-E3 = EXPD / "e003_nxb18_resencM"
+E6 = EXPD / "e006_nxb18_synth-fixed-nxb18-wb_resencM"
+E3 = EXPD / "e003_nxb18_synth-fixed-nxb18_resencM"
 RES = {"e006": E6 / "evaluation/mrixfields/nextbrain_nxb18/complete_fold0/results",
        "e003": E3 / "evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/results"}
 PRED = {"e006": E6 / "predictions/mrixfields/complete_fold0",

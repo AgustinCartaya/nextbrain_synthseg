@@ -64,10 +64,10 @@ TEST = ME / "data/real/mrixfields"
 CACHE = TEST / "gt/nextbrain/nxb16"; IMG = TEST / "images/complete"
 EXPD = ME / "experiments/nnunet"
 M = ["e001_complete", "e001_hemis", "e003_complete", "e003_hemis"]
-PRED = {"e001_complete": EXPD / "e001_nxb16_resencM/predictions/mrixfields/complete_ens5",
-        "e001_hemis": EXPD / "e001_nxb16_resencM/predictions/mrixfields/hemis_fold0",
-        "e003_complete": EXPD / "e003_nxb18_resencM/predictions/mrixfields/complete_ens5",
-        "e003_hemis": EXPD / "e003_nxb18_resencM/predictions/mrixfields/hemis_fold0"}
+PRED = {"e001_complete": EXPD / "e001_nxb16_synth-fixed-nxb16_resencM/predictions/mrixfields/complete_ens5",
+        "e001_hemis": EXPD / "e001_nxb16_synth-fixed-nxb16_resencM/predictions/mrixfields/hemis_fold0",
+        "e003_complete": EXPD / "e003_nxb18_synth-fixed-nxb18_resencM/predictions/mrixfields/complete_ens5",
+        "e003_hemis": EXPD / "e003_nxb18_synth-fixed-nxb18_resencM/predictions/mrixfields/hemis_fold0"}
 MCOL = {"e001_complete": "#9db4d6", "e001_hemis": "#2a5ea8", "e003_complete": "#f2b48a", "e003_hemis": "#c4481a"}
 CONTRASTS = ["T1w", "FLAIR", "T2w"]; FIELDS = ["3T", "7T"]
 COLS = [(c, f) for c in CONTRASTS for f in FIELDS]

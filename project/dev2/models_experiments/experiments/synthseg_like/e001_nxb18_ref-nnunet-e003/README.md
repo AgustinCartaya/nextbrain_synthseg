@@ -1,6 +1,6 @@
 # e001_nxb18_ref-nnunet-e003
 
-Plain PyTorch + MONAI re-implementation of nnU-Net `experiments/nnunet/e003_nxb18_resencM` (ResEnc U-Net M,
+Plain PyTorch + MONAI re-implementation of nnU-Net `experiments/nnunet/e003_nxb18_synth-fixed-nxb18_resencM` (ResEnc U-Net M,
 3d_fullres, nnUNetTrainer), trained on `data/synthetic/nxb-5subj-csf/nxb18/v0`, split
 `5fold-by-template` fold 0 (800 train / 200 val), 18 classes + background. Baseline for future
 segmentation models: architecture, training loop, validation, checkpoints and evaluation are explicit code.

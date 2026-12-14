@@ -1,0 +1,4 @@
+contrast,field,size_group,n_structures,dice_mean,dice_median,n_structures_dice_below_0p1,n_structures_never_scored
+exvivo,0.2mm,<0.064mL,129,0.18353984531441192,0.1626756868862132,40,0
+exvivo,0.2mm,0.064-0.64mL,84,0.4287293257279066,0.439585151205283,3,0
+exvivo,0.2mm,>0.64mL,18,0.6368805038740624,0.6947357670337917,0,0

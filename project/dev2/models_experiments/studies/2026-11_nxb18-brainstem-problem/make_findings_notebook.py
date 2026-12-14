@@ -51,7 +51,7 @@ pd.set_option('display.width', 250); pd.set_option('display.max_columns', 40)
 HERE = Path.cwd()                                         # .../fixed_tree_training_csf/nxb18_brainstem_problem
 ME = HERE.parents[1]                                      # models_experiments (HERE = studies/<study>)
 DEV2 = ME.parent
-E16, E18 = ME / 'experiments/nnunet/e001_nxb16_resencM', ME / 'experiments/nnunet/e003_nxb18_resencM'
+E16, E18 = ME / 'experiments/nnunet/e001_nxb16_synth-fixed-nxb16_resencM', ME / 'experiments/nnunet/e003_nxb18_synth-fixed-nxb18_resencM'
 TEST = ME / 'data/real/mrixfields'
 GT = TEST / 'gt/nextbrain/nxb16/FLAIR/3T'                                               # NextBrain -> nxb16 labels
 P16 = E16 / 'predictions/mrixfields/complete_ens5/FLAIR/3T'

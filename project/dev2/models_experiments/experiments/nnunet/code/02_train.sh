@@ -3,7 +3,7 @@
 # Usage: bash 02_train.sh <exp> <fold|all> [gpu]
 #   fold: 0-4 holds out one template (see <exp>/train/nnUNet_preprocessed/<dataset>/splits_templates.json),
 #         "all" trains on every image
-# Resume an interrupted run:  EXTRA="--c" bash 02_train.sh e001_nxb16_resencM 0 1
+# Resume an interrupted run:  EXTRA="--c" bash 02_train.sh e001_nxb16_synth-fixed-nxb16_resencM 0 1
 # No --npz by default: the validation probabilities are only needed to ensemble several
 # configurations and take ~2.4 GB/case with 17 labels (~13x more with 231). Add EXTRA="--npz" if needed.
 set -euo pipefail

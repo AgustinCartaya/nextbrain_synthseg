@@ -1,7 +1,7 @@
 """Write results-visual.ipynb (next to this file): e001_nxb18_ref-nnunet-e003 (MONAI re-implementation of nnU-Net
 e003, hemis_fold0) vs NextBrain on MRIxFields 3T, plus a comparison with nnU-Net e003 hemis_fold0.
 
-Adapted from experiments/nnunet/e003_nxb18_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/
+Adapted from experiments/nnunet/e003_nxb18_synth-fixed-nxb18_resencM/evaluation/mrixfields/nextbrain_nxb18/hemis_fold0/
 make_results_visual.py (same sections and figures; 3T only, so the 7T parts are removed; new section 1b
 compares with nnU-Net e003 on the same cases). The "What we see" texts come from what-we-see.md (sections "## <k>").
 
@@ -72,7 +72,7 @@ NBRAW = TEST / "gt/nextbrain/native"
 NB_LUT = ME.parent / "libraries/nextbrain-utils/nextbrain_utils/lut/NextBrainLUT.txt"
 FIELD = "3T"
 FIELDS, CONTRASTS = ["3T"], ["T1w", "FLAIR", "T2w"]
-NNU = ME / "experiments/nnunet/e003_nxb18_resencM"                     # nnU-Net e003 (read only)
+NNU = ME / "experiments/nnunet/e003_nxb18_synth-fixed-nxb18_resencM"                     # nnU-Net e003 (read only)
 NNU_PRED = NNU / "predictions/mrixfields" / HERE.name
 NNU_RES = NNU / "evaluation/mrixfields/nextbrain_nxb18" / HERE.name / "results"
 CCOL = {"T1w": "#2a78d6", "FLAIR": "#eb6834", "T2w": "#1baf7a"}   # fixed identity colors

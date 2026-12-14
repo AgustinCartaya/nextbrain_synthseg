@@ -1,7 +1,7 @@
 
 Running:
-e004_nxbsimplified_csf_resencM (from images with 18 intensitites)
-e005_nxbsimplified-csf-from-nxbsimplififed-csf_resencM (from images with max all intensitites)
+e004_nxbsimplified-csf_synth-fixed-nxb18_resencM (from images with 18 intensitites)
+e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM (from images with max all intensitites)
 
 
 Current best pipeline

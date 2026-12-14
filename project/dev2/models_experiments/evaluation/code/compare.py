@@ -14,9 +14,9 @@ An evaluation is given as  <exp>/<variant>  (resolved to
 <exp>/evaluation/<test_set>/<gt>/<variant>/results/per-case.csv) or as a path to a per-case.csv.
 
     python compare.py --gt nextbrain_nxb16 \\
-        --ref e001_nxb16_resencM/complete_ens5 --ref_name whole \\
-        --cand e001_nxb16_resencM/hemis_fold0 --cand_name hemis \\
-        --out_dir ../../experiments/nnunet/e001_nxb16_resencM/evaluation/mrixfields/nextbrain_nxb16/_comparisons/hemis_fold0_vs_complete_ens5/results \\
+        --ref e001_nxb16_synth-fixed-nxb16_resencM/complete_ens5 --ref_name whole \\
+        --cand e001_nxb16_synth-fixed-nxb16_resencM/hemis_fold0 --cand_name hemis \\
+        --out_dir ../../experiments/nnunet/e001_nxb16_synth-fixed-nxb16_resencM/evaluation/mrixfields/nextbrain_nxb16/_comparisons/hemis_fold0_vs_complete_ens5/results \\
         --prefix compare_nxb16
 
 Before the reorganization (2026-11-26): models/nxb18/evaluation/mrixfields/nextbrain_nxb18/compare_nxb16.py

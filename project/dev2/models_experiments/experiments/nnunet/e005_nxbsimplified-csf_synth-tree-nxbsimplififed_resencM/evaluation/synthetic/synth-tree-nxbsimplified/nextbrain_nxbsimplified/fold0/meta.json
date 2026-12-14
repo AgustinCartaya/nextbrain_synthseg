@@ -1,0 +1,22 @@
+{
+  "command": "python /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM/evaluation/synthetic/nextbrain_nxbsimplified/fold0/evaluate_synthetic.py --pred_dir /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM/predictions/synthetic/fold0 --csv_dir /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM/predictions/synthetic --sets all_gaussians 20l_gaussians --out_dir /home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM/evaluation/synthetic/nextbrain_nxbsimplified/fold0/results --workers 16",
+  "cwd": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM/predictions/synthetic",
+  "date": "2026-12-10T12:35:41",
+  "user": "agustin",
+  "conda_env": "nxb",
+  "git_commit": "f06bc83b56fecc61677cf0e2d94e6d8b51a542ce",
+  "evaluation": "synthetic / nextbrain_nxbsimplified",
+  "label_space": "nxbsimplified-csf",
+  "pred_dir": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM/predictions/synthetic/fold0",
+  "csv_dir": "/home/agustin/phd/synthseg_nextbrain/project/dev2/models_experiments/experiments/nnunet/e005_nxbsimplified-csf_synth-tree-nxbsimplififed_resencM/predictions/synthetic",
+  "sets": [
+    "all_gaussians",
+    "20l_gaussians"
+  ],
+  "gt": "data/synthetic/nxb-5subj-csf/nxbsimplified/v0/labels/nxbsimplified-csf (indices)",
+  "n_structures": 232,
+  "n_cases": 66,
+  "n_errors": 0,
+  "held_out_case": "case-1",
+  "fold": 0
+}

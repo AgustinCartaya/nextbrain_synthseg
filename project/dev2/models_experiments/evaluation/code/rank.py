@@ -20,10 +20,10 @@ Writes (in <out_dir>, prefix <prefix>):
                            mean rank over all cases, conditions won, worst condition, 5th percentile, structures won
 
     python rank.py --out_dir ../mrixfields/nxb16/e003_vs_e001/results --prefix rank_nxb16 \\
-        --method e001_complete=e001_nxb16_resencM/nextbrain_nxb16/complete_ens5 \\
-        --method e001_hemis=e001_nxb16_resencM/nextbrain_nxb16/hemis_fold0 \\
-        --method e003_complete=e003_nxb18_resencM/nextbrain_nxb18/complete_ens5 \\
-        --method e003_hemis=e003_nxb18_resencM/nextbrain_nxb18/hemis_fold0
+        --method e001_complete=e001_nxb16_synth-fixed-nxb16_resencM/nextbrain_nxb16/complete_ens5 \\
+        --method e001_hemis=e001_nxb16_synth-fixed-nxb16_resencM/nextbrain_nxb16/hemis_fold0 \\
+        --method e003_complete=e003_nxb18_synth-fixed-nxb18_resencM/nextbrain_nxb18/complete_ens5 \\
+        --method e003_hemis=e003_nxb18_synth-fixed-nxb18_resencM/nextbrain_nxb18/hemis_fold0
 Written 2026-11-27.
 """
 import argparse
